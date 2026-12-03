@@ -2,347 +2,159 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>What 2 Million Apps Say About Demand — Final Report</title>
+<title>The App Gold Rush: Who Got Noticed on Google Play, 2010–2020</title>
 <style>
   @page { size: Letter; margin: 0.75in; }
-  :root {
-    --ink: #20252b;
-    --muted: #5e6872;
-    --line: #cfd6dc;
-    --blue: #0072B2;
-    --pale: #edf5f9;
-    --orange: #D55E00;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    color: var(--ink);
-    font: 10.7pt/1.34 Georgia, "Times New Roman", serif;
-    background: white;
-  }
-  .page { break-before: page; min-height: 9.35in; }
-  .page:first-child { break-before: auto; }
-  h1, h2, h3, .eyebrow, table, figcaption, .meta, .kicker {
-    font-family: Arial, Helvetica, sans-serif;
-  }
-  h1 { margin: 0; font-size: 28pt; line-height: 1.06; letter-spacing: -0.6px; color: #15374a; }
-  h2 { margin: 0 0 0.12in; padding-bottom: 0.05in; font-size: 17pt; line-height: 1.12; color: #15374a; border-bottom: 2px solid var(--blue); }
-  h3 { margin: 0 0 0.05in; font-size: 11.5pt; color: #15374a; }
-  p { margin: 0 0 0.09in; }
-  ul { margin: 0.04in 0 0.09in 0.19in; padding: 0; }
-  li { margin: 0 0 0.035in; }
-  strong { color: #182f3e; }
-  .title-page { padding-top: 0.15in; }
-  .eyebrow { text-transform: uppercase; letter-spacing: 1.5px; font-size: 8.5pt; font-weight: bold; color: var(--blue); }
-  .subtitle { margin: 0.12in 0 0.18in; font: 13pt/1.35 Arial, Helvetica, sans-serif; color: var(--muted); }
-  .meta { border-left: 4px solid var(--orange); padding: 0.07in 0 0.07in 0.12in; margin: 0.12in 0 0.23in; font-size: 10pt; line-height: 1.45; }
-  .kicker { font-size: 9pt; font-weight: bold; color: var(--orange); text-transform: uppercase; letter-spacing: .7px; }
-  .lede { font-size: 11.2pt; line-height: 1.42; }
-  .callout { background: var(--pale); border-left: 4px solid var(--blue); padding: 0.10in 0.13in; margin: 0.08in 0 0.11in; }
-  .note { color: var(--muted); font-size: 9.2pt; }
-  .small { font-size: 8.7pt; line-height: 1.25; }
-  .tiny { font-size: 7.35pt; line-height: 1.16; }
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.18in; align-items: start; }
-  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.11in; }
-  .card { border: 1px solid var(--line); border-radius: 4px; padding: 0.10in 0.12in; break-inside: avoid; }
-  .stat { font: bold 18pt/1 Arial, Helvetica, sans-serif; color: var(--blue); margin-bottom: 0.03in; }
-  table { width: 100%; border-collapse: collapse; margin: 0.06in 0 0.11in; font-size: 8.7pt; line-height: 1.22; }
-  th, td { padding: 0.045in 0.055in; border: 1px solid var(--line); vertical-align: top; }
-  table.flow { font-size: 8.1pt; line-height: 1.15; }
-  table.flow th, table.flow td { padding: 0.03in 0.05in; }
-  .meta { margin: 0.08in 0 0.14in; }
-  th { background: #e8f1f6; color: #15374a; text-align: left; font-weight: bold; }
-  tbody tr:nth-child(even) td { background: #f8fafb; }
-  tr, td, th { break-inside: avoid; }
-  .flow { font-size: 7.7pt; line-height: 1.18; }
-  .flow td:first-child { width: 0.28in; text-align: center; font-weight: bold; color: var(--blue); }
-  .cleaning { font-size: 6.75pt; line-height: 1.12; }
-  .cleaning th, .cleaning td { padding: 0.034in 0.04in; }
-  .hypotheses { font-size: 8.1pt; line-height: 1.19; }
-  figure { margin: 0; break-inside: avoid; }
-  figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
-  figcaption { margin-top: 0.04in; font-size: 8.5pt; line-height: 1.22; color: #3e4851; }
-  figcaption strong { color: #15374a; }
-  .wide-figure img { max-height: 2.55in; }
-  .mid-figure img { max-height: 2.75in; }
-  .trend-figure img { max-height: 3.15in; }
-  .tall-figure img { max-height: 5.15in; }
-  .side-figure { display: grid; grid-template-columns: auto 1fr; gap: 0.2in; align-items: center; }
-  .side-figure img { max-height: 5.0in; width: auto; margin: 0; }
-  .cvd img { max-height: 1.45in; }
-  .chart-block { margin-bottom: 0.10in; }
-  .rationale { margin-top: 0.03in; font-size: 8.4pt; line-height: 1.22; }
-  .takeaway { font-weight: bold; color: #15374a; }
-  .section-tag { font: bold 8pt Arial, Helvetica, sans-serif; text-transform: uppercase; color: var(--blue); letter-spacing: .8px; margin-bottom: .03in; }
-  .source-line { border-top: 1px solid var(--line); margin-top: .12in; padding-top: .05in; color: var(--muted); font-size: 7.8pt; }
+  :root { --ink:#20252b; --muted:#5e6872; --line:#cfd6dc; --blue:#0072B2; --pale:#edf5f9; --orange:#D55E00; }
+  * { box-sizing:border-box; } html,body { margin:0; padding:0; }
+  body { color:var(--ink); font:10.7pt/1.34 Georgia,"Times New Roman",serif; background:white; }
+  .page { break-before:auto; margin-top:.18in; } .page:first-child { margin-top:0; } h2 { break-after:avoid; }
+  h1,h2,h3,.eyebrow,table,figcaption,.meta,.kicker { font-family:Arial,Helvetica,sans-serif; }
+  h1 { margin:0; font-size:28pt; line-height:1.06; letter-spacing:-.6px; color:#15374a; }
+  h2 { margin:0 0 .12in; padding-bottom:.05in; font-size:17pt; line-height:1.12; color:#15374a; border-bottom:2px solid var(--blue); }
+  h3 { margin:0 0 .05in; font-size:11.5pt; color:#15374a; }
+  p { margin:0 0 .09in; } ul { margin:.04in 0 .09in .19in; padding:0; } li { margin:0 0 .035in; }
+  strong { color:#182f3e; } .title-page { padding-top:.15in; }
+  .eyebrow { text-transform:uppercase; letter-spacing:1.5px; font-size:8.5pt; font-weight:bold; color:var(--blue); }
+  .subtitle { margin:.12in 0 .18in; font:13pt/1.35 Arial,Helvetica,sans-serif; color:var(--muted); }
+  .meta { border-left:4px solid var(--orange); padding:.07in 0 .07in .12in; margin:.08in 0 .14in; font-size:10pt; line-height:1.45; }
+  .lede { font-size:11.2pt; line-height:1.42; }
+  .callout { background:var(--pale); border-left:4px solid var(--blue); padding:.10in .13in; margin:.08in 0 .11in; }
+  .note { color:var(--muted); font-size:9.2pt; } .small { font-size:8.7pt; line-height:1.25; }
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:.18in; align-items:start; }
+  .three-col { display:grid; grid-template-columns:repeat(3,1fr); gap:.11in; }
+  .card { border:1px solid var(--line); border-radius:4px; padding:.10in .12in; break-inside:avoid; }
+  .stat { font:bold 18pt/1 Arial,Helvetica,sans-serif; color:var(--blue); margin-bottom:.03in; }
+  table { width:100%; border-collapse:collapse; margin:.06in 0 .11in; font-size:8.7pt; line-height:1.22; }
+  th,td { padding:.045in .055in; border:1px solid var(--line); vertical-align:top; }
+  th { background:#e8f1f6; color:#15374a; text-align:left; } tbody tr:nth-child(even) td { background:#f8fafb; }
+  tr,td,th,figure { break-inside:avoid; } table.flow { font-size:8.1pt; line-height:1.15; }
+  table.flow th,table.flow td { padding:.03in .05in; } table.flow td:first-child { width:.28in; text-align:center; font-weight:bold; color:var(--blue); }
+  figure { margin:0 0 .10in; } figure img { display:block; max-width:100%; height:auto; margin:0 auto; }
+  figcaption { margin-top:.04in; font-size:8.5pt; line-height:1.22; color:#3e4851; }
+  .wide-figure img { max-height:2.7in; } .mid-figure img { max-height:3.05in; } .trend-figure img { max-height:3.3in; }
+  .tall-figure img { max-height:5.15in; } .heat-figure img { max-height:4.4in; }
+  .side-figure { display:grid; grid-template-columns:auto 1fr; gap:.2in; align-items:center; }
+  .side-figure img { max-height:5in; width:auto; margin:0; }
+  .section-tag { font:bold 8pt Arial,Helvetica,sans-serif; text-transform:uppercase; color:var(--blue); letter-spacing:.8px; margin-bottom:.03in; }
+  .takeaway { font-weight:bold; color:#15374a; }
+  .source-line { border-top:1px solid var(--line); margin-top:.12in; padding-top:.05in; color:var(--muted); font-size:7.8pt; }
 </style>
 </head>
 <body>
-
 <section class="page title-page">
   <div class="eyebrow">Final Project Report</div>
-  <h1>What 2 Million Apps Say About Demand</h1>
-  <div class="subtitle">How install tiers differ by monetization model and category on Google Play</div>
-  <div class="meta">
-    <strong>Zeth Tang</strong><br>
-    CS133 · Fall 2026<br>
-    December 3, 2026
-  </div>
-
-  <h2>1. Executive summary</h2>
-  <p class="lede">This project analyzes a June 2021 snapshot of <strong>2,312,809 cleaned Google Play listings</strong> to ask how demand—represented by ordered install buckets—differs by monetization model and category. Demand is highly skewed: the median listing is in the <strong>500+</strong> bucket, <strong>54%</strong> never reach 1,000 installs, and only <strong>2.1%</strong> reach 1M+.</p>
-  <div class="callout"><strong>Main result.</strong> Only <strong>2.5%</strong> of paid apps reach 100K+, compared with <strong>32.1%</strong> of free apps combining ads and in-app purchases. Yet “free versus paid” alone is only a small separation (<em>r</em> = 0.20); paid versus plain free is negligible (<em>r</em> = 0.04), while paid versus Free + Ads + IAP is large (<em>r</em> = 0.61). Category is associated with demand, but less strongly than monetization (Cramér’s V = 0.13 versus 0.18).</div>
-  <p>The analysis treats buckets as ranks, emphasizes effect sizes over p-values, checks robustness with the finer <em>Maximum Installs</em> field and without the top 1%, and retains never-rated apps to limit survivorship bias. A second section compares release shares and same-year cohort lift, then tests a damped forecast on 2019–2020 (MAE 0.54 percentage points). These are observational associations, not evidence that a monetization choice or category causes installs.</p>
-
-  <h3>Reasoning flow</h3>
-  <table class="flow">
-    <thead><tr><th>#</th><th>Question</th><th>Reasoned answer</th><th>Evidence</th></tr></thead>
-    <tbody>
-      <tr><td>1</td><td>Can demand be compared across stores?</td><td>No. Use Google install tiers and recorded monetization flags; do not substitute Apple rating counts or invented ad-spend proxies.</td><td>Chart 01; D1, D5</td></tr>
-      <tr><td>2</td><td>Could cleaning make the store look better?</td><td>Keep 1,082,523 never-rated apps; remove only 135 rows with unusable or inconsistent outcome information.</td><td>Cleaning log</td></tr>
-      <tr><td>3</td><td>What is trustworthy with millions of rows?</td><td>Use ranks and effect sizes; the free–paid result changes only from 0.20 to 0.19 without the top 1%.</td><td>Robustness check</td></tr>
-      <tr><td>4</td><td>Is charging money the main divider?</td><td>No: paid versus plain free is negligible; the large gap is paid versus Free + Ads + IAP.</td><td>Charts 02–03</td></tr>
-      <tr><td>5</td><td>Is the result just category?</td><td>Category matters less; free ranks higher in 41 of 45 categories with at least 30 paid apps.</td><td>Charts 04–06</td></tr>
-      <tr><td>6</td><td>Does the pattern survive pushback?</td><td>The ranking persists at 1M+ and among 4.5★+ apps.</td><td>Dashboard</td></tr>
-      <tr><td>7</td><td>Can it predict or prove cause?</td><td>Pre-launch choices predict partly (ROC AUC 0.749), but the snapshot cannot establish causation.</td><td>ML extension; limits</td></tr>
-      <tr><td>8</td><td>What is trending without confusing age with demand?</td><td>Use release share and same-year lift; the mix changes weakly (V = 0.065), and review count is excluded as post-launch leakage (ρ = 0.835).</td><td>Charts 07–10</td></tr>
-    </tbody>
-  </table>
+  <h1>The App Gold Rush: Who Got Noticed on Google Play, 2010–2020</h1>
+  <div class="subtitle">Replaying a decade of releases and finding the recorded factors related to 100K+ installs</div>
+  <div class="meta"><strong>Zeth Tang · CS133 · Fall 2026</strong><br>December 3, 2026</div>
+  <h2>Executive summary</h2>
+  <p class="lede">A June 2021 snapshot lets us replay a decade of Google Play. It contains install ranges, release dates, monetization flags, and 48 categories for 2,312,809 cleaned listings. “Noticed” means reaching 100K+ installs. Installs measure reach, not use or retention.</p>
+  <div class="callout"><strong>Main finding.</strong> The store became far more crowded. Releases still listed rose from <strong>4,641 in 2010</strong> to <strong>544,872 in 2020</strong>, or about <strong>117 times</strong>. Most apps still sank: the median was 500+, 54% did not reach 1,000 installs, and 2.1% reached 1M+.</div>
+  <p>Reviews and release year have the strongest recorded relationships with install rank, but neither explains why an app succeeds. Reviews are two-way: users see them before installing, while installs also create ratings. App age gives older releases more time. Among developer choices, monetization has the strongest relationship. The 100K+ rate is 2.5% for Paid and 32.1% for Free + Ads + IAP. These are associations, not causal effects.</p>
+  <h3>Logic chain</h3>
+  <table class="flow"><thead><tr><th>#</th><th>Question</th><th>Assumption and graph</th><th>Verdict</th></tr></thead><tbody>
+    <tr><td>0</td><td>Why this dataset?</td><td>Google has install ranges, release dates, monetization flags, and categories. Apple has rating counts but no installs.</td><td>Use Google only.</td></tr>
+    <tr><td>1</td><td>How crowded did the store get?</td><td>Count releases still listed by year; Figure 11.</td><td>The gold rush grew sharply.</td></tr>
+    <tr><td>2</td><td>Did most apps get noticed?</td><td>Keep Google’s ordered install buckets; Figure 01.</td><td>Most apps sank.</td></tr>
+    <tr><td>3</td><td>What is related to installs?</td><td>Rank-based association screen; Figures 13–14.</td><td>Reviews and age lead, but do not explain cause.</td></tr>
+    <tr><td>4</td><td>Which business models did winners use?</td><td>Compare models and years; Figures 02, 12, and 06.</td><td>Freemium models are associated with reach; direction is unknown.</td></tr>
+    <tr><td>5</td><td>What did users install, and what may come next?</td><td>Compare each release year with itself; Figures 16 and 08.</td><td>Popular apps shifted toward games and entertainment.</td></tr>
+    <tr><td>6</td><td>What does a winner look like?</td><td>Describe the top 2%; Figure 15.</td><td>A portrait, not a recipe.</td></tr>
+  </tbody></table>
 </section>
-
 <section class="page">
-  <h2>2. Data preparation</h2>
-  <div class="two-col">
-    <div>
-      <h3>Source and scope</h3>
-      <p>The source is the Kaggle dataset <em>Google Play Store Apps</em> (<code>gauthamp10/google-playstore-apps</code>), web-scraped from public Google Play listings by the dataset author. Its reported license is DbCL-1.0. The snapshot covers <strong>15–16 June 2021</strong> and was retrieved through the Kaggle API on <strong>3 Dec 2026</strong>.</p>
-      <p>The raw file contains <strong>2,312,944 rows and 24 columns</strong>. After 135 removals, the analytical data contain <strong>2,312,809 apps</strong> across <strong>48 categories</strong>.</p>
-    </div>
-    <div>
-      <h3>Data dictionary summary</h3>
-      <table class="small">
-        <tr><th>Role</th><th>Fields and interpretation</th></tr>
-        <tr><td>Demand</td><td><em>Installs</em> is an ordinal store bucket; <em>Minimum Installs</em> is its floor; <em>Maximum Installs</em> is used only for robustness.</td></tr>
-        <tr><td>Exposures</td><td><em>Free</em>, <em>Price</em>, <em>Ad Supported</em>, and <em>In App Purchases</em> define five monetization models; <em>Category</em> has 48 values.</td></tr>
-        <tr><td>Context</td><td>Rating, rating count, size, Android version, dates, content rating, currency, and Editors’ Choice.</td></tr>
-        <tr><td>Identity</td><td><em>App Id</em> is the unique key. Developer name/contact fields and privacy-policy URL were removed under data minimisation.</td></tr>
-      </table>
-    </div>
-  </div>
-  <div class="callout small"><strong>Measurement choice:</strong> labels such as “10,000+” are ranges, not exact counts. The analysis maps 22 store buckets to ordered ranks and six broader tiers. It never presents a bucket as an exact install count.</div>
-
-  <h3>Cleaning log</h3>
-  <table class="cleaning">
-    <thead><tr><th>Issue</th><th>Rows</th><th>Decision</th><th>Justification</th><th>Alternative considered</th></tr></thead>
-    <tbody>
-      <tr><td>Missing install bucket</td><td>107</td><td>Drop rows</td><td>Outcome cannot be imputed without inventing demand.</td><td>Impute from Maximum Installs; rejected because it mixes measures.</td></tr>
-      <tr><td>Free=False but Price=0</td><td>28</td><td>Drop rows</td><td>Monetization is indeterminate; affected share is &lt;0.01%.</td><td>Recode as free; rejected because it contradicts the flag.</td></tr>
-      <tr><td>Rating 0 or missing</td><td>1,082,523</td><td>Set to NaN; add rated flag</td><td>Zero is not a score on the 1–5 scale. Keeping rows avoids survivorship bias.</td><td>Dropping unrated apps would remove about 47%, mostly low-demand apps.</td></tr>
-      <tr><td>Developer personal data</td><td>2,312,809</td><td>Drop columns</td><td>Identifying information is unnecessary for the question.</td><td>Hash IDs; unnecessary without developer-level analysis.</td></tr>
-      <tr><td>Installs stored as text ranges</td><td>2,312,809</td><td>Parse to 22 ranks, six tiers, and log10 floor</td><td>Buckets are ordinal; rank-based tests preserve that meaning.</td><td>Maximum Installs retained only as a robustness check.</td></tr>
-      <tr><td>No ad-spend variable</td><td>2,312,809</td><td>Derive five monetization models</td><td>Uses recorded app-level free/ads/IAP flags.</td><td>External category benchmark rejected as unverifiable and not app-level.</td></tr>
-      <tr><td>Paid apps in non-USD currency</td><td>0</td><td>Keep; do not convert</td><td>Price is descriptive; tests use the Free/Paid flag.</td><td>2021 FX conversion was unnecessary precision.</td></tr>
-      <tr><td>Extreme prices above $100</td><td>184</td><td>Keep; use medians</td><td>May be legitimate niche apps; rank methods are robust.</td><td>Capping rejected because it alters real observations.</td></tr>
-      <tr><td>Size text / varies by device</td><td>74,901</td><td>Parse MB; variable values to NaN</td><td>Size is not used in tests and is retained for the dashboard.</td><td>Median imputation rejected as unnecessary.</td></tr>
-      <tr><td>Missing release date</td><td>70,951</td><td>Keep; year is NaN</td><td>Release date is outside the research question.</td><td>Dropping would remove 3% for no analytical gain.</td></tr>
-      <tr><td>Exact / App Id duplicates</td><td>0</td><td>No action</td><td>App Id is unique.</td><td>—</td></tr>
-      <tr><td>Top 1% demand outliers</td><td>23,129</td><td>Keep; rerun without them</td><td>Blockbusters are real and define high demand.</td><td>Dropping rejected; robustness result is reported.</td></tr>
-    </tbody>
-  </table>
+  <h2>Data preparation</h2>
+  <div class="two-col"><div><h3>Source and scope</h3>
+    <p>The Kaggle source is <em>Google Play Store Apps</em> by gauthamp10. It is a snapshot from 15–16 June 2021. The raw file has 2,312,944 rows and 24 columns. Cleaning removes 135 rows: 107 have no usable install bucket and 28 have inconsistent paid flags. The result has 2,312,809 apps in 48 categories.</p>
+    <p>Google was chosen because it records install ranges for about 2.3M apps. It also records release dates and monetization flags. Apple’s data have rating counts, not installs, so the two stores cannot answer the same reach question.</p>
+  </div><div><h3>Outcome and cohort rule</h3>
+    <p>The main outcome is whether an app reached 100K+ installs by June 2021. The install field is a range, not an exact count. “Success” is compared within the same release year whenever time is involved. This reduces the age problem because older apps have had longer to collect installs.</p>
+    <p>It does not remove survivorship bias. Apps removed before June 2021 are absent. Early release counts are therefore likely undercounted.</p>
+  </div></div>
+  <table class="flow"><thead><tr><th>#</th><th>Preparation choice</th><th>Reason</th><th>Limit left behind</th></tr></thead><tbody>
+    <tr><td>1</td><td>Keep 1,082,523 unrated apps; set rating 0 or missing to NA.</td><td>Dropping 47% of listings would remove many low-reach apps.</td><td>Star analyses cover only 53% of apps.</td></tr>
+    <tr><td>2</td><td>Map 22 install labels to ordered ranks and six broad tiers.</td><td>The source reports ranges.</td><td>Apps inside one bucket cannot be separated.</td></tr>
+    <tr><td>3</td><td>Create five business models from Free, ads, and IAP flags.</td><td>These are recorded app-level fields.</td><td>Flags are observed in 2021 and may have changed after launch.</td></tr>
+    <tr><td>4</td><td>Parse release year and stop the historical story at 2020.</td><td>2021 is only a partial year.</td><td>Release date is missing for 70,951 listings.</td></tr>
+    <tr><td>5</td><td>Remove developer contact fields.</td><td>They are not needed and contain personal information.</td><td>No developer-level analysis is attempted.</td></tr>
+    <tr><td>6</td><td>Keep blockbusters and check results without the top 1%.</td><td>Large apps are part of the story.</td><td>The snapshot still misses removed apps.</td></tr>
+  </tbody></table>
+  <div class="callout small"><strong>Interpretation boundary:</strong> installs are downloads or reach. The dataset has no active use, retention, marketing spend, or install history. No chart can tell why a person downloaded an app.</div>
+  <h3>Analysis files</h3>
+  <p class="small">The association screen uses Spearman ρ² for ordered numeric fields and Kruskal ε² for groups, all against install rank. These values are descriptive strengths, not explained variance. Annual popular-app shares use each year’s 100K+ apps as the denominator. The forecast uses a damped trend selected by rolling validation and tested on 2019–2020.</p>
 </section>
-
 <section class="page">
-  <h2>3. EDA findings</h2>
-  <div class="three-col">
-    <div class="card"><div class="stat">500+</div><strong>Median install bucket</strong><br><span class="note">Paid median: 100+; free median: 500+.</span></div>
-    <div class="card"><div class="stat">8.0%</div><strong>Reach 100K+ overall</strong><br><span class="note">The positive class used in the optional model.</span></div>
-    <div class="card"><div class="stat">1.9%</div><strong>Paid share</strong><br><span class="note">44,933 paid apps.</span></div>
-  </div>
-  <p style="margin-top:.10in">The 100K+ share rises monotonically across the five models: Paid <strong>2.5%</strong>, plain Free <strong>3.5%</strong>, Free + Ads <strong>9.1%</strong>, Free + IAP <strong>18.8%</strong>, and Free + Ads + IAP <strong>32.1%</strong>. The ordering is unchanged at 10K+, 1M+, and among apps rated 4.5★+.</p>
-
-  <h3>Hypotheses, estimates, and interpretation</h3>
-  <table class="hypotheses">
-    <thead><tr><th>Test and hypotheses</th><th>Result and effect size</th><th>Plain-language interpretation</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Mann–Whitney U: Free vs Paid</strong><br>H0: bucket-rank distributions are the same.<br>H1: they differ, two-sided.</td><td>U = 40,707,472,153.5; p &lt; 0.001.<br>Rank-biserial <em>r</em> = <strong>0.20</strong>, 95% CI <strong>0.19–0.21</strong> (small).</td><td>A random paid app outranks a random free app only 40% of the time. Statistical significance is not practical importance at this sample size.</td></tr>
-      <tr><td><strong>Kruskal–Wallis: five models</strong><br>H0: all five bucket distributions are the same.<br>H1: at least one differs.</td><td>H = 223,920; p &lt; 0.001.<br>ε² = <strong>0.097</strong>, 95% CI <strong>0.094–0.099</strong> (medium).</td><td>Monetization model separates demand meaningfully. The overall test is followed by Holm-corrected pairwise rank tests.</td></tr>
-      <tr><td><strong>Pairwise post-hoc</strong><br>H0: each compared pair has the same rank distribution.<br>H1: the pair differs.</td><td>Paid vs plain Free: Holm p &lt; 0.001, <em>r</em> = <strong>0.04</strong> (negligible).<br>Paid vs Free + Ads + IAP: Holm p &lt; 0.001, <em>r</em> = <strong>0.61</strong> (large).</td><td>Charging money is not the principal divider. The largest observed separation appears when ads and in-app purchases are combined.</td></tr>
-      <tr><td><strong>χ²: Category × tier</strong><br>H0: install tier is independent of category.<br>H1: they are associated.</td><td>χ² = 205,955; df = 235; p &lt; 0.001.<br>Cramér’s V = <strong>0.13</strong>, 95% CI <strong>0.13–0.14</strong> (small-to-medium).</td><td>Category matters, but less than monetization, whose corresponding Cramér’s V is 0.18.</td></tr>
-    </tbody>
-  </table>
-
-  <div class="two-col">
-    <div>
-      <h3>Category pattern</h3>
-      <p>Simulation (35%), Role Playing (33%), and Racing (28%) have the highest 100K+ shares. Events (1%), Business (2%), and Food &amp; Drink (2%) are lowest. Education is the largest category at 241K apps and reaches 100K+ at 4.8%.</p>
-    </div>
-    <div>
-      <h3>Robustness and scope</h3>
-      <p>The free–paid effect remains <em>r</em> = 0.20 using Maximum Installs and <em>r</em> = 0.19 after removing the top 1%. Free ranks higher in 41 of 45 categories with at least 30 paid apps; the effect is negligible in 11.</p>
-    </div>
-  </div>
-  <div class="callout small"><strong>Inference rule:</strong> all reported p-values are below 0.001, as expected with about 2.3M observations. Conclusions therefore rest on effect sizes, confidence intervals, rank comparisons, and robustness—not significance alone.</div>
+  <h2>EDA findings and statistical tests</h2>
+  <div class="three-col"><div class="card"><div class="stat">117×</div><strong>Growth in listed releases</strong><br><span class="note">2010 to 2020.</span></div><div class="card"><div class="stat">500+</div><strong>Median install bucket</strong><br><span class="note">54% stay below 1,000.</span></div><div class="card"><div class="stat">8.0%</div><strong>Reach 100K+</strong><br><span class="note">The “noticed” threshold.</span></div></div>
+  <h3 style="margin-top:.12in">Association screen</h3>
+  <table><thead><tr><th>Recorded factor</th><th>Strength</th><th>Reading</th></tr></thead><tbody>
+    <tr><td>Number of ratings</td><td>0.697</td><td>Strongest, but two-way and partly another measure of reach.</td></tr><tr><td>Release year</td><td>0.122</td><td>Older apps have had more time.</td></tr><tr><td>Star rating</td><td>0.103</td><td>Two-way; only 53% coverage.</td></tr><tr><td>Monetization model</td><td>0.097</td><td>Strongest screened developer choice.</td></tr><tr><td>Category / Has ads / Has IAP</td><td>0.064 / 0.063 / 0.047</td><td>Smaller recorded relationships.</td></tr><tr><td>Size / Content rating / Price / Editors’ Choice</td><td>0.004 / 0.004 / 0.002 / 0.001</td><td>Little separation in this screen.</td></tr>
+  </tbody></table>
+  <h3>Formal tests and effect sizes</h3>
+  <table class="small"><thead><tr><th>Question and test</th><th>Result</th><th>Verdict</th></tr></thead><tbody>
+    <tr><td>Do five monetization models have the same install ranks? Kruskal–Wallis.</td><td>H = 223,920; p &lt; 0.001; ε² = 0.097, 95% CI 0.094–0.099.</td><td>They differ by a medium amount.</td></tr>
+    <tr><td>Is Paid different from plain Free? Holm-corrected rank test.</td><td>p &lt; 0.001; rank-biserial r = 0.04.</td><td>The separation is negligible.</td></tr>
+    <tr><td>Is Paid different from Free + Ads + IAP?</td><td>p &lt; 0.001; r = 0.61.</td><td>The separation is large.</td></tr>
+    <tr><td>Are category and install tier associated? χ² test.</td><td>χ² = 205,955; df = 235; p &lt; 0.001; Cramér’s V = 0.13, 95% CI 0.13–0.14.</td><td>Category matters, but less than monetization, V = 0.18.</td></tr>
+    <tr><td>Does free–paid hold inside category?</td><td>Free ranks higher in 41 of 45 categories with at least 30 paid apps.</td><td>The result is not only category mix.</td></tr>
+  </tbody></table>
+  <div class="callout small"><strong>Stars do not explain installs here.</strong> Within review-count bands, higher star bands do not have a higher 100K+ rate. For 101–1K ratings, the rates are 22.9%, 29.2%, 22.6%, and 9.8% from the lowest to highest star band. This does not prove that stars hurt downloads. Small-app 5-star inflation, different review rates, and two-way feedback remain.</div>
 </section>
-
 <section class="page">
-  <h2>4. Visualization story</h2>
-  <div class="section-tag">Charts 01–02 · distribution to headline result</div>
-  <div class="chart-block">
-    <figure class="wide-figure">
-      <img src="../figures/01_install_distribution.png" alt="Bar chart showing the distribution of apps across ordered install buckets.">
-      <figcaption><strong>Chart 01 — Install distribution.</strong> <span class="takeaway">Takeaway:</span> the typical app is small—the median is the 500+ bucket and only 2.1% reach 1M+. <strong>Design:</strong> one bar per ordinal store bucket preserves the source scale; the axis begins at zero, buckets retain their order, and only the median is highlighted so a skewed mean does not dominate the story.</figcaption>
-    </figure>
-  </div>
-  <div class="chart-block">
-    <figure class="wide-figure">
-      <img src="../figures/02_reach_100k_by_monetization.png" alt="Horizontal bars comparing the percentage reaching 100,000 installs by monetization model.">
-      <figcaption><strong>Chart 02 — Reach 100K+ by monetization.</strong> <span class="takeaway">Takeaway:</span> 2.5% of paid apps reach 100K+, versus 32.1% of Free + Ads + IAP apps. <strong>Design:</strong> sorted horizontal bars accommodate long labels; a zero baseline makes lengths honest; direct percentage and sample-size labels keep colour from carrying meaning alone; Wilson 95% intervals show sampling precision.</figcaption>
-    </figure>
-  </div>
-  <div class="callout small"><strong>Narrative role:</strong> Chart 01 establishes why ranks and medians are necessary. Chart 02 then states the central association in a reader-friendly threshold metric before later charts test whether the result is a cut-off or composition artifact.</div>
+  <h2>Visualization story: the rush and the crowd</h2>
+  <figure class="wide-figure"><img src="../figures/11_store_flood.png" alt="Annual Google Play releases still listed, 2010 to 2020."><figcaption><strong>Figure 11 — How crowded did the store get?</strong> <strong>Chart type and why:</strong> a time-series view shows growth across ordered years. <span class="takeaway">Takeaway:</span> listed releases rose from 4,641 in 2010 to 544,872 in 2020, about 117×. <strong>Caveat:</strong> removed apps are missing, so early years are likely undercounted.</figcaption></figure>
+  <figure class="wide-figure"><img src="../figures/01_install_distribution.png" alt="Distribution across ordered install buckets."><figcaption><strong>Figure 01 — Did most apps get noticed?</strong> <strong>Chart type and why:</strong> ordered bars preserve Google’s bucket scale and show the long tail. <span class="takeaway">Takeaway:</span> the median is 500+; 54% never reach 1,000, and 2.1% reach 1M+. <strong>Caveat:</strong> each label is a range, not an exact count.</figcaption></figure>
+  <figure class="wide-figure"><img src="../figures/13_what_relates_to_installs.png" alt="Ranked screen of factors associated with install rank."><figcaption><strong>Figure 13 — What recorded factors are related to installs?</strong> <strong>Chart type and why:</strong> sorted bars put measures on one descriptive scale. <span class="takeaway">Takeaway:</span> rating count is strongest at 0.697, followed by release year at 0.122, star rating at 0.103, and monetization at 0.097. <strong>Caveat:</strong> the measures are not causal importance or explained variance.</figcaption></figure>
+  <div class="callout small"><strong>Verdict:</strong> the gold rush created a crowded store where most listings remained small. Reviews and age are tied to observed reach, but neither gives a clean explanation.</div>
 </section>
-
 <section class="page">
-  <h2>4. Visualization story <span class="note">(continued)</span></h2>
-  <div class="section-tag">Charts 03–04 · test the threshold, then category</div>
-  <div class="chart-block">
-    <figure class="mid-figure">
-      <img src="../figures/03_tier_distribution_by_monetization.png" alt="One-hundred-percent stacked bars showing all install tiers by monetization model.">
-      <figcaption><strong>Chart 03 — Full tier distribution.</strong> <span class="takeaway">Takeaway:</span> paid and plain-free apps cluster in lower tiers, while ad/IAP combinations shift the whole distribution upward. <strong>Design:</strong> 100% stacked bars answer whether Chart 02 depends on 100K+; the ordered tiers use a single light-to-dark blue ramp, avoiding a rainbow scale and the collapse caused by box plots of bucketed data.</figcaption>
-    </figure>
-  </div>
-  <div class="chart-block">
-    <figure class="side-figure">
-      <img src="../figures/04_category_reach.png" alt="Ranked dot plot of 48 categories by share reaching 100,000 installs.">
-      <figcaption><strong>Chart 04 — Category reach.</strong> <span class="takeaway">Takeaway:</span> category outcomes vary widely—Simulation reaches 35%, while Events reaches 1%—but the category association is weaker than monetization. <strong>Design:</strong> a ranked dot plot is lighter than 48 bars; a shared scale and the 8.0% reference line support comparison; dot size encodes category sample size so small groups are not read as equally stable.</figcaption>
-    </figure>
-  </div>
+  <h2>Visualization story: reviews and business models</h2>
+  <figure class="mid-figure"><img src="../figures/14_stars_within_review_bands.png" alt="100K-plus rate by star band within rating-count bands."><figcaption><strong>Figure 14 — Do star ratings explain installs after holding review volume roughly fixed?</strong> <strong>Chart type and why:</strong> grouped marks compare star bands inside review-count bands. <span class="takeaway">Takeaway:</span> support is not found. Rates are 0.9%, 1.0%, 0.7%, 0.3% for 11–100 ratings; 22.9%, 29.2%, 22.6%, 9.8% for 101–1K; and 91.0%, 92.6%, 88.6%, 73.0% for 1K–10K. <strong>Caveat:</strong> this does not show that better ratings reduce installs.</figcaption></figure>
+  <figure class="wide-figure"><img src="../figures/02_reach_100k_by_monetization.png" alt="Share reaching 100K installs by monetization model."><figcaption><strong>Figure 02 — Which business model did noticed apps use?</strong> <strong>Chart type and why:</strong> sorted horizontal bars give long labels room and start at zero. <span class="takeaway">Takeaway:</span> rates rise from Paid 2.5% and plain Free 3.5% to Free + Ads 9.1%, Free + IAP 18.8%, and Free + Ads + IAP 32.1%. <strong>Caveat:</strong> 2021 flags may have been added after success.</figcaption></figure>
+  <figure class="wide-figure"><img src="../figures/12_business_model_shift.png" alt="Business-model share of releases and popular apps over time."><figcaption><strong>Figure 12 — How did the winner mix change?</strong> <strong>Chart type and why:</strong> lines compare the same shares through time. <span class="takeaway">Takeaway:</span> Paid fell from 17.0% to 1.0% of releases and 3.3% to 0.1% of hits. Free + Ads + IAP fell from 12.3% to 5.4% of releases but rose from 17.4% to 30.1% of that year’s hits. <strong>Caveat:</strong> direction is unknown.</figcaption></figure>
 </section>
-
 <section class="page">
-  <h2>4. Visualization story <span class="note">(continued)</span></h2>
-  <div class="section-tag">Charts 05–06 · interaction and within-category check</div>
-  <div class="two-col">
-    <figure class="tall-figure">
-      <img src="../figures/05_category_x_monetization_heatmap.png" alt="Heatmap showing the 100,000-install share for category by monetization combinations.">
-      <figcaption><strong>Chart 05 — Category × monetization.</strong> <span class="takeaway">Takeaway:</span> the monetization gradient repeats across the largest categories. <strong>Design:</strong> a matrix reveals interaction compactly; each cell prints its value, the sequential blue scale represents magnitude, and groups under 100 apps are blanked and marked rather than over-interpreted.</figcaption>
-    </figure>
-    <figure class="tall-figure">
-      <img src="../figures/06_free_vs_paid_within_category.png" alt="Diverging dot plot of free-versus-paid rank-biserial effect sizes within categories.">
-      <figcaption><strong>Chart 06 — Free vs Paid within category.</strong> <span class="takeaway">Takeaway:</span> free ranks higher in 41 of 45 eligible categories, but the difference nearly vanishes in several game genres. <strong>Design:</strong> the zero-centered effect-size plot exposes reversals hidden by an aggregate; shaded magnitude bands direct attention to size rather than side alone.</figcaption>
-    </figure>
-  </div>
-  <h3 style="margin-top:.10in">Accessibility evidence</h3>
-  <div class="two-col">
-    <div class="small">
-      <p>The categorical colours use the Okabe–Ito colourblind-safe palette consistently by monetization model. The validator’s worst simulated colourblind pair is <strong>ΔE 11.0</strong>, above the target of <strong>8</strong>. Bars and heatmap cells are directly labelled; ordered quantities use a single-hue ramp; the dashboard also supplies a table view.</p>
-    </div>
-    <figure class="cvd">
-      <img src="../figures/cvd_check.png" alt="Original headline chart and simulations under deuteranopia, protanopia, and tritanopia.">
-      <figcaption><strong>CVD check.</strong> Original plus deuteranopia, protanopia, and tritanopia simulations; labels preserve meaning even if colours converge.</figcaption>
-    </figure>
-  </div>
+  <h2>Visualization story: category checks</h2>
+  <figure class="side-figure"><img src="../figures/06_free_vs_paid_within_category.png" alt="Free versus paid effect sizes within categories."><figcaption><strong>Figure 06 — Is the business-model pattern only a category effect?</strong><br><br><strong>Chart type and why:</strong> a diverging effect-size plot compares direction and size across many categories.<br><br><span class="takeaway">Takeaway:</span> free apps rank higher in 41 of 45 testable categories. Paid versus plain free is negligible at r = 0.04, while Paid versus Free + Ads + IAP is large at r = 0.61.<br><br><strong>Caveat:</strong> category comparisons do not control for marketing, quality, age, or later monetization changes.</figcaption></figure>
+  <figure class="heat-figure"><img src="../figures/08_category_cohort_lift_heatmap.png" alt="Same-release-year category lift heatmap."><figcaption><strong>Figure 08 — Which categories beat apps released in the same year?</strong> <strong>Chart type and why:</strong> an annotated heatmap shows category-by-year lift without 48 overlapping lines. <span class="takeaway">Takeaway:</span> median lift is 3.61× for Simulation, 3.22× Racing, 2.58× Dating, 2.53× Role Playing; 0.32× Business, 0.49× Medical, and 0.52× News and Travel. <strong>Caveat:</strong> lift reduces age bias, not survivorship or confounding.</figcaption></figure>
 </section>
-
 <section class="page">
-  <h2>5. Trends and forecast</h2>
-  <div class="callout small"><strong>Age caveat.</strong> Raw installs cannot be trended across release years: 47.6% of 2010 releases reached 100K+ by June 2021, versus 3.7% of 2020 releases and 1.7% of partial-year 2021. Supply is therefore measured as annual release share, success as lift against the same release cohort, and fitting stops at 2020. Removed apps still create survivorship bias.</div>
-  <div class="two-col">
-    <div>
-      <h3>Question: which types are gaining supply share?</h3>
-      <p class="small">Category and year are associated but weakly (overall Cramér’s V = <strong>0.065</strong>). Within Games, Adventure rises from 0.4% to 6.8% of releases while Sports falls from 31.5% to 10.3%. Within Apps, Music &amp; Audio rises from 3.7% to 9.3%, while Tools falls from 14.7% to 7.3%.</p>
-      <figure class="trend-figure"><img src="../figures/07_release_share_small_multiples.png" alt="Small multiples showing annual category release share within Games or Apps and store-wide."><figcaption><strong>Chart 07 — Release-share facets.</strong> Solid lines use the within-group denominator; dashed lines use all releases. Facets prevent 48 overlapping lines.</figcaption></figure>
-    </div>
-    <div>
-      <h3>Question: who succeeds versus same-year peers?</h3>
-      <p class="small">Simulation is above the yearly 100K+ average in all 11 cohorts, with median lift <strong>3.61</strong>. Business is below average in 10 of 11, with median lift <strong>0.32</strong>. Lift adjusts for time-on-store mechanically, not for quality, marketing, or survival in the store.</p>
-      <figure class="trend-figure"><img src="../figures/08_category_cohort_lift_heatmap.png" alt="Heatmap of category 100K-plus rate divided by the overall rate for each release year."><figcaption><strong>Chart 08 — Same-cohort lift.</strong> Printed values keep the matrix readable without relying on colour; 1.0 is the yearly average.</figcaption></figure>
-    </div>
-  </div>
+  <h2>Visualization story: what users installed next</h2>
+  <figure class="trend-figure"><img src="../figures/16_what_users_installed_by_year.png" alt="Category share of each release year's apps reaching 100K installs, with forecast."><figcaption><strong>Figure 16 — Which kinds of apps did users install most, year by year, and next?</strong> <strong>Chart type and why:</strong> the trend uses each year’s 100K+ apps as the denominator, so it follows the popular-app mix. <span class="takeaway">Takeaway:</span> from 2011–13 to 2018–20, Simulation rises 0.6% to 5.5% (+5.0 points), Entertainment 5.5% to 9.8% (+4.2), Action +2.9, Adventure +2.5, Role Playing +2.0, Photography +1.3. News falls 4.1% to 0.6% (−3.5), Books 5.6% to 2.7% (−2.9), Maps −2.0, and Lifestyle, Productivity, Finance each −1.9. <strong>Caveat:</strong> each app counts once; this is not usage time.</figcaption></figure>
+  <h3>Forecast check</h3>
+  <p>The damped trend uses d = 0.2, selected with rolling validation for 2015–2018 and tested on 2019–2020. MAE is 0.54 percentage points, only just better than the naive model at 0.55. Trends move slowly.</p>
+  <table><thead><tr><th>2020–2022 rise</th><th>Change</th><th>2020–2022 fall</th><th>Change</th></tr></thead><tbody>
+    <tr><td>Simulation</td><td>+0.28 pp</td><td>News &amp; Magazines</td><td>−0.20 pp</td></tr><tr><td>Entertainment</td><td>+0.25 pp</td><td>Books &amp; Reference</td><td>−0.15 pp</td></tr><tr><td>Action</td><td>+0.16 pp</td><td>Maps &amp; Navigation</td><td>−0.12 pp</td></tr><tr><td>Adventure</td><td>+0.14 pp</td><td>Productivity</td><td>−0.11 pp</td></tr>
+  </tbody></table>
+  <div class="callout"><strong>Verdict:</strong> among apps that reached 100K+ within release-year cohorts, the mix shifted from reading, learning, and utility categories toward entertainment and games.</div>
 </section>
-
 <section class="page">
-  <h2>5. Trends and forecast <span class="note">(continued)</span></h2>
-  <div class="two-col">
-    <figure class="trend-figure">
-      <img src="../figures/09_category_share_forecast.png" alt="Actual category release shares through 2020 and dashed forecasts for 2021 and 2022 with bands.">
-      <figcaption><strong>Chart 09 — Forecast.</strong> A damping factor of 0.15 was chosen using 2016–2018 rolling validation. On untouched 2019–2020, MAE is <strong>0.54 pp</strong> versus 0.56 for a fixed-2018-share baseline and 1.12 for the undamped linear trend. The Jan–Jun 2021 composition check has MAE 0.59 pp and rank ρ = 0.979, but is not a full-year test.</figcaption>
-    </figure>
-    <figure class="trend-figure">
-      <img src="../figures/10_reviews_vs_demand.png" alt="Hexbin of star rating against rating count and bars showing perfect-rating share by rating-count bin.">
-      <figcaption><strong>Chart 10 — Reviews are outcomes, not explanations.</strong> Rating Count correlates <strong>0.835</strong> with install rank and is excluded as post-launch leakage. Rating correlates −0.321; perfect 5.0 scores fall from 23.3% with 2–10 reviews to 0.8% with 101–1K, showing small-sample inflation.</figcaption>
-    </figure>
-  </div>
-  <table class="small">
-    <thead><tr><th>Forecast model</th><th>2019–2020 MAE</th><th>MAPE</th><th>RMSE</th></tr></thead>
-    <tbody><tr><td>Damped trend (d = 0.15)</td><td><strong>0.54 pp</strong></td><td>15.07%</td><td>0.86 pp</td></tr><tr><td>Naive, hold 2018</td><td>0.56 pp</td><td>15.18%</td><td>0.90 pp</td></tr><tr><td>Linear trend</td><td>1.12 pp</td><td>33.38%</td><td>1.64 pp</td></tr></tbody>
-  </table>
-  <p class="note">The forecast extrapolates category composition, not installs or commercial success. Its small improvement over naive persistence and wide residual bands argue for restrained language.</p>
+  <h2>Visualization story: portrait of a winner</h2>
+  <figure class="mid-figure"><img src="../figures/15_portrait_of_a_winner.png" alt="Comparison of top two percent apps with all other apps."><figcaption><strong>Figure 15 — What traits do 1M+ apps share?</strong> <strong>Chart type and why:</strong> paired comparisons set the top 2% against all other listings. <span class="takeaway">Takeaway:</span> among 47,944 apps at 1M+, 39% are Free + Ads + IAP versus 5% of others; 41% are games versus 16%; 16% are plain free versus 47%; and 0.2% are paid versus 2%. Median size is 26 MB versus 10 MB. Median release year is 2016 versus 2019. <strong>Caveat:</strong> shared traits are not proven reasons. Older apps have more time, and monetization can change after launch.</figcaption></figure>
+  <h2>Interactive dashboard</h2>
+  <p>The self-contained dashboard has two tabs. The Monetization tab keeps its category, model, rating, and threshold filters. It lets the reader check the model ordering at 10K+, 100K+, or 1M+ and inside a category.</p>
+  <p>The Trends tab answers a different question. The Games/Apps radio limits the category list only. The first chart shows the chosen category’s share of all 100K+ apps from each release year, 2011–2020. The lift heatmap keeps the same-year comparison. The forecast extends the popular-app share to 2021 and 2022 with a dashed line.</p>
+  <div class="callout small"><strong>Why interaction helps:</strong> 48 categories would make one static line chart unreadable. A picker gives one clear line, hover gives exact values, and the fixed denominator is stated in the heading and axis.</div>
+  <h3>Usability plan</h3><p>Peer tasks ask users to select Simulation, read its 2020 share, interpret lift above 1, and distinguish observed years from forecast years. Results stay blank until real peers complete the test.</p>
 </section>
-
 <section class="page">
-  <h2>6. Interactive dashboard</h2>
-  <p>The deliverable is a self-contained offline HTML dashboard built from <strong>6,205 pre-aggregated monetization count rows</strong> plus compact trend tables, rather than sending 2.3M records to the browser. The Monetization tab retains category/model/rating filters, threshold controls, linked bars, hover n, KPI tiles, and a table. A Trends tab adds a Games/Apps filter, category picker, release-share line, same-cohort lift heatmap, and dashed forecast with an uncertainty band and partial-2021 check.</p>
-  <div class="callout"><strong>What interaction adds:</strong> it turns static claims into checks. A reader can change the threshold, inspect any of 48 categories, isolate 4.5★+ apps, and watch every linked chart and KPI update. This tests cut-off sensitivity and possible quality composition without requiring dozens of extra static charts.</div>
-  <h3>Usability-test plan—not completed</h3>
-  <p><strong>Peer results are not yet available.</strong> The planned test uses three peers for about 5–7 minutes each. Each participant will think aloud while completing six tasks: identify the leading model at 100K+, change the threshold to 1M+, compare Education with all apps, isolate paid apps and notice small-n warnings, filter to 4.5★+, and reset. The observer will record unaided success, time, an ease rating from 1–5, confusing or unexpectedly non-clickable elements, colour/label clarity, and one requested change. No participant feedback is claimed in this report.</p>
-  <p class="small"><strong>Pre-peer self-testing changes:</strong> the tier legend was reordered low to high; groups below 100 apps gained grey “small n” treatment; and the main chart gained a table view because two palette colours have less than 3:1 contrast on white.</p>
-
-  <h2 style="margin-top:.20in">7. Bias and ethical considerations</h2>
-  <div class="two-col small">
-    <div>
-      <h3>Selection and measurement</h3>
-      <ul>
-        <li><strong>Survivorship:</strong> removed apps are absent, so the snapshot may overstate typical success.</li>
-        <li><strong>Time and region:</strong> one storefront view from June 2021 cannot represent every country or later market conditions.</li>
-        <li><strong>App age:</strong> raw installs fall sharply for recent cohorts; 2021 is partial and excluded from fitting.</li>
-        <li><strong>Bucket boundaries:</strong> 100K+ is a platform cut-off, and apps within a bucket can differ substantially.</li>
-        <li><strong>Self-report and labels:</strong> monetization flags are developer-declared, while category labels include distinctions such as Education versus Educational.</li>
-      </ul>
-    </div>
-    <div>
-      <h3>Interpretation and responsibility</h3>
-      <ul>
-        <li><strong>No causal inference:</strong> popular apps or larger studios may add monetization features; ads and IAP need not create demand.</li>
-        <li><strong>Large-n illusion:</strong> narrow intervals reflect sampling precision, not correction for systematic bias.</li>
-        <li><strong>Aggregation:</strong> overall percentages can hide category-specific patterns and small samples.</li>
-        <li><strong>Review leakage:</strong> Rating Count is a post-install demand proxy, not an explanatory cause, and Rating is unstable for small review samples.</li>
-        <li><strong>Privacy:</strong> developer email, website, account name, and privacy-policy URL were removed because they were unnecessary.</li>
-      </ul>
-    </div>
-  </div>
-  <p class="note">The figures mitigate presentation risk with zero-based bar axes, a stated heatmap cap, direct labels, sample-size encoding, small-n suppression, and full-distribution and within-category checks.</p>
+  <h2>Bias &amp; ethics</h2>
+  <table><thead><tr><th>Risk</th><th>Why it matters</th><th>Response</th></tr></thead><tbody>
+    <tr><td>Survivorship</td><td>Removed apps are absent, especially early.</td><td>Say “still listed” and treat the growth multiple as likely overstated.</td></tr>
+    <tr><td>Age</td><td>Older apps had longer to collect installs.</td><td>Compare success within release year.</td></tr>
+    <tr><td>Snapshot timing</td><td>Monetization flags are recorded in 2021.</td><td>Do not claim the model caused reach or existed at launch.</td></tr>
+    <tr><td>Review feedback loop</td><td>Reviews may affect choice; installs also create ratings.</td><td>Call the relationship two-way.</td></tr>
+    <tr><td>Missing detail</td><td>Ranges hide exact installs; no use or retention exists.</td><td>Use ranks and thresholds; call installs reach.</td></tr>
+    <tr><td>Representation</td><td>One store and removed listings are missing.</td><td>Do not generalize to all apps or users.</td></tr>
+    <tr><td>Privacy</td><td>Developer contact fields are not needed.</td><td>Remove personal fields.</td></tr>
+  </tbody></table>
+  <h2>Conclusions &amp; recommendation</h2>
+  <p>The project answers what happened: the listed store flooded, paid releases faded, freemium models became common among noticed apps, and the popular-app mix moved toward games and entertainment. Reviews and age are the strongest recorded relationships, while monetization is the strongest screened developer choice.</p>
+  <p>It does not answer why users download, whether they keep using an app, or which direction the monetization relationship runs. Use the results as a descriptive benchmark, not a recipe. A developer should not read 32.1% as the effect of adding ads and IAP.</p>
+  <p>Next data should include install history, marketing spend, review text, retention, active use, and monetization changes over time.</p>
+  <h2>Optional ML extension</h2>
+  <p>A logistic-regression baseline predicts 100K+ reach with ROC AUC 0.749, compared with 0.50 for the constant baseline. Accuracy is a trap: always predicting “not 100K+” is 92% accurate. Monetization may be post-launch, so AUC may be optimistic.</p>
+  <div class="source-line">Source: Kaggle gauthamp10/google-playstore-apps, June 2021 snapshot. Zeth Tang · CS133 · Fall 2026.</div>
 </section>
-
-<section class="page">
-  <h2>8. Conclusions and recommendation</h2>
-  <p class="lede">Demand in this Google Play snapshot is concentrated among free apps that combine ads and in-app purchases, but the result must be read as an <strong>association</strong>. Monetization model shows a medium overall relationship with install rank (ε² = 0.097), stronger than category by the comparable tier association (Cramér’s V 0.18 versus 0.13). The aggregate paid/free contrast is small, and the near-equivalence of paid and plain-free apps shows why the five-part model is more informative than price alone.</p>
-  <div class="two-col">
-    <div class="card">
-      <h3>Findings recommendation</h3>
-      <p>For app-store researchers, describe the observed concentration rather than prescribing that developers add ads or IAP. The data support “these models are associated with higher install tiers,” not “these features cause more installs.”</p>
-    </div>
-    <div class="card">
-      <h3>Method recommendation</h3>
-      <p>Treat public install buckets as ranks, compare success within release cohort, report effect sizes and held-out forecast error, retain unrated listings, show subgroup sizes, and exclude post-launch review counts from explanatory models.</p>
-    </div>
-  </div>
-  <p style="margin-top:.12in">The strongest evidence is triangulated: the threshold share, full tier distribution, five-model rank test, within-category comparison, and robustness checks all point in the same direction. The limitations remain substantive: an observational cross-section cannot separate product quality, brand, marketing, studio resources, app age, reverse direction, or omitted market context.</p>
-
-  <h2 style="margin-top:.25in">9. Optional ML extension</h2>
-  <p>A logistic-regression baseline asks whether pre-launch choices—category, monetization, price, content rating, and size—predict reaching 100K+. Rating count, rating, Editors’ Choice, install fields, and release year are excluded to avoid target leakage and post-launch/time-on-store information.</p>
-  <table>
-    <thead><tr><th>Model</th><th>Accuracy</th><th>Balanced accuracy</th><th>ROC AUC</th></tr></thead>
-    <tbody>
-      <tr><td>Always “not 100K+”</td><td>0.920</td><td>0.500</td><td>0.500</td></tr>
-      <tr><td>Logistic regression</td><td>0.712</td><td>0.682</td><td><strong>0.749</strong></td></tr>
-    </tbody>
-  </table>
-  <p>The model recalls <strong>65%</strong> of 100K+ apps, but only <strong>17%</strong> of its positive predictions are correct. Category AUC ranges from 0.52 for Personalization to 0.81 for Auto &amp; Vehicles. Thus the selected choices contain useful signal but leave much of demand unexplained; the model is a descriptive baseline, not a launch decision tool, and it inherits the snapshot’s selection bias.</p>
-  <div class="callout small"><strong>Final takeaway:</strong> with very large observational data, the crucial questions are not merely whether a difference is significant, but how large it is, whether it survives reasonable alternative definitions, and which biases the dataset cannot resolve.</div>
-
-  <div class="source-line">Prepared from the project’s executed notebooks, cleaning log, test-results file, decision log, visualization rationale, dashboard plan, and results summary. All install values reported from store buckets are expressed as thresholds or bucket labels, never as exact counts.</div>
-</section>
-
 </body>
 </html>
