@@ -281,7 +281,7 @@ for ax, cat in zip(axes.flat, rising + falling):
     ax.set_ylim(0, max(s.max(), fc.loc[cat, 2022] * 100) * 1.3); ax.set_xticks([2012, 2016, 2020, 2022])
 for ax in axes[:, 0]:
     ax.set_ylabel('% of that year’s 100K+ apps')
-fig.suptitle('Users’ installs shifted from reading and learning apps to entertainment and games',
+fig.suptitle('Popular apps moved from reading and learning toward games and entertainment',
              x=.01, ha='left', fontsize=15, fontweight='bold', y=1.02)
 footer(fig, f'solid = actual share of each release year’s 100K+ apps; dashed = damped-trend forecast '
             f'(2019–20 test error {mae_d:.2f} pp vs {mae_n:.2f} pp for "same as 2018")', y=-.03)
@@ -330,7 +330,7 @@ ax.set_yticks(range(len(order))); ax.set_yticklabels(order); ax.grid(axis='y', v
 ax.set_xlim(-6, 62); ax.set_ylim(-.6, len(order) - .4); ax.set_xlabel('% of apps with this trait')
 ax.scatter([], [], color=BLUE, marker='D', label=f'Top 2% (1M+ installs, n = {len(top):,})')
 ax.scatter([], [], color=GREY, label='All other apps'); ax.legend(frameon=False, loc='lower right', bbox_to_anchor=(1, .02))
-ax.set_title('A typical winner: a free app earning from ads + in-app purchases')
+ax.set_title('What the top 2% of apps have in common')
 footer(fig, f'median size {med["size_top"]:.0f} MB vs {med["size_rest"]:.0f} MB; median release year {med["year_top"]} vs {med["year_rest"]}; shared traits, not proven reasons')
 fig.savefig(FIG / '15_portrait_of_a_winner.png'); plt.show()
 
