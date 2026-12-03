@@ -1,55 +1,47 @@
-# Story Flow: How the Reasoning Unfolds
+# Story Flow: The App Gold Rush
 
-The talk follows the order a person naturally thinks through this project:
-question → doubts → decisions → evidence → findings → stress tests → limits → recommendation.
-Diamonds are decision points. Each subgraph matches a section of `SPEECH.md`.
+The June 2021 snapshot lets us replay what happened on Google Play from 2010–2020. The story follows one chain: question → assumption → graph → what it shows → verdict.
 
 ```mermaid
 flowchart TD
-  subgraph Q["Question"]
-    Q1["What separates downloaded apps?"] --> Q2{"Is demand comparable across stores?"}
-  end
-  subgraph D["Decisions"]
-    D1["Use Google install tiers"] --> D2["Use recorded monetization flags"] --> D3["Keep never-rated apps"] --> D4{"Are p-values informative here?"}
-    D4 -->|No| D5["Report ranks and effect sizes"]
-  end
-  Q2 -->|No| D1
-  subgraph F["Findings"]
-    F1["Demand is extremely skewed"] --> F2["Paid vs plain free: negligible"] --> F3["Ads plus IAP: large gap"] --> F4["Category matters less"] --> F5["Pattern holds across categories"]
-  end
-  D5 --> F1
-  subgraph T["Dashboard test"]
-    T1{"Does the pattern survive filters?"} --> T2["Raise threshold to 1M+"] --> T3["Keep only 4.5★+ apps"] --> T4["Inspect Education and sample size"]
-  end
-  F5 --> T1
-  subgraph N["Trend beat"]
-    N1{"Can raw installs be trended?"} -->|No: apps age| N2["Use release share + same-year lift"] --> N3["Release mix changes weakly: V = 0.065"] --> N4["Damped forecast: 0.54 pp MAE"] --> N5{"Can reviews explain demand?"}
-    N5 -->|No: post-launch proxy| N6["Rating Count ρ = 0.835 with install rank"] --> N7{"Can launch choices predict reach?"}
-    N7 -->|Partly| N8["Leakage-aware model: 0.749 AUC"]
-  end
-  T4 --> N1
-  subgraph L["Limits"]
-    L1["Removed apps are missing"] --> L2["One June 2021 snapshot"] --> L3["Buckets hide exact scale"] --> L4{"Can association prove causation?"}
-  end
-  N8 --> L1
-  subgraph R["Recommendation"]
-    R1["Describe association, not causation"] --> R2["Use ranks and effect sizes"] --> R3["Avoid cross-store proxy comparisons"]
-  end
-  L4 -->|No| R1
+  A["Why this dataset?"] --> B["Google has installs, dates, monetization, and 48 categories"]
+  B --> C["How crowded did the store get?"]
+  C --> D["Figure 11: listed releases grew 4,641 to 544,872"]
+  D --> E["Did most apps get noticed?"]
+  E --> F["Figure 01: median 500+; 54% below 1,000"]
+  F --> G["What is related to installs?"]
+  G --> H["Figure 13: reviews and age lead; monetization is strongest developer choice"]
+  H --> I["Do stars explain installs?"]
+  I --> J["Figure 14: not supported within review-count bands"]
+  J --> K["Which business models did winners use?"]
+  K --> L["Figures 02, 12, 06: freemium association; direction unknown"]
+  L --> M["What did users install, year by year?"]
+  M --> N["Figures 16 and 08: compare within release year"]
+  N --> O["Popular mix shifts toward games and entertainment"]
+  O --> P["What does a winner look like?"]
+  P --> Q["Figure 15: top-2% portrait, not a recipe"]
+  Q --> R["Goal met, with causal and usage questions left open"]
 ```
 
-## The nine beats
+## Story beats
 
-| # | Question at that moment | Answer | Evidence |
-|---|---|---|---|
-| 1 | Can I compare demand across stores? | No: Google installs only; recorded monetization flags instead of ad spend (D1, D5) | Chart 01 |
-| 2 | Could cleaning make the store look better? | Keep 1,082,523 never-rated apps; remove only 135 broken rows (D9) | Chart 01, cleaning log |
-| 3 | With millions of apps, what can I trust? | Ranks and effect sizes; outliers don't drive it (r 0.20 → 0.19) (D6, D12) | `02_clean_stats` robustness check |
-| 4 | Is charging money the divider? | Paid vs plain free r = 0.04 (negligible); Paid vs Free + Ads + IAP r = 0.61 (large); 2.5% vs 32.1% reach 100K+ | Charts 02, 03 |
-| 5 | Is it just category? | Category matters less (V = 0.13 vs 0.18); free ranks higher in 41 of 45 categories | Charts 04–06 |
-| 6 | Does it survive pushback? | At 1M+: 0.2% vs 13.4%. Among 4.5★+ apps: 3.7% vs 31.6% | Live dashboard |
-| 7 | Which types are trending, without confusing age with demand? | Use 2010–2020 release shares and same-year cohort lift; category × year association is weak (V = 0.065) | Charts 07–08, Trends tab |
-| 8 | What might trend next, and can reviews explain it? | Damped forecast MAE 0.54 pp; Rating Count tracks demand (ρ = 0.835) and is excluded as leakage | Charts 09–10, Trends tab |
-| 9 | Can it predict or prove cause? | Pre-launch model predicts partly (ROC AUC 0.749); all results are observational (D8, D13, D14, D20) | Prediction and limits slides |
+| # | Question | Assumption | Graph | What it shows | Verdict |
+|---|---|---|---|---|---|
+| 0 | Why this dataset? | Installs are a better reach measure than Apple rating counts. | Source comparison | Google also has monetization, dates, and 48 categories. | Use Google only. |
+| 1 | How crowded did the store get? | Count releases still listed in June 2021. | Figure 11 | **4,641 (2010) → 544,872 (2020), 117×.** | Confirmed, but early missing apps likely overstate growth. |
+| 2 | Did most apps get noticed? | Keep install ranges as ordered buckets. | Figure 01 | Median **500+**; **54%** below 1,000; **2.1%** at 1M+. | Most apps sank. |
+| 3 | What is related to installs? | Use rank-based descriptive strengths, not causal claims. | Figure 13 | Ratings count **0.697**, year **0.122**, stars **0.103**, monetization **0.097**. | Reviews and age lead, but cannot explain why. |
+| 3b | Do stars explain installs? | Compare stars within broad review-count bands. | Figure 14 | Higher stars do not have higher 100K+ rates inside the bands. | Not supported as an explanation. This does not prove harm. |
+| 4 | Which business models did winners use? | Treat 2021 flags as recorded traits, not known launch choices. | Figures 02, 12, 06 | 100K+ ranges from **2.5% Paid** to **32.1% Free + Ads + IAP**; free leads in 41/45 categories. | Association confirmed; direction unknown. |
+| 5 | What did users install most, year by year? | Each year's 100K+ apps are the denominator. | Figure 16 | The popular-app mix moves toward entertainment and games. | Installs shifted by category. |
+| 5b | Which categories stand out after age control? | Compare each category with all apps from the same release year. | Figure 08 | Simulation **3.61×** lift; Business **0.32×**. | Same-year gaps remain. |
+| 6 | What does a winner look like? | Describe 1M+ apps against the rest. | Figure 15 | More games and Free + Ads + IAP; older and larger median app. | Shared traits, not reasons. |
+| 7 | Goal met? | Separate answered and unanswered questions. | Conclusion | The decade and recorded relationships are described. | Why, retention, usage, and causal direction remain open. |
 
-*Plan and diagram drafted with Codex, reviewed against `RESULTS.md` and `DECISIONS.md`.*
+## Interpretation rules
+
+- “Noticed” always means 100K+ installs unless the top-2% portrait says 1M+.
+- Installs mean reach, not active use or retention.
+- Time comparisons use the same release-year cohort.
+- Reviews are two-way. People can read reviews before installing, and installs also create ratings.
+- Figures 07, 09, and 10 are superseded. Release share may appear only as background about developer supply.

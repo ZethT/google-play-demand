@@ -152,71 +152,108 @@ def add_notes(slide, text):
     tf.text = text
 
 
+STEPS = ["Flood", "Most sank", "Factors", "Reviews?", "Business model", "Over time", "What users installed", "Winner"]
+VERDICT_COLORS = {"CONFIRMED": GREEN, "NOT SUPPORTED": RGBColor(213, 94, 0), "LINK, NOT CAUSE": ORANGE}
+
+
+def add_tracker(slide, active):
+    x = 0.6
+    widths = [1.05, 1.25, 1.15, 1.2, 1.7, 1.35, 2.35, 1.1]
+    for i, (step, w) in enumerate(zip(STEPS, widths)):
+        on = i == active
+        done = i < active
+        shp = slide.shapes.add_shape(MSO_AUTO_SHAPE_TYPE.ROUNDED_RECTANGLE, Inches(x), Inches(1.13),
+                                     Inches(w), Inches(0.34))
+        shp.fill.solid()
+        shp.fill.fore_color.rgb = BLUE if on else (PALE_BLUE if done else WHITE)
+        shp.line.color.rgb = BLUE if (on or done) else LIGHT
+        add_text(slide, f"{i + 1}  {step}", x, 1.145, w, 0.3, size=11, bold=on,
+                 color=WHITE if on else (BLUE if done else MUTED), align=PP_ALIGN.CENTER,
+                 valign=MSO_ANCHOR.MIDDLE, margin=0.02)
+        x += w + 0.08
+
+
+def chain_slide(prs, blank, num, step, title, figure, question, assumption, shows, verdict, verdict_note,
+                notes, *, title_size=28):
+    s = prs.slides.add_slide(blank); set_background(s)
+    add_title(s, title, num, size=title_size)
+    add_tracker(s, step)
+    add_picture_contain(s, FIGURES / figure, 0.45, 1.62, 8.35, 5.5)
+    x, w = 8.98, 3.82
+    y = 1.62
+    for label, body, h, fill in [("QUESTION", question, 1.02, PALE_BLUE), ("ASSUMPTION", assumption, 1.16, WHITE),
+                                 ("WHAT THE GRAPH SHOWS", shows, 1.56, WHITE)]:
+        add_card(s, x, y, w, h, fill=fill, line=LIGHT)
+        add_text(s, label, x + 0.18, y + 0.08, w - 0.3, 0.26, size=10.5, color=BLUE if label == "QUESTION" else MUTED, bold=True)
+        add_text(s, body, x + 0.18, y + 0.34, w - 0.32, h - 0.4, size=13.5, color=INK, bold=label == "QUESTION")
+        y += h + 0.1
+    vc = VERDICT_COLORS[verdict]
+    add_card(s, x, y, w, 1.45, fill=WHITE, line=vc)
+    tag = s.shapes.add_shape(MSO_AUTO_SHAPE_TYPE.ROUNDED_RECTANGLE, Inches(x + 0.18), Inches(y + 0.14),
+                             Inches(2.1), Inches(0.34))
+    tag.fill.solid(); tag.fill.fore_color.rgb = vc; tag.line.fill.background()
+    add_text(s, "VERDICT: " + verdict, x + 0.18, y + 0.15, 2.1, 0.3, size=11, color=WHITE, bold=True,
+             align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, margin=0.02)
+    add_text(s, verdict_note, x + 0.18, y + 0.55, w - 0.32, 0.85, size=13, color=INK)
+    add_notes(s, notes)
+    return s
+
+
 def build_deck():
     prs = Presentation()
     prs.slide_width = SLIDE_W
     prs.slide_height = SLIDE_H
     blank = prs.slide_layouts[6]
+    N = NOTES
 
     # 1 — Title
     s = prs.slides.add_slide(blank); set_background(s)
     bar = s.shapes.add_shape(MSO_AUTO_SHAPE_TYPE.RECTANGLE, 0, 0, Inches(0.18), SLIDE_H)
     bar.fill.solid(); bar.fill.fore_color.rgb = BLUE; bar.line.fill.background()
-    add_label(s, "GOOGLE PLAY • 2,312,809 APPS", 0.85, 1.05, 3.25)
-    add_text(s, "What 2 Million Apps\nSay About Demand", 0.8, 1.55, 8.9, 1.75,
-             size=38, bold=True, valign=MSO_ANCHOR.MIDDLE)
-    add_text(s, "Demand by monetization and category, and what\u2019s trending", 0.85, 3.48,
-             8.8, 0.55, size=22, color=MUTED)
+    add_label(s, "GOOGLE PLAY • 2,312,809 APPS • 2010–2020", 0.85, 1.0, 4.6)
+    add_text(s, "The App Gold Rush", 0.8, 1.55, 8.9, 1.0, size=48, bold=True, valign=MSO_ANCHOR.MIDDLE)
+    add_text(s, "Who got noticed on Google Play, and why it changed", 0.85, 2.65, 8.8, 0.6, size=24, color=MUTED)
     add_text(s, "Zeth Tang", 0.85, 5.38, 3.0, 0.42, size=22, bold=True)
-    add_text(s, "CS133 • Fall 2026\nDecember 3, 2026", 0.85, 5.84, 3.5, 0.75,
-             size=18, color=MUTED)
-    # Abstract demand motif.
-    for i, (height, shade) in enumerate([(0.65, LIGHT), (1.05, LIGHT), (1.55, PALE_BLUE),
-                                         (2.15, BLUE), (2.85, BLUE)]):
-        x = 10.15 + i * 0.48
-        shp = s.shapes.add_shape(MSO_AUTO_SHAPE_TYPE.ROUNDED_RECTANGLE,
-                                 Inches(x), Inches(6.22 - height), Inches(0.28), Inches(height))
-        shp.fill.solid(); shp.fill.fore_color.rgb = shade; shp.line.fill.background()
-    add_text(s, "01", 12.45, 7.08, 0.38, 0.22, size=10, color=MUTED,
-             align=PP_ALIGN.RIGHT)
-    add_notes(s, NOTES[0])
+    add_text(s, "CS133 • Fall 2026", 0.85, 5.84, 4.0, 0.4, size=16, color=MUTED)
+    heights = [0.35, 0.6, 1.0, 1.7, 2.9]
+    for i, h in enumerate(heights):
+        b = s.shapes.add_shape(MSO_AUTO_SHAPE_TYPE.RECTANGLE, Inches(9.6 + i * 0.62), Inches(5.9 - h),
+                               Inches(0.42), Inches(h))
+        b.fill.solid(); b.fill.fore_color.rgb = BLUE if i >= 3 else LIGHT; b.line.fill.background()
+    add_text(s, "new apps per year", 9.6, 6.0, 3.0, 0.3, size=12, color=MUTED)
+    add_notes(s, N[0])
 
-    # 2 — Question + owned pipeline
+    # 2 — Goal and roadmap
     s = prs.slides.add_slide(blank); set_background(s)
-    add_title(s, "Two questions, one end-to-end owner", 2)
-    add_text(s, "How does demand differ by monetization and category, and by how much?\nWhich app types are trending each year, and what might trend next?",
-             0.72, 1.2, 11.9, 1.2, size=22, bold=True, align=PP_ALIGN.CENTER,
-             valign=MSO_ANCHOR.MIDDLE)
-    add_label(s, "SOLO: I OWNED EVERY STAGE", 4.55, 2.62, 4.22)
-    stages = ["Prepare", "Analyze", "Visualize", "Predict", "Evaluate"]
-    for i, stage in enumerate(stages):
-        x = 0.72 + i * 2.52
-        add_card(s, x, 3.4, 2.02, 1.12, fill=WHITE, line=BLUE)
-        add_text(s, str(i + 1), x + 0.14, 3.58, 0.34, 0.34, size=15, color=WHITE,
-                 bold=True, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
-        circ = s.shapes.add_shape(MSO_AUTO_SHAPE_TYPE.OVAL, Inches(x + 0.11), Inches(3.54),
-                                  Inches(0.4), Inches(0.4))
-        circ.fill.solid(); circ.fill.fore_color.rgb = BLUE; circ.line.fill.background()
-        # Re-add number above the circle after it is created.
-        add_text(s, str(i + 1), x + 0.11, 3.55, 0.4, 0.35, size=14, color=WHITE,
-                 bold=True, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
-        add_text(s, stage, x + 0.56, 3.58, 1.32, 0.34, size=19, bold=True,
-                 valign=MSO_ANCHOR.MIDDLE)
-        if i < len(stages) - 1:
-            conn = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x + 2.06),
-                                          Inches(3.96), Inches(x + 2.45), Inches(3.96))
-            conn.line.color.rgb = BLUE; conn.line.width = Pt(2)
-    add_text(s, "Data preparation → statistics → static charts + dashboard → model → evaluation",
-             1.1, 5.22, 11.1, 0.45, size=18, color=MUTED, align=PP_ALIGN.CENTER)
-    add_notes(s, NOTES[1])
+    add_title(s, "Goal: replay a decade of Google Play, like the Titanic", 2, size=30)
+    add_card(s, 0.6, 1.3, 5.9, 2.35, fill=PALE_BLUE, line=PALE_BLUE)
+    add_text(s, "TITANIC EXAMPLE", 0.85, 1.45, 5.4, 0.3, size=12, color=BLUE, bold=True)
+    add_text(s, "Who survived the sinking?\nWomen, children, 1st class.", 0.85, 1.8, 5.4, 1.0, size=20, bold=True)
+    add_text(s, "Outcome: survived • Factors: sex, class, age", 0.85, 2.95, 5.4, 0.4, size=14, color=MUTED)
+    add_card(s, 6.85, 1.3, 5.9, 2.35, fill=WHITE, line=BLUE)
+    add_text(s, "MY PROJECT", 7.1, 1.45, 5.4, 0.3, size=12, color=BLUE, bold=True)
+    add_text(s, "Who got noticed in the app flood?\nWhat did the winners have in common?", 7.1, 1.8, 5.4, 1.0, size=20, bold=True)
+    add_text(s, "Outcome: reached 100K+ installs • Factors: business model, category, reviews", 7.1, 2.95, 5.4, 0.55, size=14, color=MUTED)
+    add_text(s, "THE CHAIN OF QUESTIONS", 0.6, 3.95, 6.0, 0.3, size=12, color=MUTED, bold=True)
+    qs = ["How crowded did it get?", "Did most apps get noticed?", "What is related to installs?",
+          "Do star ratings explain it?", "Which business model won?", "How did that change?",
+          "What did users install most?", "What does a winner look like?"]
+    for i, q in enumerate(qs):
+        col, row = i % 4, i // 4
+        x, y = 0.6 + col * 3.07, 4.35 + row * 1.15
+        add_card(s, x, y, 2.9, 0.95, fill=WHITE, line=LIGHT)
+        add_text(s, str(i + 1), x + 0.15, y + 0.12, 0.4, 0.4, size=20, color=BLUE, bold=True)
+        add_text(s, q, x + 0.6, y + 0.12, 2.2, 0.75, size=14.5, color=INK)
+    add_text(s, "Each step: question → assumption → graph → verdict.   Solo project: I did every stage.", 0.6, 6.72, 12.0, 0.35, size=13, color=MUTED)
+    add_notes(s, N[1])
 
     # 3 — Why this dataset
     s = prs.slides.add_slide(blank); set_background(s)
-    add_title(s, "Why this dataset: it measures demand directly", 3)
+    add_title(s, "Why this dataset: it records installs for every app", 3)
     cols = [
-        ("WHAT IT IS", ["2.3M Google Play apps, 24 columns", "Scraped June 2021 (one snapshot)", "Kaggle: gauthamp10 · DbCL-1.0", "48 categories, released 2010–2021"], BLUE),
-        ("WHY I CHOSE IT", ["Installs for every app (Apple: ratings only)", "Real choices: paid · ads · in-app purchases", "Release dates → yearly trends", "Large enough to compare every category"], GREEN),
-        ("WHAT TO WATCH", ["Installs are ranges (\u201c10,000+\u201d)", "Removed apps are missing", "47% of apps never rated", "One storefront, one date"], ORANGE),
+        ("WHAT IT IS", ["2.3M Google Play apps, 24 columns", "Scraped June 2021 (one snapshot)", "Kaggle: gauthamp10 · DbCL-1.0", "Release dates 2010–2021, 48 categories"], BLUE),
+        ("WHY I CHOSE IT", ["Installs for every app (Apple: ratings only)", "Business model: paid · ads · in-app purchases", "Release dates let us replay history", "Big enough to compare every category"], GREEN),
+        ("WHAT IT CAN'T TELL US", ["Installs are ranges (“10,000+”)", "Removed apps are missing", "No usage or retention data", "No review text, only stars"], ORANGE),
     ]
     for i, (head, items, col) in enumerate(cols):
         x = 0.62 + i * 4.23
@@ -226,228 +263,117 @@ def build_deck():
         add_text(s, head, x + 0.3, 1.72, 3.3, 0.4, size=15, color=MUTED, bold=True)
         for j, item in enumerate(items):
             add_text(s, item, x + 0.3, 2.35 + j * 0.95, 3.3, 0.85, size=18, color=INK)
-    add_notes(s, NOTES[2])
-
-    # 4 — Three decisions
-    s = prs.slides.add_slide(blank); set_background(s)
-    add_title(s, "Three early decisions made the comparison defensible", 4)
-    cards = [
-        ("01", "One store, one measure", "Apple dropped", "Ratings measure reviews, not downloads.\nGoogle install tiers stay comparable."),
-        ("02", "Recorded behavior", "Monetization, not ad spend", "Paid • ads • in-app purchases\nFive observed models; no invented proxy."),
-        ("03", "Respect the scale", "Install tiers as ranks", "Public buckets are ordered data.\nChecked with Maximum Installs: same answer."),
-    ]
-    for i, (num, kicker, headline, body) in enumerate(cards):
-        x = 0.62 + i * 4.23
-        add_card(s, x, 1.42, 3.82, 4.72, fill=WHITE, line=LIGHT)
-        add_label(s, num, x + 0.28, 1.72, 0.62)
-        add_text(s, kicker.upper(), x + 1.02, 1.76, 2.48, 0.32, size=12,
-                 color=MUTED, bold=True)
-        add_text(s, headline, x + 0.3, 2.38, 3.2, 0.9, size=23, bold=True,
-                 valign=MSO_ANCHOR.MIDDLE)
-        add_text(s, body, x + 0.3, 3.55, 3.2, 1.45, size=18, color=MUTED)
-        if i == 2:
-            add_text(s, "✓  robustness check", x + 0.3, 5.42, 2.8, 0.34,
-                     size=15, color=GREEN, bold=True)
-    add_notes(s, NOTES[3])
+    add_text(s, "So “noticed” means downloads (reach), not whether people kept using the app.", 0.62, 6.55, 12.0, 0.4, size=15, color=BLUE, bold=True)
+    add_notes(s, N[2])
 
     # 4 — Prep
     s = prs.slides.add_slide(blank); set_background(s)
-    add_title(s, "Cleaning preserved the small apps others might erase", 5)
-    stats = [
-        ("2,312,944", "raw apps"), ("24", "raw columns"),
-        ("135", "broken rows removed"), ("1,082,523", "never-rated apps kept"),
-    ]
-    for i, (big, label) in enumerate(stats):
-        x = 0.72 + (i % 2) * 3.22
-        y = 1.48 + (i // 2) * 2.12
-        add_card(s, x, y, 2.86, 1.72, fill=WHITE, line=LIGHT)
-        add_text(s, big, x + 0.18, y + 0.28, 2.5, 0.55, size=27, bold=True,
-                 color=BLUE, align=PP_ALIGN.CENTER)
-        add_text(s, label, x + 0.18, y + 0.95, 2.5, 0.4, size=16, color=MUTED,
-                 align=PP_ALIGN.CENTER)
-    add_card(s, 7.52, 1.48, 5.06, 3.84, fill=PALE_BLUE, line=PALE_BLUE)
-    add_text(s, "Why keep unrated apps?", 7.9, 1.9, 4.3, 0.48, size=24, bold=True)
-    add_text(s, "Dropping them would remove mostly small apps and make the store look more successful than it is.",
-             7.9, 2.62, 4.18, 1.25, size=19, color=INK, valign=MSO_ANCHOR.MIDDLE)
-    add_text(s, "Data minimization: developer emails and names removed.",
-             7.9, 4.32, 4.15, 0.68, size=16, color=MUTED)
-    add_text(s, "2,312,809 clean apps", 0.82, 6.15, 11.7, 0.42, size=20,
-             bold=True, align=PP_ALIGN.CENTER)
-    add_notes(s, NOTES[4])
-
-    # 5 — Distribution
-    s = prs.slides.add_slide(blank); set_background(s)
-    add_title(s, "Demand is so skewed that averages mislead", 6)
-    add_picture_contain(s, FIGURES / "01_install_distribution.png", 0.62, 1.12, 12.1, 5.72)
-    add_notes(s, NOTES[5])
-
-    # 6 — Main finding
-    s = prs.slides.add_slide(blank); set_background(s)
-    add_title(s, "Ads + in-app purchases—not price—mark the big gap", 7, size=32)
-    add_picture_contain(s, FIGURES / "02_reach_100k_by_monetization.png", 0.52, 1.12, 8.72, 4.08)
-    add_card(s, 9.42, 1.28, 3.36, 3.72, fill=WHITE, line=LIGHT)
-    add_text(s, "EFFECT SIZE", 9.72, 1.58, 2.75, 0.3, size=12, color=MUTED, bold=True)
-    add_text(s, "r = 0.04", 9.72, 2.00, 2.75, 0.56, size=27, color=MUTED, bold=True)
-    add_text(s, "paid vs plain free\nnegligible", 9.72, 2.5, 2.75, 0.72, size=17, color=MUTED)
-    add_text(s, "r = 0.61", 9.72, 3.40, 2.75, 0.56, size=27, color=BLUE, bold=True)
-    add_text(s, "paid vs Free + Ads + IAP\nlarge", 9.72, 3.91, 2.75, 0.72, size=17, color=INK)
-    add_card(s, 1.05, 5.45, 11.25, 0.85, fill=PALE_BLUE, line=PALE_BLUE)
-    add_text(s, "Every p < 0.001 — with 2.3M apps, read effect sizes, not significance.",
-             1.28, 5.66, 10.78, 0.4, size=19, color=INK, bold=True,
-             align=PP_ALIGN.CENTER)
-    add_notes(s, NOTES[6])
-
-    # 7 — Category
-    s = prs.slides.add_slide(blank); set_background(s)
-    add_title(s, "Category is weaker—and free ranks higher in 41 of 45", 8, size=32)
-    add_picture_contain(s, FIGURES / "06_free_vs_paid_within_category.png", 0.55, 1.1, 5.2, 5.96)
-    add_card(s, 6.12, 1.35, 6.48, 1.25, fill=WHITE, line=LIGHT)
-    add_text(s, "V = 0.13", 6.43, 1.62, 2.15, 0.48, size=28, color=MUTED, bold=True,
-             align=PP_ALIGN.CENTER)
-    add_text(s, "CATEGORY", 6.43, 2.12, 2.15, 0.25, size=11, color=MUTED, bold=True,
-             align=PP_ALIGN.CENTER)
-    add_text(s, "<", 8.72, 1.60, 0.42, 0.55, size=25, color=BLUE, bold=True,
-             align=PP_ALIGN.CENTER)
-    add_text(s, "V = 0.18", 9.34, 1.62, 2.3, 0.48, size=28, color=BLUE, bold=True,
-             align=PP_ALIGN.CENTER)
-    add_text(s, "MONETIZATION", 9.34, 2.12, 2.3, 0.25, size=11, color=BLUE, bold=True,
-             align=PP_ALIGN.CENTER)
-    add_text(s, "41 / 45", 6.42, 3.18, 2.45, 0.72, size=38, color=BLUE, bold=True)
-    add_text(s, "categories: free apps rank higher", 8.86, 3.18, 3.2, 0.72,
-             size=18, color=INK)
+    add_title(s, "Cleaning kept the apps nobody noticed", 4)
+    stats = [("2,312,944", "raw apps"), ("135", "broken rows removed"), ("1,082,523", "never-rated apps kept"),
+             ("2,312,809", "clean apps")]
+    for i, (v, lab) in enumerate(stats):
+        x, y = 0.62 + (i % 2) * 3.05, 1.45 + (i // 2) * 1.85
+        add_card(s, x, y, 2.8, 1.6)
+        add_text(s, v, x + 0.25, y + 0.25, 2.4, 0.6, size=28, color=BLUE, bold=True)
+        add_text(s, lab, x + 0.25, y + 0.95, 2.4, 0.45, size=15, color=MUTED)
+    add_card(s, 6.95, 1.45, 5.75, 3.45, fill=PALE_BLUE, line=PALE_BLUE)
     add_rich_lines(s, [
-        [("Highest reach: ", True, INK), ("Simulation 35%", False, MUTED)],
-        [("Lowest reach: ", True, INK), ("Events 1%", False, MUTED)],
-        [("Exceptions include ", True, INK), ("Action and Strategy", False, MUTED)],
-    ], 6.42, 4.28, 5.7, 1.65, size=18, gap=12, bullet=True)
-    add_text(s, "Associated with demand—not evidence of cause.", 6.42, 6.22, 5.8, 0.35,
-             size=16, color=MUTED)
-    add_notes(s, NOTES[7])
+        [("Why keep unrated apps? ", True, INK), ("Deleting them would remove mostly small apps and make the store look more successful than it is.", False, INK)],
+        [("Install ranges as ranks. ", True, INK), ("“10,000+” is a range, so I compare order and shares, not averages.", False, INK)],
+        [("Fair by age. ", True, INK), ("Older apps had more time, so success is compared within the same release year.", False, INK)],
+        [("Privacy. ", True, INK), ("Developer emails and names removed.", False, INK)],
+    ], 7.2, 1.7, 5.3, 3.1, size=15, gap=9)
+    add_text(s, "Tests used: Mann-Whitney, Kruskal-Wallis + Holm post-hoc, chi-square (Cramér's V), Spearman. With 2.3M apps every p < 0.001, so I report effect sizes.",
+             0.62, 5.35, 12.0, 0.8, size=15, color=MUTED)
+    add_notes(s, N[3])
 
-    # 8 — Trends and the age trap
-    s = prs.slides.add_slide(blank); set_background(s)
-    add_title(s, "Trend release share—never raw installs across years", 9, size=31)
-    add_card(s, 0.62, 1.18, 3.22, 1.52, fill=PALE_BLUE, line=PALE_BLUE)
-    add_text(s, "47.6% vs 3.7%", 0.82, 1.30, 2.85, 0.5, size=26, color=BLUE, bold=True)
-    add_text(s, "of 2010 vs 2020 releases reach 100K+", 0.82, 1.78, 2.85, 0.45, size=13, color=INK)
-    add_text(s, "Older apps had more time, so compare release shares", 0.82, 2.22, 2.85, 0.45,
-             size=12, color=MUTED)
-    add_card(s, 0.62, 2.98, 3.22, 2.76, fill=WHITE, line=LIGHT)
-    add_text(s, "Release mix", 0.88, 3.24, 2.7, 0.36, size=20, bold=True)
-    add_rich_lines(s, [
-        [("Adventure", True, BLUE), ("  0.4% → 6.8% of Games", False, MUTED)],
-        [("Sports", True, ORANGE), ("  31.5% → 10.3%", False, MUTED)],
-        [("Music & Audio", True, BLUE), ("  3.7% → 9.3% of Apps", False, MUTED)],
-        [("Tools", True, GREEN), ("  14.7% → 7.3%", False, MUTED)],
-    ], 0.88, 3.78, 2.72, 1.65, size=14, gap=7)
-    add_text(s, "Category × year: V = 0.065 (weak)", 0.88, 5.28, 2.7, 0.45,
-             size=12, color=MUTED, bold=True)
-    add_picture_contain(s, FIGURES / "07_release_share_small_multiples.png", 4.08, 1.12, 8.65, 5.92)
-    add_notes(s, NOTES[8])
+    chain_slide(prs, blank, 5, 0, "Step 1 · The store flooded: 117× more new apps", "11_store_flood.png",
+                "How crowded did Google Play get?",
+                "If releases grew much faster than people's attention, getting noticed got harder.",
+                "4,641 new apps in 2010 → 544,872 in 2020 (apps still listed in 2021).",
+                "CONFIRMED", "A huge crowd. Early years are undercounted: removed apps are missing.", N[4])
+    chain_slide(prs, blank, 6, 1, "Step 2 · Most apps sank without being noticed", "01_install_distribution.png",
+                "Did most apps get noticed?",
+                "In a flood, most apps should stay small.",
+                "Median app: 500+ installs. 54% never reach 1,000. Only 2.1% reach 1M+.",
+                "CONFIRMED", "Getting noticed is rare, so I study what the few winners share.", N[5])
+    chain_slide(prs, blank, 7, 2, "Step 3 · What is related to installs?", "13_what_relates_to_installs.png",
+                "Which recorded factors go with more installs?",
+                "Compare every column on one scale (0 = no link, 1 = perfect).",
+                "Number of ratings 0.70 and release year 0.12 lead. Among developer choices, business model is strongest (0.10), ahead of category (0.06).",
+                "CONFIRMED", "Reviews and age are strongest but tricky. Next: check reviews, then business model.", N[6])
+    chain_slide(prs, blank, 8, 3, "Step 4 · Users read reviews first. Do stars explain it?", "14_stars_within_review_bands.png",
+                "Do better star ratings go with more installs?",
+                "Users read stars before installing, so higher-rated apps should win more.",
+                "At the same number of ratings, 4.5–5★ apps are the LEAST likely to reach 100K (9.8% vs 23–29%).",
+                "NOT SUPPORTED", "Stars don't explain it. Small apps often get friendly 5★ ratings.", N[7], title_size=27)
+    chain_slide(prs, blank, 9, 4, "Step 5 · The winners: free apps with ads + in-app purchases", "02_reach_100k_by_monetization.png",
+                "Which business model reached 100K+ most often?",
+                "How an app earns money is linked to how far it reaches.",
+                "Paid 2.5% vs Free + Ads + IAP 32.1% (13×). Paid ≈ plain free (r = 0.04); the big gap is ads + IAP (r = 0.61). Holds in 41 of 45 categories.",
+                "LINK, NOT CAUSE", "Strong link. Recorded in 2021, so winners may have added ads later.", N[8], title_size=27)
+    chain_slide(prs, blank, 10, 5, "Step 6 · Over time, paid faded and freemium took the hits", "12_business_model_shift.png",
+                "How did the business model change from 2010 to 2020?",
+                "If users came to expect free apps, paid should fade among new apps and among winners.",
+                "Paid: 17% → 1% of new apps. Free + Ads + IAP: only 5% of 2020 apps, but 30% of 2020's popular apps (up from 17%).",
+                "CONFIRMED", "The market moved to “free to download, earn later.”", N[9], title_size=27)
+    chain_slide(prs, blank, 11, 6, "Step 7 · Users' installs moved to games and entertainment", "16_what_users_installed_by_year.png",
+                "Which kinds of apps did users install most, year by year?",
+                "Compare apps released in the same year: which categories made up that year's popular apps?",
+                "Up: Simulation 0.6 → 5.5%, Entertainment 5.5 → 9.8%, Action, Adventure. Down: News 4.1 → 0.6%, Books, Maps. Forecast: slow continuation.",
+                "CONFIRMED", "Trend = games & entertainment. Forecast only barely beats “same as last year”.", N[10], title_size=27)
+    chain_slide(prs, blank, 12, 7, "Step 8 · Portrait of a winner (top 2%, 1M+ installs)", "15_portrait_of_a_winner.png",
+                "What do the most-installed apps have in common?",
+                "If the chain holds, winners should be free, ad + IAP apps, often games.",
+                "39% are Free + Ads + IAP (vs 5% of others); 41% are games (vs 16%). Bigger (26 vs 10 MB) and older (2016 vs 2019).",
+                "CONFIRMED", "Shared traits, not proven reasons.", N[11], title_size=27)
 
-    # 9 — Forecast + reviews
+    # 13 — Demo
     s = prs.slides.add_slide(blank); set_background(s)
-    add_title(s, "A modest forecast—and a review variable that would cheat", 10, size=30)
-    add_picture_contain(s, FIGURES / "09_category_share_forecast.png", 0.48, 1.12, 8.05, 5.72)
-    add_card(s, 8.72, 1.28, 4.0, 1.45, fill=PALE_BLUE, line=PALE_BLUE)
-    add_text(s, "0.54 vs 0.56 pp", 8.95, 1.40, 3.6, 0.5, size=24, color=BLUE, bold=True)
-    add_text(s, "forecast error vs 'same as last year'", 8.95, 1.95, 3.6, 0.6, size=14, color=INK)
-    add_card(s, 8.72, 2.98, 4.0, 1.45, fill=WHITE, line=LIGHT)
-    add_text(s, "ρ = 0.835", 8.95, 3.10, 3.6, 0.5, size=24, color=ORANGE, bold=True)
-    add_text(s, "rating count vs installs: a demand echo, so excluded", 8.95, 3.65, 3.6, 0.6, size=14, color=INK)
-    add_card(s, 8.72, 4.68, 4.0, 1.45, fill=WHITE, line=LIGHT)
-    add_text(s, "23.3% vs 0.8%", 8.95, 4.80, 3.6, 0.5, size=24, color=BLUE, bold=True)
-    add_text(s, "perfect 5.0 with 2–10 vs 101–1K reviews", 8.95, 5.35, 3.6, 0.6, size=14, color=MUTED)
-    add_notes(s, NOTES[9])
-
-    # 10 — Demo
-    s = prs.slides.add_slide(blank); set_background(s)
-    add_title(s, "Use both dashboard views to stress-test the story", 11, size=31)
+    add_title(s, "Live demo: test the story yourself", 13)
     add_text(s, "LIVE\nDEMO", 0.72, 1.42, 4.0, 2.02, size=42, color=BLUE, bold=True,
              align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
     add_text(s, "dashboard/\ngoogle_play_demand_dashboard.html", 0.72, 3.72, 4.0, 0.78,
              size=14, color=MUTED, align=PP_ALIGN.CENTER)
-    steps = [
-        ("1", "Raise threshold", "Choose 1M+ installs"),
-        ("2", "Keep high ratings", "Filter to 4.5–5.0 stars"),
-        ("3", "Cross-filter", "Reset, then click Education"),
-        ("4", "Open Trends tab", "Games/Apps → category → forecast"),
-    ]
+    steps = [("1", "Raise the bar", "Switch 100K+ to 1M+: winners stay the same"),
+             ("2", "Well-rated only", "Keep 4.5–5★: gap still 31.6% vs 3.7%"),
+             ("3", "Click a category", "Every chart filters; hover shows sample size"),
+             ("4", "Trends tab", "Pick a category: its share of popular apps by year")]
     for i, (num, head, detail) in enumerate(steps):
-        y = 1.28 + i * 1.3
-        circ = s.shapes.add_shape(MSO_AUTO_SHAPE_TYPE.OVAL, Inches(5.18), Inches(y),
-                                  Inches(0.62), Inches(0.62))
+        y = 1.38 + i * 1.3
+        circ = s.shapes.add_shape(MSO_AUTO_SHAPE_TYPE.OVAL, Inches(5.18), Inches(y), Inches(0.62), Inches(0.62))
         circ.fill.solid(); circ.fill.fore_color.rgb = BLUE; circ.line.fill.background()
         add_text(s, num, 5.18, y + 0.02, 0.62, 0.52, size=18, color=WHITE, bold=True,
                  align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
-        add_text(s, head, 6.08, y - 0.02, 2.6, 0.36, size=20, bold=True)
-        add_text(s, detail, 8.78, y - 0.02, 3.7, 0.62, size=16, color=MUTED)
-        if i < 3:
-            line = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(5.49),
-                                          Inches(y + 0.68), Inches(5.49), Inches(y + 1.17))
-            line.line.color.rgb = LIGHT; line.line.width = Pt(2)
-    add_text(s, "Filters: category • monetization • star rating • high-demand threshold",
-             4.95, 6.48, 7.65, 0.34, size=15, color=MUTED, align=PP_ALIGN.CENTER)
-    add_notes(s, NOTES[10])
+        add_text(s, head, 6.05, y + 0.02, 2.4, 0.5, size=19, bold=True)
+        add_text(s, detail, 8.5, y + 0.06, 4.3, 0.6, size=15, color=MUTED)
+    add_notes(s, N[12])
 
-    # 11 — Prediction
+    # 14 — Goal met
     s = prs.slides.add_slide(blank); set_background(s)
-    add_title(s, "Prediction beats chance; accuracy misleads", 12, size=32)
-    add_text(s, "Can pre-launch choices predict 100K+ installs?", 0.78, 1.22, 11.8, 0.45,
-             size=21, color=MUTED, align=PP_ALIGN.CENTER)
-    add_card(s, 0.82, 2.0, 3.32, 2.35, fill=WHITE, line=LIGHT)
-    add_text(s, "0.50", 1.18, 2.38, 2.6, 0.68, size=39, color=MUTED, bold=True,
-             align=PP_ALIGN.CENTER)
-    add_text(s, "ROC AUC baseline", 1.18, 3.22, 2.6, 0.38, size=17, color=MUTED,
-             align=PP_ALIGN.CENTER)
-    add_card(s, 5.0, 1.72, 3.32, 2.92, fill=PALE_BLUE, line=BLUE)
-    add_text(s, "0.749", 5.34, 2.21, 2.65, 0.78, size=44, color=BLUE, bold=True,
-             align=PP_ALIGN.CENTER)
-    add_text(s, "model ROC AUC", 5.34, 3.24, 2.65, 0.4, size=18, color=INK,
-             bold=True, align=PP_ALIGN.CENTER)
-    add_card(s, 9.18, 2.0, 3.32, 2.35, fill=WHITE, line=LIGHT)
-    add_text(s, "92%", 9.52, 2.38, 2.65, 0.68, size=39, color=ORANGE, bold=True,
-             align=PP_ALIGN.CENTER)
-    add_text(s, "accuracy trap", 9.52, 3.22, 2.65, 0.38, size=17, color=MUTED,
-             align=PP_ALIGN.CENTER)
-    add_text(s, "Always predicting “not 100K+” looks accurate because only 8% succeed.",
-             1.0, 5.2, 11.3, 0.55, size=19, color=INK, bold=True,
-             align=PP_ALIGN.CENTER)
-    add_text(s, "Inputs available before launch: category • monetization • price",
-             1.0, 5.92, 11.3, 0.46, size=17, color=MUTED, align=PP_ALIGN.CENTER)
-    add_notes(s, NOTES[11])
-
-    # 12 — Limits + recommendation + learning
-    s = prs.slides.add_slide(blank); set_background(s)
-    add_title(s, "Useful conclusions require clear limits", 13, size=32)
-    limit_items = [
-        ("SURVIVORSHIP", "Removed apps are missing"),
-        ("SNAPSHOT", "June 2021 • one storefront"),
-        ("BUCKETS", "1M+ hides exact scale"),
-        ("CORRELATION", "No causal claim"),
-    ]
-    for i, (head, body) in enumerate(limit_items):
-        x = 0.67 + i * 3.14
-        add_card(s, x, 1.25, 2.82, 1.08, fill=WHITE, line=LIGHT)
-        add_text(s, head, x + 0.14, 1.45, 2.54, 0.25, size=11, color=BLUE, bold=True,
-                 align=PP_ALIGN.CENTER)
-        add_text(s, body, x + 0.14, 1.72, 2.54, 0.52, size=15, color=INK,
-                 align=PP_ALIGN.CENTER)
-    add_card(s, 0.68, 2.7, 5.92, 2.23, fill=PALE_BLUE, line=PALE_BLUE)
-    add_label(s, "RECOMMENDATION • FINDING", 0.98, 2.98, 3.3)
-    add_text(s, "Demand concentrates in free apps that combine ads + in-app purchases; paid and plain free are small-audience niches.",
-             0.98, 3.48, 5.28, 1.1, size=19, bold=True)
-    add_card(s, 6.74, 2.7, 5.92, 2.23, fill=WHITE, line=LIGHT)
-    add_label(s, "RECOMMENDATION • METHOD", 7.04, 2.98, 3.3)
-    add_text(s, "Use ranks + same-year cohorts • report effect sizes + test error • exclude post-launch reviews.",
-             7.04, 3.48, 5.28, 1.1, size=19, bold=True)
-    add_text(s, "What I learned", 0.82, 5.38, 2.1, 0.35, size=16, color=BLUE, bold=True)
-    add_text(s, "The most important decisions happened before the analysis. With big data, ask “how big?”—not only “is it significant?”",
-             2.83, 5.28, 9.45, 0.9, size=20, color=INK, bold=True,
-             valign=MSO_ANCHOR.MIDDLE)
-    add_text(s, "Thank you", 0.82, 6.48, 11.5, 0.34, size=16, color=MUTED,
-             align=PP_ALIGN.CENTER)
-    add_notes(s, NOTES[12])
+    add_title(s, "Goal met for what happened, not for why", 14)
+    add_card(s, 0.6, 1.3, 6.0, 3.0, fill=PALE_BLUE, line=PALE_BLUE)
+    add_text(s, "ANSWERED", 0.85, 1.45, 5.5, 0.3, size=12, color=GREEN, bold=True)
+    add_rich_lines(s, [[("The store flooded; most apps sank.", False, INK)],
+                       [("Paid faded; free + ads + in-app purchases won.", False, INK)],
+                       [("Installs shifted to games & entertainment.", False, INK)],
+                       [("Star ratings don't separate winners.", False, INK)]],
+                   0.85, 1.85, 5.6, 2.35, size=19, gap=10, bullet=True, bullet_color=GREEN)
+    add_card(s, 6.75, 1.3, 6.0, 3.0, fill=WHITE, line=LIGHT)
+    add_text(s, "NOT ANSWERED (data doesn't have it)", 7.0, 1.45, 5.5, 0.3, size=12, color=RGBColor(213, 94, 0), bold=True)
+    add_rich_lines(s, [[("Why users chose an app", False, INK)],
+                       [("Whether they kept using it (retention)", False, INK)],
+                       [("Whether ads cause installs, or the reverse", False, INK)],
+                       [("Next: review text, retention, marketing data", False, MUTED)]],
+                   7.0, 1.85, 5.6, 2.35, size=19, gap=10, bullet=True, bullet_color=RGBColor(213, 94, 0))
+    add_card(s, 0.6, 4.5, 12.15, 1.15, fill=WHITE, line=BLUE)
+    add_text(s, "RECOMMENDATION", 0.85, 4.6, 3.0, 0.3, size=12, color=BLUE, bold=True)
+    add_text(s, "To study app success fairly: treat installs as ranks, compare apps of the same age, report effect sizes, and don't treat star ratings as proof of quality.",
+             0.85, 4.92, 11.7, 0.7, size=15, color=INK)
+    add_text(s, "What I learned", 0.6, 5.95, 2.2, 0.4, size=16, color=BLUE, bold=True)
+    add_text(s, "Every question you ask the data changes the story, so check each assumption before you claim it.", 2.75, 5.92, 10.0, 0.7, size=17, bold=True)
+    add_text(s, "Thank you", 0.6, 6.75, 3.0, 0.35, size=14, color=MUTED)
+    add_notes(s, N[13])
 
     prs.save(OUT)
     return OUT

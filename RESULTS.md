@@ -2,6 +2,23 @@
 
 Use these figures in the report, the slides and the talk. Every number comes from the executed notebooks.
 
+## Gold Rush story
+
+- **Frame:** the June 2021 snapshot replays Google Play from 2010–2020. “Noticed” means 100K+ installs. Installs measure reach, not use or retention. Success over time is compared within release year.
+- **Why Google:** it has installs for about 2.3M apps, release dates, monetization flags, and 48 categories. Apple has rating counts but no installs. Limits: ranges rather than exact installs, one snapshot, 47% unrated, removed apps missing, and no usage data.
+- **Store flood:** releases still listed rose from **4,641 (2010)** to **544,872 (2020)**, or **117.4×**. Early cohorts are undercounted because removed apps are missing, so the growth multiple is likely overstated.
+- **Most sank:** median **500+**; **54%** never reach 1,000; **2.1%** reach 1M+.
+- **Association screen** on install rank: Number of ratings **0.697**; Release year **0.122**; Star rating **0.103** with 53% coverage; Monetization model **0.097**; Category **0.064**; Has ads **0.063**; Has IAP **0.047**; size **0.004**; content rating **0.004**; price **0.002**; Editors’ Choice **0.001**. These are Spearman ρ² or Kruskal ε² and are descriptive, not explained variance. Reviews are two-way and age matters.
+- **Stars within review bands:** 100K+ rates by star band (&lt;3 / 3–3.9 / 4–4.4 / 4.5–5) are **0.9 / 1.0 / 0.7 / 0.3%** for 11–100 ratings; **22.9 / 29.2 / 22.6 / 9.8%** for 101–1K; and **91.0 / 92.6 / 88.6 / 73.0%** for 1K–10K. Star ratings are **not supported as an explanation**. This does not prove that ratings hurt downloads.
+- **Business models:** 100K+ rates are Paid **2.5%**, plain Free **3.5%**, Free + Ads **9.1%**, Free + IAP **18.8%**, Free + Ads + IAP **32.1%**. Paid vs plain Free r = **0.04**; Paid vs Free + Ads + IAP r = **0.61**; Kruskal ε² = **0.097**; monetization Cramér’s V = **0.18** versus category **0.13**. Free is ahead of paid in **41 of 45** testable categories.
+- **Business-model shift:** Paid share of releases fell **17.0% → 1.0%** from 2010 to 2020, and its share of that year’s hits fell **3.3% → 0.1%**. Free + Ads + IAP share of releases fell **12.3% → 5.4%**, while its share of hits rose **17.4% → 30.1%**. Association is confirmed; direction is unknown.
+- **Popular-app mix:** 2011–13 average to 2018–20 average rises: Simulation **0.6% → 5.5% (+5.0 pp)**, Entertainment **5.5% → 9.8% (+4.2)**, Action **+2.9**, Adventure **+2.5**, Role Playing **+2.0**, Photography **+1.3**. Falls: News & Magazines **4.1% → 0.6% (−3.5)**, Books & Reference **5.6% → 2.7% (−2.9)**, Maps & Navigation **−2.0**, Lifestyle **−1.9**, Productivity **−1.9**, Finance **−1.9**.
+- **Same-year lift:** Simulation **3.61×**, Racing **3.22×**, Dating **2.58×**, Role Playing **2.53×**; Business **0.32×**, Medical **0.49×**, News **0.52×**, Travel **0.52×**.
+- **Forecast:** damped trend d = **0.2**, tuned by rolling CV for 2015–2018 and tested on 2019–2020. MAE **0.54 pp** versus naive **0.55 pp**. Forecast 2020→2022 rises: Simulation **+0.28 pp**, Entertainment **+0.25**, Action **+0.16**, Adventure **+0.14**. Falls: News **−0.20**, Books **−0.15**, Maps **−0.12**, Productivity **−0.11**.
+- **Winner portrait:** top 2%, 1M+, n = **47,944**. Free + Ads + IAP **39% vs 5%** of others; game **41% vs 16%**; plain free **16% vs 47%**; paid **0.2% vs 2%**; median size **26 MB vs 10 MB**; median release year **2016 vs 2019**. These are traits, not reasons.
+- **Goal and limits:** the project reconstructs the flood, paid decline, freemium winner mix, and shift toward games and entertainment. It does not identify why people download, retention, usage, or causal direction. Next data: review text, retention, marketing spend, install history, and monetization history.
+- **Optional ML:** logistic regression ROC AUC **0.749** versus **0.50**; the constant baseline is **92%** accurate because of class imbalance. Monetization may be post-launch, so AUC may be optimistic.
+
 ## Data
 | Item | Value |
 |---|---|
@@ -52,7 +69,11 @@ The ranking is the same at every threshold and among well-rated apps only, so it
 - Simulated deuteranopia/protanopia/tritanopia view: `figures/cvd_check.png`
 - Every bar directly labelled; dashboard has a table view and "small n" flags.
 
-## Trends and forecast (release shares, not raw installs)
+## Superseded main-story analysis: release shares and review hexbin
+
+The release-share small multiples (Figure 07), release-share forecast (Figure 09), and review hexbin (Figure 10) are no longer in the main story. They remain below for audit history. The new trend question uses each release year's 100K+ apps as the denominator.
+
+## Trends and forecast (superseded release-share view)
 
 ### Required age caveat
 | Release cohort | Share reaching 100K+ by June 2021 |
@@ -85,7 +106,7 @@ Raw installs fall mechanically for recent releases because they have had less ti
 - Forecast 2020 → 2022, Apps: Education +0.20 pp, Music & Audio +0.16 pp, Food & Drink +0.15 pp; Tools −0.22 pp, News & Magazines −0.19 pp, Finance −0.12 pp.
 - Loose check against observed Jan–Jun 2021 shares: **MAE 0.59 pp, Spearman ρ = 0.979**. Shares, not counts, make this partial-year check possible; it is not a substitute for a full-year test.
 
-## Reviews and demand
+## Reviews and demand (superseded hexbin view)
 - Rating Count vs install rank: **Spearman ρ = 0.835**, p < 0.001 (n = 2,312,809). It is a demand proxy created after installs, so it is excluded from explanatory/predictive models.
 - Rating vs install rank among rated apps: **Spearman ρ = −0.321**, p < 0.001 (n = 1,230,286).
 - Perfect 5.0 ratings are strongly concentrated at low review counts: **23.3%** with 2–10 reviews, **6.1%** with 11–100, **0.8%** with 101–1K, and **0.2%** with 1K–10K. This is consistent with small-sample inflation; it does not show that ratings cause lower demand.

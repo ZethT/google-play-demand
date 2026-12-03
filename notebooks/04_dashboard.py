@@ -31,25 +31,25 @@ cube = clean.groupby(['cat_i', 'model_i', 'tier_i', 'rating_band']).size().reset
 print(f"{len(clean):,} apps → {len(cube):,} aggregated rows; total preserved: {cube.n.sum() == len(clean)}")
 
 # %%
-# Trend view data are produced by 06_trends_reviews. This explicit dependency keeps the dashboard numbers identical
-# to the executed analysis (run 06 before rebuilding 04).
-release = pd.read_csv('../data/processed/category_release_share_by_year.csv')
+# Trend view data are produced by the Gold Rush analysis. This explicit dependency keeps the dashboard numbers
+# identical to the executed analysis.
+hit_share = pd.read_csv('../data/processed/category_share_of_hits_by_year.csv')
 lift = pd.read_csv('../data/processed/category_100k_cohort_lift.csv')
-forecast = pd.read_csv('../data/processed/category_share_forecast_2021_2022.csv')
-rise_fall = pd.read_csv('../data/processed/forecast_rise_fall.csv')
+forecast = pd.read_csv('../data/processed/category_hit_share_forecast.csv')
 cat_i = {c: i for i, c in enumerate(cats)}
+hit_long = hit_share.melt(id_vars='release_year', var_name='Category', value_name='share')
+share_2020 = hit_share.set_index('release_year').loc[2020]
 trend_data = dict(
     groups=['Games', 'Apps'],
     cat_group=['Games' if c in game_genres else 'Apps' for c in cats],
     cat_colors=cat_colors,
-    release=[[cat_i[r.Category], int(r.year), round(r.share_overall, 8), round(r.share_within_group, 8)]
-             for r in release.itertuples()],
+    release=[[cat_i[r.Category], int(r.release_year), round(r.share, 8)] for r in hit_long.itertuples()],
     lift=[[cat_i[r.Category], int(r.year), round(r.lift, 6)] for r in lift.itertuples()],
-    forecast=[[cat_i[r.Category], int(r.year), round(r.prediction, 8), round(r.lo, 8), round(r.hi, 8),
-               None if pd.isna(r.observed_2021_share) else round(r.observed_2021_share, 8)]
-              for r in forecast.itertuples()],
-    changes=[[cat_i[r.Category], round(r.share_2020, 8), round(r.forecast_2022, 8),
-              round(r.change_2020_2022, 8), r.direction] for r in rise_fall.itertuples()],
+    forecast=[[cat_i[r.Category], year, round(r[str(year)], 8)]
+              for _, r in forecast.iterrows() for year in (2021, 2022)],
+    changes=[[cat_i[r.Category], round(share_2020[r.Category], 8), round(r['2022'], 8),
+              round(r.change_pp / 100, 8), 'rises' if r.change_pp > 0 else 'falls' if r.change_pp < 0 else 'is flat']
+             for _, r in forecast.iterrows()],
 )
 data = dict(cats=cats, models=models, tiers=tiers, ratings=ratings,
             rows=cube.to_numpy().astype(int).tolist(), trends=trend_data)
@@ -76,7 +76,7 @@ print(f"Wrote {out} ({out.stat().st_size/1e6:.1f} MB)")
 # | **Zoom / pan / download PNG** | Plotly toolbar on each chart |
 # | **Small-n warning** | Categories with < 100 apps under the current filter turn grey and are labelled "small n" |
 # | **Table view** | Accessible table version of the main chart |
-# | **Trends tab** | Switch between Games and Apps, choose a category, inspect release share, same-cohort lift, and the 2021–2022 forecast with a residual band |
+# | **Trends tab** | Switch between Games and Apps, choose a category, inspect its share of each year's 100K+ apps, same-cohort lift, and the 2021–2022 forecast |
 #
 # ## What interaction adds over the static charts
 # 1. **Threshold robustness:** the static charts commit to "100K+". Here the reader can check that the ranking of
@@ -87,9 +87,8 @@ print(f"Wrote {out} ({out.stat().st_size/1e6:.1f} MB)")
 #    monetization gap is just a quality difference.
 # 4. **Honest uncertainty:** sample sizes are shown on hover and small groups are flagged, which discourages
 #    over-reading tiny categories.
-# 5. **Trend denominators stay visible:** the trend line distinguishes within-group share from store-wide share;
-#    the heatmap uses same-release-year lift, and the forecast distinguishes actual, forecast, uncertainty, and the
-#    partial-2021 validation point.
+# 5. **Trend denominators stay visible:** the trend line uses all 100K+ apps from the same release year as its
+#    denominator; the heatmap uses same-release-year lift, and the forecast uses a dashed line for 2021–2022.
 #
 # ## Peer usability test
 # The usability plan, tasks and revision log are in `dashboard/USABILITY_TEST.md`; results are recorded there after

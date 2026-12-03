@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Google Play Demand Explorer</title>
+<title>The App Gold Rush — Google Play Explorer</title>
 <script>/*__PLOTLY_JS__*/</script>
 <style>
   :root {
@@ -57,9 +57,9 @@
 </head>
 <body>
 <header>
-  <h1>Google Play Demand Explorer</h1>
-  <p>How install demand differs by <b>monetization model</b> and <b>category</b> across __N_APPS__ Google Play apps
-     (snapshot June 2021). Use the filters, or <b>click a bar</b> in any chart to filter the other charts by it.</p>
+  <h1>The App Gold Rush — Google Play Explorer</h1>
+  <p>Replay who got noticed across __N_APPS__ Google Play apps in a June 2021 snapshot. “Noticed” means reaching
+     100K+ installs. Installs measure reach, not use or retention.</p>
 </header>
 
 <nav class="tabs" aria-label="Dashboard views">
@@ -138,8 +138,8 @@
   <p class="trend-answer" id="trendAnswer"></p>
   <section class="grid">
     <div class="card full">
-      <h2>Question: how has this category's share of new releases changed?</h2>
-      <p class="sub">Solid = share within Games or Apps; dashed = share of all store releases. The denominator is always explicit.</p>
+      <h2>Question: what share of each release year's 100K+ apps came from this category?</h2>
+      <p class="sub">Each popular app counts once. The denominator is all apps from that release year that reached 100K+.</p>
       <div id="chartRelease" style="height:430px"></div>
     </div>
     <div class="card full">
@@ -148,14 +148,14 @@
       <div id="chartLift" style="height:760px"></div>
     </div>
     <div class="card full">
-      <h2>Question: what share might this category receive in 2021–2022?</h2>
-      <p class="sub">Actual through 2020; dashed forecast with a held-out residual band. The 2021 dot is an observed half-year share and only a loose check.</p>
+      <h2>Question: what share of popular apps might this category receive in 2021–2022?</h2>
+      <p class="sub">Solid = observed through 2020. Dashed = damped-trend forecast for 2021 and 2022.</p>
       <div id="chartForecast" style="height:440px"></div>
     </div>
   </section>
   <p class="note"><b>Read with care.</b> This is one June 2021 snapshot. Raw installs cannot be compared across release years because
     older apps have had longer to accumulate installs; 2021 is partial and is excluded from fitting. Removed apps are missing, so early
-    cohorts have survivorship bias. Forecasts extrapolate release composition and do not claim causation.
+    cohorts have survivorship bias. The forecast extends the mix of 100K+ apps and does not claim causation.
     Source: Kaggle gauthamp10/google-playstore-apps · Zeth Tang, CS133, Fall 2026.</p>
 </main>
 
@@ -322,15 +322,13 @@ function renderTrends() {
   const fc = D.trends.forecast.filter(r => r[0] === ci).sort((a, b) => a[1] - b[1]);
   const ch = D.trends.changes.find(r => r[0] === ci);
   const delta = ch[3] * 100;
-  document.getElementById('trendAnswer').innerHTML = `<b>Answer for ${category}:</b> ${ch[4]} from ${(ch[1]*100).toFixed(2)}% of ${group} releases in 2020 to ${(ch[2]*100).toFixed(2)}% in 2022 (${delta >= 0 ? '+' : ''}${delta.toFixed(2)} percentage points).`;
+  document.getElementById('trendAnswer').innerHTML = `<b>Answer for ${category}:</b> its share of each year's 100K+ apps ${ch[4]} from ${(ch[1]*100).toFixed(2)}% in 2020 to a forecast ${(ch[2]*100).toFixed(2)}% in 2022 (${delta >= 0 ? '+' : ''}${delta.toFixed(2)} percentage points). The ${group} choice only filters this category list.`;
 
-  Plotly.react('chartRelease', [
-    {type:'scatter', mode:'lines+markers', name:`Within ${group}`, x:rel.map(r=>r[1]), y:rel.map(r=>r[3]*100),
-     line:{color, width:3}, marker:{color, size:8}, hovertemplate:'%{x}: %{y:.2f}% within ' + group + '<extra></extra>'},
-    {type:'scatter', mode:'lines', name:'Of all releases', x:rel.map(r=>r[1]), y:rel.map(r=>r[2]*100),
-     line:{color, width:2, dash:'dash'}, opacity:.65, hovertemplate:'%{x}: %{y:.2f}% of all releases<extra></extra>'}
-  ], {...baseLayout, margin:{l:80,r:35,t:20,b:55}, xaxis:{title:'Release year',dtick:1,gridcolor:'#eee'},
-      yaxis:{title:'Share of new releases (%)',rangemode:'tozero',gridcolor:'#eee'}, legend:{orientation:'h',y:1.1}}, cfg);
+  Plotly.react('chartRelease', [{
+    type:'scatter', mode:'lines+markers', name:'Observed share of popular apps', x:rel.map(r=>r[1]), y:rel.map(r=>r[2]*100),
+    line:{color, width:3}, marker:{color, size:8}, hovertemplate:'%{x}: %{y:.2f}% of that year\'s 100K+ apps<extra></extra>'
+  }], {...baseLayout, margin:{l:90,r:35,t:20,b:55}, xaxis:{title:'Release year',dtick:1,gridcolor:'#eee'},
+      yaxis:{title:"Share of year's 100K+ apps (%)",rangemode:'tozero',gridcolor:'#eee'}, showlegend:false}, cfg);
 
   const groupCats = D.cats.map((c,i)=>({c,i})).filter(d=>D.trends.cat_group[d.i]===group);
   const liftYears = [...new Set(D.trends.lift.map(r=>r[1]))].sort();
@@ -344,17 +342,13 @@ function renderTrends() {
     {...baseLayout, margin:{l:180,r:70,t:20,b:45}, xaxis:{title:'Release year',dtick:1}, yaxis:{automargin:true}}, cfg);
 
   const hist = rel.filter(r=>r[1]>=2015);
-  const xBand = fc.map(r=>r[1]).concat(fc.slice().reverse().map(r=>r[1]));
-  const yBand = fc.map(r=>r[4]*100).concat(fc.slice().reverse().map(r=>r[3]*100));
   const traces = [
-    {type:'scatter',mode:'lines',x:xBand,y:yBand,fill:'toself',fillcolor:color+'22',line:{color:'rgba(0,0,0,0)'},hoverinfo:'skip',name:'95% model-error band'},
-    {type:'scatter',mode:'lines+markers',x:hist.map(r=>r[1]),y:hist.map(r=>r[3]*100),line:{color,width:3},marker:{size:8},name:'Actual'},
-    {type:'scatter',mode:'lines+markers',x:[2020].concat(fc.map(r=>r[1])),y:[hist.find(r=>r[1]===2020)[3]*100].concat(fc.map(r=>r[2]*100)),
+    {type:'scatter',mode:'lines+markers',x:hist.map(r=>r[1]),y:hist.map(r=>r[2]*100),line:{color,width:3},marker:{size:8},name:'Observed'},
+    {type:'scatter',mode:'lines+markers',x:[2020].concat(fc.map(r=>r[1])),y:[hist.find(r=>r[1]===2020)[2]*100].concat(fc.map(r=>r[2]*100)),
      line:{color,width:3,dash:'dash'},marker:{size:8},name:'Forecast'}
   ];
-  if (fc[0][5] != null) traces.push({type:'scatter',mode:'markers',x:[2021],y:[fc[0][5]*100],marker:{color:'#D55E00',symbol:'diamond',size:12},name:'Observed Jan–Jun 2021'});
   Plotly.react('chartForecast', traces, {...baseLayout, margin:{l:80,r:35,t:20,b:55},
-    xaxis:{title:'Release year',dtick:1,gridcolor:'#eee'},yaxis:{title:`Share within ${group} (%)`,rangemode:'tozero',gridcolor:'#eee'},
+    xaxis:{title:'Release year',dtick:1,gridcolor:'#eee'},yaxis:{title:"Share of year's 100K+ apps (%)",rangemode:'tozero',gridcolor:'#eee'},
     legend:{orientation:'h',y:1.13}}, cfg);
 }
 
