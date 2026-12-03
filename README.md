@@ -9,6 +9,18 @@ On Google Play, how does app demand (install tier) differ by **monetization mode
 (Paid / Free / Free+Ads / Free+IAP / Free+Ads+IAP) and by **category** — and how large are those
 differences in practice?
 
+## Key findings
+- Demand is extremely skewed: the median app has **500+** installs; only **2.1%** reach 1M+.
+- Only **2.5%** of paid apps reach 100K+ installs, versus **32.1%** of free apps with both ads and in-app purchases.
+- Free vs Paid overall is a **small** effect (rank-biserial r = 0.20); Paid vs plain Free is **negligible** (r = 0.04);
+  Paid vs Free + Ads + IAP is **large** (r = 0.61). Monetization model overall: ε² = 0.10 (medium).
+- Category matters less (Cramér's V = 0.13 vs 0.18 for monetization). Free > Paid holds in 41 of 45 categories.
+- A leakage-aware baseline model using only pre-launch choices reaches ROC AUC 0.75.
+- Association only, not causation. See `RESULTS.md` for every number and `DECISIONS.md` for the reasoning.
+
+## View the dashboard
+Open `dashboard/google_play_demand_dashboard.html` in any browser (works offline, no install needed).
+
 ## Reproduce
 ```bash
 uv venv .venv && uv pip install -r requirements.txt
@@ -28,3 +40,7 @@ kaggle datasets download -d gauthamp10/google-playstore-apps -p data/raw --unzip
 | `dashboard/` | Self-contained interactive dashboard (open in any browser) |
 | `data/processed/` | Cleaned data (raw data is not committed; see Reproduce) |
 | `DECISIONS.md` | Decision log: every scoping/cleaning decision and its reasoning |
+| `RESULTS.md` | All key numbers in one place |
+| `SPEECH.md` | 8-minute talk script |
+| `dashboard/USABILITY_TEST.md` | Peer usability test plan and revision log |
+| `build.sh` | Converts a notebook script (`notebooks/*.py`, jupytext) to `.ipynb` and executes it |
