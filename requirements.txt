@@ -1,0 +1,12 @@
+pandas
+pyarrow
+scipy
+matplotlib
+seaborn
+plotly
+scikit-learn
+scikit-posthocs
+jupyter
+jupytext
+nbconvert
+kaggle
