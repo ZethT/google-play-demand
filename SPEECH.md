@@ -17,7 +17,7 @@ My audience is app-store researchers, so at the end I'll tell you what I found a
 should be studied."
 
 ### 0:45–2:15 · What I did: the decisions
-*Slide 2: pipeline, Prepare → Analyze → Visualize → Predict → Evaluate*
+*Slide 2: pipeline → Slide 3 when you reach the three decisions*
 
 "I did this project solo, so I owned every stage, from data preparation to the dashboard and a small model.
 
@@ -34,7 +34,7 @@ paid, shows ads, or sells in-app purchases. That gives five monetization models.
 **Third, I treated installs as ranked buckets.** The store shows ranges like '10,000+', so I treated those public
 tiers as ranked data, then checked the result with the dataset's finer `Maximum Installs` count. It gave the same answer."
 
-*Slide 3: data prep*
+*Slide 4: data prep*
 
 "The raw data had 2.3 million apps and 24 columns. My cleaning log records every decision. I removed only 135 broken
 rows. I kept the 1.08 million apps that were never rated, because dropping them would remove mostly small apps and
@@ -42,12 +42,12 @@ make the store look more successful than it is. I also dropped developer emails 
 doesn't need personal data."
 
 ### 2:15–4:15 · What I found
-*Slide 4: chart 1, install distribution*
+*Slide 5: chart 1, install distribution*
 
 "Demand is extremely skewed. The median app sits at **500+ installs**, and only **2.1%** of apps reach a million.
 That's why I used medians and ranks: one blockbuster would distort any average."
 
-*Slide 5: chart 2, reach by monetization*
+*Slide 6: chart 2, reach by monetization*
 
 "Here's the main finding. Only **2.5% of paid apps** reach 100,000 installs. For free apps with **both ads and
 in-app purchases**, it's **32%**, about 13 times as many.
@@ -58,15 +58,15 @@ overall is only a **small** effect, r = 0.20. When I split the free apps, paid v
 **negligible**, r = 0.04. The **large** gap, r = 0.61, appears only when an app combines ads and in-app purchases.
 So charging money isn't the big divider. The strongest association is with combining ads and in-app purchases."
 
-*Slide 6: chart 5 heatmap or chart 6*
+*Slide 7: category*
 
 "By category, games like Simulation and Role Playing reach big audiences most often, around 35%, while Events and
-Business barely reach 2%. But category is a weaker factor than monetization: Cramér's V is 0.13 versus 0.18. And the
+Business reach only 1–2%. But category is a weaker factor than monetization: Cramér's V is 0.13 versus 0.18. And the
 free-over-paid pattern holds inside **41 of 45 categories**. It disappears only in some game genres like Action and
 Strategy, where paid games compete evenly."
 
 ### 4:15–6:15 · Live dashboard demo
-*Switch to browser and open `dashboard/google_play_demand_dashboard.html`*
+*Slide 8: LIVE DEMO, then switch to the browser tab with `dashboard/google_play_demand_dashboard.html`*
 
 "Static charts tell one story. The dashboard lets you test it.
 
@@ -86,7 +86,7 @@ sample size, and small groups are greyed out and marked 'small n', so nobody ove
 I had [3] people test this dashboard. [Main feedback], so I [change you made]."
 
 ### 6:15–6:45 · Prediction (bonus)
-*Slide 7*
+*Slide 9*
 
 "Finally: can choices made before launch (category, monetization, price) predict whether an app reaches 100K?
 Accuracy is a trap here. A model that always says 'no' is 92% accurate because only 8% of apps succeed. So I used
@@ -95,7 +95,7 @@ almost a copy of installs and would let the model cheat. The model also works mu
 than others, so most of demand depends on things this dataset doesn't capture."
 
 ### 6:45–7:30 · Bias, limits and recommendation
-*Slide 8*
+*Slide 10*
 
 "Four limits. **Survivorship:** removed apps aren't in the data. **Snapshot:** June 2021, one storefront.
 **Buckets:** '1,000,000+' hides the difference between one million and 4.9 million. **Correlation:** I can't say
