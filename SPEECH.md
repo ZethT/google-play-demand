@@ -1,116 +1,74 @@
 # Talk Script: "What 2 Million Apps Say About Demand" (~8 min, solo)
 
-*Italics* = stage directions. `[brackets]` = fill in after your peer usability test. Every other number is real.
+*Italics* = stage directions. `[brackets]` = fill in after your peer usability test. Every other number comes from an executed notebook.
+Each `## Slide N` section below is also that slide's speaker notes (slides/build_slides.py reads this file).
 
 ---
 
-### 0:00–0:45 · Hook and question
-*Slide 1: title*
+## Slide 1 · 0:00–0:30 · Title and question
+"There are over two million apps on Google Play, and 54% never reach a thousand installs. So what separates the apps people actually download, and which kinds of apps are trending?
 
-"There are over two million apps on Google Play, and 54% of them never reach a thousand installs.
-So what separates the ones people actually download?
+I asked two questions: how does demand differ by monetization model and category, and how large are those differences? And what is trending each year, and what might trend next?"
 
-My question was: **on Google Play, how does app demand differ by monetization model and by category, and how
-large are those differences in practice?** That last part matters, and I'll come back to it.
+## Slide 2 · 0:30–0:45 · One owner, whole pipeline
+"I did this project solo, so I owned every stage: preparing the data, the statistics, the static charts, the dashboard, and the forecast and prediction models."
 
-My audience is app-store researchers, so at the end I'll tell you what I found and how I think this kind of data
-should be studied."
+## Slide 3 · 0:45–1:20 · Why this dataset
+"My data is a public Kaggle dataset: 2.3 million Google Play apps with 24 columns, scraped in June 2021.
 
-### 0:45–2:15 · What I did: the decisions
-*Slide 2: pipeline → Slide 3 when you reach the three decisions*
+I chose it for three reasons. It records installs for every app, a direct demand measure; the Apple dataset only has rating counts, which measure reviews, not downloads. It records real business choices for every app: paid, ads, in-app purchases. And it has release dates, which make the yearly trend question possible.
 
-"I did this project solo, so I owned every stage, from data preparation to the dashboard and a small model.
+Three things to watch: installs are ranges like '10,000+', it's one snapshot so removed apps are missing, and 47% of apps have never been rated."
 
-I made three decisions early, and each one shaped the project.
+## Slide 4 · 1:20–1:45 · Three early decisions
+"That led to three decisions. One store and one demand measure. Real monetization flags instead of an invented ad-spend number. And install ranges treated as ordered ranks, which I double-checked with the dataset's finer Maximum Installs count. It gave the same answer."
 
-**First, I dropped the Apple App Store.** Apple doesn't publish installs, only rating counts, and rating counts
-measure who left a review, not who downloaded. Comparing those with Google installs would compare two different
-things. So I chose one store and one consistent demand measure.
+## Slide 5 · 1:45–2:10 · Preparation
+"I removed only 135 broken rows. I kept the 1.08 million never-rated apps, because deleting them would mostly remove small apps and make the store look more successful than it is. I also removed developer emails and names, since the question doesn't need personal data."
 
-**Second, I didn't use ad-spend data.** App-level ad spend isn't public, and borrowing industry averages would
-have meant presenting invented numbers as real. Instead I used what the store records for every app: whether it's
-paid, shows ads, or sells in-app purchases. That gives five monetization models.
+## Slide 6 · 2:10–2:30 · Demand is skewed
+"Demand is extremely skewed. The median app is in the 500-plus bucket, and only 2.1% reach a million. That's why I use ranks, medians and threshold shares instead of averages."
 
-**Third, I treated installs as ranked buckets.** The store shows ranges like '10,000+', so I treated those public
-tiers as ranked data, then checked the result with the dataset's finer `Maximum Installs` count. It gave the same answer."
+## Slide 7 · 2:30–3:05 · Main finding
+"Only 2.5% of paid apps reach 100,000 installs. For free apps with both ads and in-app purchases, it's 32.1%, about thirteen times as many.
 
-*Slide 4: data prep*
+With 2.3 million apps every p-value is tiny, so the effect size is what matters. Paid versus plain free is negligible, r = 0.04. The large gap, r = 0.61, is paid versus free with ads and in-app purchases. Charging money alone isn't the divider."
 
-"The raw data had 2.3 million apps and 24 columns. My cleaning log records every decision. I removed only 135 broken
-rows. I kept the 1.08 million apps that were never rated, because dropping them would remove mostly small apps and
-make the store look more successful than it is. I also dropped developer emails and names, since the question
-doesn't need personal data."
+## Slide 8 · 3:05–3:25 · Category
+"Category matters too, but less: Cramér's V is 0.13, versus 0.18 for monetization. Free ranks above paid inside 41 of 45 categories; the gap mostly disappears in a few game genres like Action and Strategy."
 
-### 2:15–4:15 · What I found
-*Slide 5: chart 1, install distribution*
+## Slide 9 · 3:25–4:20 · What's trending, and the age trap
+"Now trends. A snapshot creates a trap: installs pile up with age. 47.6% of 2010 apps had reached 100K by 2021, but only 3.7% of 2020 apps. So I never compare raw installs across years.
 
-"Demand is extremely skewed. The median app sits at **500+ installs**, and only **2.1%** of apps reach a million.
-That's why I used medians and ranks: one blockbuster would distort any average."
+Instead, I look at each category's share of new releases. Within Games, Adventure grew from 0.4% to 6.8% of releases, and Sports fell from 31.5% to 10.3%. Within Apps, Music & Audio grew and Tools shrank.
 
-*Slide 6: chart 2, reach by monetization*
+For success, I compare each category only with apps released the same year. Simulation reaches 100K at 3.6 times its year's average, every single year. Business is at about a third of the average almost every year."
 
-"Here's the main finding. Only **2.5% of paid apps** reach 100,000 installs. For free apps with **both ads and
-in-app purchases**, it's **32%**, about 13 times as many.
+## Slide 10 · 4:20–5:00 · Forecast and reviews
+"My forecast, tested on 2019 and 2020, predicts small, gradual shifts: Adventure, Action and Simulation up in Games; Education, Music & Audio and Food & Drink up in Apps; Sports and Tools down. Honestly, it only barely beats 'next year looks like this year', 0.54 versus 0.56 points of error, and most predicted changes are smaller than the uncertainty.
 
-**And here's the catch I promised.** With 2.3 million apps, every test is 'significant'. Every p-value I got was
-below 0.001, so the p-value tells you almost nothing. The useful number is the **effect size**. Free versus paid
-overall is only a **small** effect, r = 0.20. When I split the free apps, paid versus *plain* free is
-**negligible**, r = 0.04. The **large** gap, r = 0.61, appears only when an app combines ads and in-app purchases.
-So charging money isn't the big divider. The strongest association is with combining ads and in-app purchases."
+Why not use reviews? Rating count moves almost in lockstep with installs, ρ = 0.835, because reviews come after downloads. Using it would let a model cheat. And star ratings are misleading: 23% of apps with 2 to 10 reviews show a perfect 5.0, versus under 1% with a hundred or more."
 
-*Slide 7: category*
+## Slide 11 · 5:00–6:15 · Live dashboard demo
+*Switch to the browser tab with `dashboard/google_play_demand_dashboard.html`.*
 
-"By category, games like Simulation and Role Playing reach big audiences most often, around 35%, while Events and
-Business reach only 1–2%. But category is a weaker factor than monetization: Cramér's V is 0.13 versus 0.18. And the
-free-over-paid pattern holds inside **41 of 45 categories**. It disappears only in some game genres like Action and
-Strategy, where paid games compete evenly."
+"The dashboard lets you test the story yourself.
 
-### 4:15–6:15 · Live dashboard demo
-*Slide 8: LIVE DEMO, then switch to the browser tab with `dashboard/google_play_demand_dashboard.html`*
+*(Monetization tab, click 1M+.)* At a million installs the ranking holds: 13.4% for free with ads and in-app purchases versus 0.2% for paid. *(Keep only 4.5–5.0 stars.)* Among highly rated apps it's still 31.6% versus 3.7%. *(Reset, click Education.)* Clicking a bar filters every chart, and hovering shows the sample size.
 
-"Static charts tell one story. The dashboard lets you test it.
-
-At the top are the **filters**: category, monetization model, star rating, and what 'high demand' means.
-The **summary tiles** below update with every click.
-
-*(Click the "1M+ installs" chip.)* If I raise the bar to a million installs, the ranking stays the same: Free + Ads +
-IAP at 13%, Paid at 0.2%. So my conclusion doesn't depend on one cut-off.
-
-*(Uncheck all ratings except 4.5–5.0.)* If I keep only apps rated 4.5 stars or higher, the gap is still there:
-32% versus 4%. So the gap persists among highly rated apps. Ratings come after launch, though, so this can't rule out other explanations.
-
-*(Reset. Click "Education" in the category chart.)* Clicking a bar **filters every other chart**. Education is the
-biggest category but only 4.8% of its apps reach 100K. *(Hover over a bar.)* Hovering shows the exact share and the
-sample size, and small groups are greyed out and marked 'small n', so nobody over-reads them.
+*(Trends tab.)* Here I pick Games or Apps and a category to see its release share over time, the same-year comparison heatmap, and the dashed forecast with its error band.
 
 I had [3] people test this dashboard. [Main feedback], so I [change you made]."
 
-### 6:15–6:45 · Prediction (bonus)
-*Slide 9*
+## Slide 12 · 6:15–6:40 · Prediction
+"Can choices made before launch predict reaching 100K? Accuracy is a trap: always saying 'no' is 92% accurate, because only 8% succeed. My model's ROC AUC is 0.749 versus 0.50 for guessing. Useful, but most of demand depends on things this dataset doesn't contain."
 
-"Finally: can choices made before launch (category, monetization, price) predict whether an app reaches 100K?
-Accuracy is a trap here. A model that always says 'no' is 92% accurate because only 8% of apps succeed. So I used
-ROC AUC: my model scores **0.75** against a baseline of 0.50. I deliberately left out rating count, because it's
-almost a copy of installs and would let the model cheat. The model also works much better in some categories
-than others, so most of demand depends on things this dataset doesn't capture."
+## Slide 13 · 6:40–8:00 · Limits, recommendation, what I learned
+"Four limits. Removed apps are missing. It's one June 2021 snapshot. Install ranges hide differences inside each range. And everything is association, not cause: I can't say ads cause installs or that a genre causes success.
 
-### 6:45–7:30 · Bias, limits and recommendation
-*Slide 10*
+My findings: demand concentrates in free apps that combine ads and in-app purchases, and the category mix shifts slowly. My method advice: treat installs as ranks, compare apps within the same release year, report effect sizes and test error, and keep review counts out of explanatory models.
 
-"Four limits. **Survivorship:** removed apps aren't in the data. **Snapshot:** June 2021, one storefront.
-**Buckets:** '1,000,000+' hides the difference between one million and 4.9 million. **Correlation:** I can't say
-ads *cause* installs. Popular apps may simply be the ones worth building an in-app store for.
-
-So my recommendation has two parts.
-**On the findings:** on Google Play, demand concentrates in free apps that combine ads and in-app purchases;
-paid and plain free apps are a small-audience niche.
-**On method:** if you study this kind of data, treat installs as ranks, report effect sizes rather than p-values,
-and never compare one store's installs with another store's ratings."
-
-### 7:30–8:00 · What I learned
-"The biggest thing I learned is that the most important decisions happened before any analysis. Dropping a dataset
-and refusing to invent ad-spend numbers made my findings smaller, but defensible. And with big data, the question
-isn't 'is it significant?', it's 'how big is it?'. Thank you, and I'm happy to take questions."
+The biggest lesson: the most important choices came before any model: picking a fair measure, keeping the unsuccessful apps, fixing the app-age comparison, and refusing a feature that leaks the answer. With big data, the question isn't 'is it significant?' It's 'how large is it, and is the comparison fair?' Thank you."
 
 ---
-**If time runs short, cut:** the prediction section (6:15–6:45) first, then the Education step of the demo.
+**If time runs short, cut:** Slide 12 (prediction) first, then the Education click in the demo. Keep the release-year caveat.

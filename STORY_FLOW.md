@@ -19,21 +19,26 @@ flowchart TD
   end
   D5 --> F1
   subgraph T["Dashboard test"]
-    T1{"Does the pattern survive filters?"} --> T2["Raise threshold to 1M+"] --> T3["Keep only 4.5★+ apps"] --> T4["Inspect Education and sample size"] --> T5{"Can launch choices predict reach?"}
-    T5 -->|Partly| T6["Leakage-aware model: 0.749 AUC"]
+    T1{"Does the pattern survive filters?"} --> T2["Raise threshold to 1M+"] --> T3["Keep only 4.5★+ apps"] --> T4["Inspect Education and sample size"]
   end
   F5 --> T1
+  subgraph N["Trend beat"]
+    N1{"Can raw installs be trended?"} -->|No: apps age| N2["Use release share + same-year lift"] --> N3["Release mix changes weakly: V = 0.065"] --> N4["Damped forecast: 0.54 pp MAE"] --> N5{"Can reviews explain demand?"}
+    N5 -->|No: post-launch proxy| N6["Rating Count ρ = 0.835 with install rank"] --> N7{"Can launch choices predict reach?"}
+    N7 -->|Partly| N8["Leakage-aware model: 0.749 AUC"]
+  end
+  T4 --> N1
   subgraph L["Limits"]
     L1["Removed apps are missing"] --> L2["One June 2021 snapshot"] --> L3["Buckets hide exact scale"] --> L4{"Can association prove causation?"}
   end
-  T6 --> L1
+  N8 --> L1
   subgraph R["Recommendation"]
     R1["Describe association, not causation"] --> R2["Use ranks and effect sizes"] --> R3["Avoid cross-store proxy comparisons"]
   end
   L4 -->|No| R1
 ```
 
-## The seven beats
+## The nine beats
 
 | # | Question at that moment | Answer | Evidence |
 |---|---|---|---|
@@ -43,6 +48,8 @@ flowchart TD
 | 4 | Is charging money the divider? | Paid vs plain free r = 0.04 (negligible); Paid vs Free + Ads + IAP r = 0.61 (large); 2.5% vs 32.1% reach 100K+ | Charts 02, 03 |
 | 5 | Is it just category? | Category matters less (V = 0.13 vs 0.18); free ranks higher in 41 of 45 categories | Charts 04–06 |
 | 6 | Does it survive pushback? | At 1M+: 0.2% vs 13.4%. Among 4.5★+ apps: 3.7% vs 31.6% | Live dashboard |
-| 7 | Can it predict or prove cause? | Predicts partly (ROC AUC 0.749); observational, so no causal claim (D8, D13, D14) | Prediction and limits slides |
+| 7 | Which types are trending, without confusing age with demand? | Use 2010–2020 release shares and same-year cohort lift; category × year association is weak (V = 0.065) | Charts 07–08, Trends tab |
+| 8 | What might trend next, and can reviews explain it? | Damped forecast MAE 0.54 pp; Rating Count tracks demand (ρ = 0.835) and is excluded as leakage | Charts 09–10, Trends tab |
+| 9 | Can it predict or prove cause? | Pre-launch model predicts partly (ROC AUC 0.749); all results are observational (D8, D13, D14, D20) | Prediction and limits slides |
 
 *Plan and diagram drafted with Codex, reviewed against `RESULTS.md` and `DECISIONS.md`.*

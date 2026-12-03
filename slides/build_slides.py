@@ -5,6 +5,7 @@ Run from the repository root:
 """
 
 from __future__ import annotations
+import re
 
 import math
 from pathlib import Path
@@ -36,70 +37,20 @@ GREEN = RGBColor(0, 158, 115)  # Okabe-Ito
 FONT = "Aptos"
 
 
-NOTES = [
-    """0:00–0:45 · Hook and question
+def _load_notes():
+    """Speaker notes = the matching '## Slide N' section of SPEECH.md (single source of truth)."""
+    text = (ROOT / 'SPEECH.md').read_text(encoding='utf-8')
+    parts = re.split(r'^## Slide (\d+) · ', text, flags=re.M)
+    notes = {}
+    for i in range(1, len(parts), 2):
+        body = parts[i + 1].split('\n---')[0].strip()
+        notes[int(parts[i])] = body
+    return [notes[k] for k in sorted(notes)]
 
-There are over two million apps on Google Play, and 54% of them never reach a thousand installs.
-So what separates the ones people actually download?
 
-My question was: on Google Play, how does app demand differ by monetization model and by category, and how large are those differences in practice? That last part matters, and I'll come back to it.
+NOTES = _load_notes()
 
-My audience is app-store researchers, so at the end I'll tell you what I found and how I think this kind of data should be studied.""",
-    """0:45–2:15 · What I did: the decisions
-
-I did this project solo, so I owned every stage, from data preparation to the dashboard and a small model.""",
-    """0:45–2:15 · What I did: the decisions (continued)
-
-I made three decisions early, and each one shaped the project.
-
-First, I dropped the Apple App Store. Apple doesn't publish installs, only rating counts, and rating counts measure who left a review, not who downloaded. Comparing those with Google installs would compare two different things. So I chose one store and one consistent demand measure.
-
-Second, I didn't use ad-spend data. App-level ad spend isn't public, and borrowing industry averages would have meant presenting invented numbers as real. Instead I used what the store records for every app: whether it's paid, shows ads, or sells in-app purchases. That gives five monetization models.
-
-Third, I treated installs as ranked buckets. The store shows ranges like '10,000+', so I treated those public tiers as ranked data, then checked the result with the dataset's finer `Maximum Installs` count. It gave the same answer.""",
-    """0:45–2:15 · Data prep
-
-The raw data had 2.3 million apps and 24 columns. My cleaning log records every decision. I removed only 135 broken rows. I kept the 1.08 million apps that were never rated, because dropping them would remove mostly small apps and make the store look more successful than it is. I also dropped developer emails and names, since the question doesn't need personal data.""",
-    """2:15–4:15 · What I found
-
-Demand is extremely skewed. The median app sits at 500+ installs, and only 2.1% of apps reach a million. That's why I used medians and ranks: one blockbuster would distort any average.""",
-    """2:15–4:15 · What I found (continued)
-
-Here's the main finding. Only 2.5% of paid apps reach 100,000 installs. For free apps with both ads and in-app purchases, it's 32%, about 13 times as many.
-
-And here's the catch I promised. With 2.3 million apps, every test is 'significant'. Every p-value I got was below 0.001, so the p-value tells you almost nothing. The useful number is the effect size. Free versus paid overall is only a small effect, r = 0.20. When I split the free apps, paid versus plain free is negligible, r = 0.04. The large gap, r = 0.61, appears only when an app combines ads and in-app purchases. So charging money isn't the big divider. The strongest association is with combining ads and in-app purchases.""",
-    """2:15–4:15 · Category
-
-By category, games like Simulation and Role Playing reach big audiences most often, around 35%, while Events and Business barely reach 2%. But category is a weaker factor than monetization: Cramér's V is 0.13 versus 0.18. And the free-over-paid pattern holds inside 41 of 45 categories. It disappears only in some game genres like Action and Strategy, where paid games compete evenly.""",
-    """4:15–6:15 · Live dashboard demo
-
-Switch to browser and open `dashboard/google_play_demand_dashboard.html`.
-
-Static charts tell one story. The dashboard lets you test it.
-
-At the top are the filters: category, monetization model, star rating, and what 'high demand' means. The summary tiles below update with every click.
-
-(Click the "1M+ installs" chip.) If I raise the bar to a million installs, the ranking stays the same: Free + Ads + IAP at 13%, Paid at 0.2%. So my conclusion doesn't depend on one cut-off.
-
-(Uncheck all ratings except 4.5–5.0.) If I keep only apps rated 4.5 stars or higher, the gap is still there: 32% versus 4%. So the gap persists among highly rated apps. Ratings come after launch, though, so this can't rule out other explanations.
-
-(Reset. Click "Education" in the category chart.) Clicking a bar filters every other chart. Education is the biggest category but only 4.8% of its apps reach 100K. (Hover over a bar.) Hovering shows the exact share and the sample size, and small groups are greyed out and marked 'small n', so nobody over-reads them.
-
-I had [3] people test this dashboard. [Main feedback], so I [change you made].""",
-    """6:15–6:45 · Prediction (bonus)
-
-Finally: can choices made before launch (category, monetization, price) predict whether an app reaches 100K?
-Accuracy is a trap here. A model that always says 'no' is 92% accurate because only 8% of apps succeed. So I used ROC AUC: my model scores 0.75 against a baseline of 0.50. I deliberately left out rating count, because it's almost a copy of installs and would let the model cheat. The model also works much better in some categories than others, so most of demand depends on things this dataset doesn't capture.""",
-    """6:45–8:00 · Limits, recommendation, and what I learned
-
-Four limits. Survivorship: removed apps aren't in the data. Snapshot: June 2021, one storefront. Buckets: '1,000,000+' hides the difference between one million and 4.9 million. Correlation: I can't say ads cause installs. Popular apps may simply be the ones worth building an in-app store for.
-
-So my recommendation has two parts.
-On the findings: on Google Play, demand concentrates in free apps that combine ads and in-app purchases; paid and plain free apps are a small-audience niche.
-On method: if you study this kind of data, treat installs as ranks, report effect sizes rather than p-values, and never compare one store's installs with another store's ratings.
-
-The biggest thing I learned is that the most important decisions happened before any analysis. Dropping a dataset and refusing to invent ad-spend numbers made my findings smaller, but defensible. And with big data, the question isn't 'is it significant?', it's 'how big is it?'. Thank you, and I'm happy to take questions.""",
-]
+# Notes follow the compressed ~8-minute script in SPEECH.md. The peer-test placeholders remain deliberately blank.
 
 
 def set_background(slide, color=BG):
@@ -214,7 +165,7 @@ def build_deck():
     add_label(s, "GOOGLE PLAY • 2,312,809 APPS", 0.85, 1.05, 3.25)
     add_text(s, "What 2 Million Apps\nSay About Demand", 0.8, 1.55, 8.9, 1.75,
              size=38, bold=True, valign=MSO_ANCHOR.MIDDLE)
-    add_text(s, "How demand differs by monetization model and category", 0.85, 3.48,
+    add_text(s, "Demand by monetization and category, and what\u2019s trending", 0.85, 3.48,
              8.8, 0.55, size=22, color=MUTED)
     add_text(s, "Zeth Tang", 0.85, 5.38, 3.0, 0.42, size=22, bold=True)
     add_text(s, "CS133 • Fall 2026\nDecember 3, 2026", 0.85, 5.84, 3.5, 0.75,
@@ -232,9 +183,9 @@ def build_deck():
 
     # 2 — Question + owned pipeline
     s = prs.slides.add_slide(blank); set_background(s)
-    add_title(s, "One question, one end-to-end owner", 2)
-    add_text(s, "How does app demand differ by monetization model and category —\nand how large are those differences in practice?",
-             0.72, 1.25, 11.9, 1.12, size=25, bold=True, align=PP_ALIGN.CENTER,
+    add_title(s, "Two questions, one end-to-end owner", 2)
+    add_text(s, "How does demand differ by monetization and category, and by how much?\nWhich app types are trending each year, and what might trend next?",
+             0.72, 1.2, 11.9, 1.2, size=22, bold=True, align=PP_ALIGN.CENTER,
              valign=MSO_ANCHOR.MIDDLE)
     add_label(s, "SOLO: I OWNED EVERY STAGE", 4.55, 2.62, 4.22)
     stages = ["Prepare", "Analyze", "Visualize", "Predict", "Evaluate"]
@@ -259,9 +210,27 @@ def build_deck():
              1.1, 5.22, 11.1, 0.45, size=18, color=MUTED, align=PP_ALIGN.CENTER)
     add_notes(s, NOTES[1])
 
-    # 3 — Three decisions
+    # 3 — Why this dataset
     s = prs.slides.add_slide(blank); set_background(s)
-    add_title(s, "Three early decisions made the comparison defensible", 3)
+    add_title(s, "Why this dataset: it measures demand directly", 3)
+    cols = [
+        ("WHAT IT IS", ["2.3M Google Play apps, 24 columns", "Scraped June 2021 (one snapshot)", "Kaggle: gauthamp10 · DbCL-1.0", "48 categories, released 2010–2021"], BLUE),
+        ("WHY I CHOSE IT", ["Installs for every app (Apple: ratings only)", "Real choices: paid · ads · in-app purchases", "Release dates → yearly trends", "Large enough to compare every category"], GREEN),
+        ("WHAT TO WATCH", ["Installs are ranges (\u201c10,000+\u201d)", "Removed apps are missing", "47% of apps never rated", "One storefront, one date"], ORANGE),
+    ]
+    for i, (head, items, col) in enumerate(cols):
+        x = 0.62 + i * 4.23
+        add_card(s, x, 1.42, 3.82, 4.9, fill=WHITE, line=LIGHT)
+        bar = s.shapes.add_shape(MSO_AUTO_SHAPE_TYPE.RECTANGLE, Inches(x), Inches(1.42), Inches(3.82), Inches(0.09))
+        bar.fill.solid(); bar.fill.fore_color.rgb = col; bar.line.fill.background()
+        add_text(s, head, x + 0.3, 1.72, 3.3, 0.4, size=15, color=MUTED, bold=True)
+        for j, item in enumerate(items):
+            add_text(s, item, x + 0.3, 2.35 + j * 0.95, 3.3, 0.85, size=18, color=INK)
+    add_notes(s, NOTES[2])
+
+    # 4 — Three decisions
+    s = prs.slides.add_slide(blank); set_background(s)
+    add_title(s, "Three early decisions made the comparison defensible", 4)
     cards = [
         ("01", "One store, one measure", "Apple dropped", "Ratings measure reviews, not downloads.\nGoogle install tiers stay comparable."),
         ("02", "Recorded behavior", "Monetization, not ad spend", "Paid • ads • in-app purchases\nFive observed models; no invented proxy."),
@@ -279,11 +248,11 @@ def build_deck():
         if i == 2:
             add_text(s, "✓  robustness check", x + 0.3, 5.42, 2.8, 0.34,
                      size=15, color=GREEN, bold=True)
-    add_notes(s, NOTES[2])
+    add_notes(s, NOTES[3])
 
     # 4 — Prep
     s = prs.slides.add_slide(blank); set_background(s)
-    add_title(s, "Cleaning preserved the small apps others might erase", 4)
+    add_title(s, "Cleaning preserved the small apps others might erase", 5)
     stats = [
         ("2,312,944", "raw apps"), ("24", "raw columns"),
         ("135", "broken rows removed"), ("1,082,523", "never-rated apps kept"),
@@ -304,17 +273,17 @@ def build_deck():
              7.9, 4.32, 4.15, 0.68, size=16, color=MUTED)
     add_text(s, "2,312,809 clean apps", 0.82, 6.15, 11.7, 0.42, size=20,
              bold=True, align=PP_ALIGN.CENTER)
-    add_notes(s, NOTES[3])
+    add_notes(s, NOTES[4])
 
     # 5 — Distribution
     s = prs.slides.add_slide(blank); set_background(s)
-    add_title(s, "Demand is so skewed that averages mislead", 5)
+    add_title(s, "Demand is so skewed that averages mislead", 6)
     add_picture_contain(s, FIGURES / "01_install_distribution.png", 0.62, 1.12, 12.1, 5.72)
-    add_notes(s, NOTES[4])
+    add_notes(s, NOTES[5])
 
     # 6 — Main finding
     s = prs.slides.add_slide(blank); set_background(s)
-    add_title(s, "Ads + in-app purchases—not price—mark the big gap", 6, size=32)
+    add_title(s, "Ads + in-app purchases—not price—mark the big gap", 7, size=32)
     add_picture_contain(s, FIGURES / "02_reach_100k_by_monetization.png", 0.52, 1.12, 8.72, 4.08)
     add_card(s, 9.42, 1.28, 3.36, 3.72, fill=WHITE, line=LIGHT)
     add_text(s, "EFFECT SIZE", 9.72, 1.58, 2.75, 0.3, size=12, color=MUTED, bold=True)
@@ -326,11 +295,11 @@ def build_deck():
     add_text(s, "Every p < 0.001 — with 2.3M apps, read effect sizes, not significance.",
              1.28, 5.66, 10.78, 0.4, size=19, color=INK, bold=True,
              align=PP_ALIGN.CENTER)
-    add_notes(s, NOTES[5])
+    add_notes(s, NOTES[6])
 
     # 7 — Category
     s = prs.slides.add_slide(blank); set_background(s)
-    add_title(s, "Category is weaker—and free ranks higher in 41 of 45", 7, size=32)
+    add_title(s, "Category is weaker—and free ranks higher in 41 of 45", 8, size=32)
     add_picture_contain(s, FIGURES / "06_free_vs_paid_within_category.png", 0.55, 1.1, 5.2, 5.96)
     add_card(s, 6.12, 1.35, 6.48, 1.25, fill=WHITE, line=LIGHT)
     add_text(s, "V = 0.13", 6.43, 1.62, 2.15, 0.48, size=28, color=MUTED, bold=True,
@@ -353,11 +322,47 @@ def build_deck():
     ], 6.42, 4.28, 5.7, 1.65, size=18, gap=12, bullet=True)
     add_text(s, "Associated with demand—not evidence of cause.", 6.42, 6.22, 5.8, 0.35,
              size=16, color=MUTED)
-    add_notes(s, NOTES[6])
+    add_notes(s, NOTES[7])
 
-    # 8 — Demo
+    # 8 — Trends and the age trap
     s = prs.slides.add_slide(blank); set_background(s)
-    add_title(s, "Use the dashboard to stress-test the finding", 8)
+    add_title(s, "Trend release share—never raw installs across years", 9, size=31)
+    add_card(s, 0.62, 1.18, 3.22, 1.52, fill=PALE_BLUE, line=PALE_BLUE)
+    add_text(s, "47.6% vs 3.7%", 0.82, 1.30, 2.85, 0.5, size=26, color=BLUE, bold=True)
+    add_text(s, "of 2010 vs 2020 releases reach 100K+", 0.82, 1.78, 2.85, 0.45, size=13, color=INK)
+    add_text(s, "Older apps had more time, so compare release shares", 0.82, 2.22, 2.85, 0.45,
+             size=12, color=MUTED)
+    add_card(s, 0.62, 2.98, 3.22, 2.76, fill=WHITE, line=LIGHT)
+    add_text(s, "Release mix", 0.88, 3.24, 2.7, 0.36, size=20, bold=True)
+    add_rich_lines(s, [
+        [("Adventure", True, BLUE), ("  0.4% → 6.8% of Games", False, MUTED)],
+        [("Sports", True, ORANGE), ("  31.5% → 10.3%", False, MUTED)],
+        [("Music & Audio", True, BLUE), ("  3.7% → 9.3% of Apps", False, MUTED)],
+        [("Tools", True, GREEN), ("  14.7% → 7.3%", False, MUTED)],
+    ], 0.88, 3.78, 2.72, 1.65, size=14, gap=7)
+    add_text(s, "Category × year: V = 0.065 (weak)", 0.88, 5.28, 2.7, 0.45,
+             size=12, color=MUTED, bold=True)
+    add_picture_contain(s, FIGURES / "07_release_share_small_multiples.png", 4.08, 1.12, 8.65, 5.92)
+    add_notes(s, NOTES[8])
+
+    # 9 — Forecast + reviews
+    s = prs.slides.add_slide(blank); set_background(s)
+    add_title(s, "A modest forecast—and a review variable that would cheat", 10, size=30)
+    add_picture_contain(s, FIGURES / "09_category_share_forecast.png", 0.48, 1.12, 8.05, 5.72)
+    add_card(s, 8.72, 1.28, 4.0, 1.45, fill=PALE_BLUE, line=PALE_BLUE)
+    add_text(s, "0.54 vs 0.56 pp", 8.95, 1.40, 3.6, 0.5, size=24, color=BLUE, bold=True)
+    add_text(s, "forecast error vs 'same as last year'", 8.95, 1.95, 3.6, 0.6, size=14, color=INK)
+    add_card(s, 8.72, 2.98, 4.0, 1.45, fill=WHITE, line=LIGHT)
+    add_text(s, "ρ = 0.835", 8.95, 3.10, 3.6, 0.5, size=24, color=ORANGE, bold=True)
+    add_text(s, "rating count vs installs: a demand echo, so excluded", 8.95, 3.65, 3.6, 0.6, size=14, color=INK)
+    add_card(s, 8.72, 4.68, 4.0, 1.45, fill=WHITE, line=LIGHT)
+    add_text(s, "23.3% vs 0.8%", 8.95, 4.80, 3.6, 0.5, size=24, color=BLUE, bold=True)
+    add_text(s, "perfect 5.0 with 2–10 vs 101–1K reviews", 8.95, 5.35, 3.6, 0.6, size=14, color=MUTED)
+    add_notes(s, NOTES[9])
+
+    # 10 — Demo
+    s = prs.slides.add_slide(blank); set_background(s)
+    add_title(s, "Use both dashboard views to stress-test the story", 11, size=31)
     add_text(s, "LIVE\nDEMO", 0.72, 1.42, 4.0, 2.02, size=42, color=BLUE, bold=True,
              align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
     add_text(s, "dashboard/\ngoogle_play_demand_dashboard.html", 0.72, 3.72, 4.0, 0.78,
@@ -366,7 +371,7 @@ def build_deck():
         ("1", "Raise threshold", "Choose 1M+ installs"),
         ("2", "Keep high ratings", "Filter to 4.5–5.0 stars"),
         ("3", "Cross-filter", "Reset, then click Education"),
-        ("4", "Read sample size", "Hover for exact share + n"),
+        ("4", "Open Trends tab", "Games/Apps → category → forecast"),
     ]
     for i, (num, head, detail) in enumerate(steps):
         y = 1.28 + i * 1.3
@@ -376,18 +381,18 @@ def build_deck():
         add_text(s, num, 5.18, y + 0.02, 0.62, 0.52, size=18, color=WHITE, bold=True,
                  align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
         add_text(s, head, 6.08, y - 0.02, 2.6, 0.36, size=20, bold=True)
-        add_text(s, detail, 8.78, y - 0.02, 3.7, 0.42, size=18, color=MUTED)
+        add_text(s, detail, 8.78, y - 0.02, 3.7, 0.62, size=16, color=MUTED)
         if i < 3:
             line = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(5.49),
                                           Inches(y + 0.68), Inches(5.49), Inches(y + 1.17))
             line.line.color.rgb = LIGHT; line.line.width = Pt(2)
     add_text(s, "Filters: category • monetization • star rating • high-demand threshold",
              4.95, 6.48, 7.65, 0.34, size=15, color=MUTED, align=PP_ALIGN.CENTER)
-    add_notes(s, NOTES[7])
+    add_notes(s, NOTES[10])
 
-    # 9 — Prediction
+    # 11 — Prediction
     s = prs.slides.add_slide(blank); set_background(s)
-    add_title(s, "Prediction beats chance; accuracy misleads", 9, size=32)
+    add_title(s, "Prediction beats chance; accuracy misleads", 12, size=32)
     add_text(s, "Can pre-launch choices predict 100K+ installs?", 0.78, 1.22, 11.8, 0.45,
              size=21, color=MUTED, align=PP_ALIGN.CENTER)
     add_card(s, 0.82, 2.0, 3.32, 2.35, fill=WHITE, line=LIGHT)
@@ -410,11 +415,11 @@ def build_deck():
              align=PP_ALIGN.CENTER)
     add_text(s, "Inputs available before launch: category • monetization • price",
              1.0, 5.92, 11.3, 0.46, size=17, color=MUTED, align=PP_ALIGN.CENTER)
-    add_notes(s, NOTES[8])
+    add_notes(s, NOTES[11])
 
-    # 10 — Limits + recommendation + learning
+    # 12 — Limits + recommendation + learning
     s = prs.slides.add_slide(blank); set_background(s)
-    add_title(s, "Useful conclusions require clear limits", 10, size=32)
+    add_title(s, "Useful conclusions require clear limits", 13, size=32)
     limit_items = [
         ("SURVIVORSHIP", "Removed apps are missing"),
         ("SNAPSHOT", "June 2021 • one storefront"),
@@ -434,7 +439,7 @@ def build_deck():
              0.98, 3.48, 5.28, 1.1, size=19, bold=True)
     add_card(s, 6.74, 2.7, 5.92, 2.23, fill=WHITE, line=LIGHT)
     add_label(s, "RECOMMENDATION • METHOD", 7.04, 2.98, 3.3)
-    add_text(s, "Treat installs as ranks • report effect sizes • never compare installs with ratings across stores.",
+    add_text(s, "Use ranks + same-year cohorts • report effect sizes + test error • exclude post-launch reviews.",
              7.04, 3.48, 5.28, 1.1, size=19, bold=True)
     add_text(s, "What I learned", 0.82, 5.38, 2.1, 0.35, size=16, color=BLUE, bold=True)
     add_text(s, "The most important decisions happened before the analysis. With big data, ask “how big?”—not only “is it significant?”",
@@ -442,7 +447,7 @@ def build_deck():
              valign=MSO_ANCHOR.MIDDLE)
     add_text(s, "Thank you", 0.82, 6.48, 11.5, 0.34, size=16, color=MUTED,
              align=PP_ALIGN.CENTER)
-    add_notes(s, NOTES[9])
+    add_notes(s, NOTES[12])
 
     prs.save(OUT)
     return OUT

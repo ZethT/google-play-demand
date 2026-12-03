@@ -48,6 +48,9 @@
   .stat { font: bold 18pt/1 Arial, Helvetica, sans-serif; color: var(--blue); margin-bottom: 0.03in; }
   table { width: 100%; border-collapse: collapse; margin: 0.06in 0 0.11in; font-size: 8.7pt; line-height: 1.22; }
   th, td { padding: 0.045in 0.055in; border: 1px solid var(--line); vertical-align: top; }
+  table.flow { font-size: 8.1pt; line-height: 1.15; }
+  table.flow th, table.flow td { padding: 0.03in 0.05in; }
+  .meta { margin: 0.08in 0 0.14in; }
   th { background: #e8f1f6; color: #15374a; text-align: left; font-weight: bold; }
   tbody tr:nth-child(even) td { background: #f8fafb; }
   tr, td, th { break-inside: avoid; }
@@ -62,6 +65,7 @@
   figcaption strong { color: #15374a; }
   .wide-figure img { max-height: 2.55in; }
   .mid-figure img { max-height: 2.75in; }
+  .trend-figure img { max-height: 3.15in; }
   .tall-figure img { max-height: 5.15in; }
   .side-figure { display: grid; grid-template-columns: auto 1fr; gap: 0.2in; align-items: center; }
   .side-figure img { max-height: 5.0in; width: auto; margin: 0; }
@@ -88,7 +92,7 @@
   <h2>1. Executive summary</h2>
   <p class="lede">This project analyzes a June 2021 snapshot of <strong>2,312,809 cleaned Google Play listings</strong> to ask how demand—represented by ordered install buckets—differs by monetization model and category. Demand is highly skewed: the median listing is in the <strong>500+</strong> bucket, <strong>54%</strong> never reach 1,000 installs, and only <strong>2.1%</strong> reach 1M+.</p>
   <div class="callout"><strong>Main result.</strong> Only <strong>2.5%</strong> of paid apps reach 100K+, compared with <strong>32.1%</strong> of free apps combining ads and in-app purchases. Yet “free versus paid” alone is only a small separation (<em>r</em> = 0.20); paid versus plain free is negligible (<em>r</em> = 0.04), while paid versus Free + Ads + IAP is large (<em>r</em> = 0.61). Category is associated with demand, but less strongly than monetization (Cramér’s V = 0.13 versus 0.18).</div>
-  <p>The analysis treats buckets as ranks, emphasizes effect sizes over p-values, checks robustness with the finer <em>Maximum Installs</em> field and without the top 1%, and retains never-rated apps to limit survivorship bias. These are observational associations, not evidence that a monetization choice causes installs.</p>
+  <p>The analysis treats buckets as ranks, emphasizes effect sizes over p-values, checks robustness with the finer <em>Maximum Installs</em> field and without the top 1%, and retains never-rated apps to limit survivorship bias. A second section compares release shares and same-year cohort lift, then tests a damped forecast on 2019–2020 (MAE 0.54 percentage points). These are observational associations, not evidence that a monetization choice or category causes installs.</p>
 
   <h3>Reasoning flow</h3>
   <table class="flow">
@@ -101,6 +105,7 @@
       <tr><td>5</td><td>Is the result just category?</td><td>Category matters less; free ranks higher in 41 of 45 categories with at least 30 paid apps.</td><td>Charts 04–06</td></tr>
       <tr><td>6</td><td>Does the pattern survive pushback?</td><td>The ranking persists at 1M+ and among 4.5★+ apps.</td><td>Dashboard</td></tr>
       <tr><td>7</td><td>Can it predict or prove cause?</td><td>Pre-launch choices predict partly (ROC AUC 0.749), but the snapshot cannot establish causation.</td><td>ML extension; limits</td></tr>
+      <tr><td>8</td><td>What is trending without confusing age with demand?</td><td>Use release share and same-year lift; the mix changes weakly (V = 0.065), and review count is excluded as post-launch leakage (ρ = 0.835).</td><td>Charts 07–10</td></tr>
     </tbody>
   </table>
 </section>
@@ -240,20 +245,57 @@
 </section>
 
 <section class="page">
-  <h2>5. Interactive dashboard</h2>
-  <p>The deliverable is a self-contained offline HTML dashboard built from <strong>6,205 pre-aggregated count rows</strong>, rather than sending 2.3M records to the browser. Users can filter by category, any combination of the five monetization models, and rating band; switch the “high demand” threshold among 10K+, 100K+, and 1M+; click bars to link views; inspect hover sample sizes; view KPI tiles; zoom, pan, and export; reset the view; and use an accessible table representation. Groups under 100 apps are greyed and marked “small n.”</p>
+  <h2>5. Trends and forecast</h2>
+  <div class="callout small"><strong>Age caveat.</strong> Raw installs cannot be trended across release years: 47.6% of 2010 releases reached 100K+ by June 2021, versus 3.7% of 2020 releases and 1.7% of partial-year 2021. Supply is therefore measured as annual release share, success as lift against the same release cohort, and fitting stops at 2020. Removed apps still create survivorship bias.</div>
+  <div class="two-col">
+    <div>
+      <h3>Question: which types are gaining supply share?</h3>
+      <p class="small">Category and year are associated but weakly (overall Cramér’s V = <strong>0.065</strong>). Within Games, Adventure rises from 0.4% to 6.8% of releases while Sports falls from 31.5% to 10.3%. Within Apps, Music &amp; Audio rises from 3.7% to 9.3%, while Tools falls from 14.7% to 7.3%.</p>
+      <figure class="trend-figure"><img src="../figures/07_release_share_small_multiples.png" alt="Small multiples showing annual category release share within Games or Apps and store-wide."><figcaption><strong>Chart 07 — Release-share facets.</strong> Solid lines use the within-group denominator; dashed lines use all releases. Facets prevent 48 overlapping lines.</figcaption></figure>
+    </div>
+    <div>
+      <h3>Question: who succeeds versus same-year peers?</h3>
+      <p class="small">Simulation is above the yearly 100K+ average in all 11 cohorts, with median lift <strong>3.61</strong>. Business is below average in 10 of 11, with median lift <strong>0.32</strong>. Lift adjusts for time-on-store mechanically, not for quality, marketing, or survival in the store.</p>
+      <figure class="trend-figure"><img src="../figures/08_category_cohort_lift_heatmap.png" alt="Heatmap of category 100K-plus rate divided by the overall rate for each release year."><figcaption><strong>Chart 08 — Same-cohort lift.</strong> Printed values keep the matrix readable without relying on colour; 1.0 is the yearly average.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <h2>5. Trends and forecast <span class="note">(continued)</span></h2>
+  <div class="two-col">
+    <figure class="trend-figure">
+      <img src="../figures/09_category_share_forecast.png" alt="Actual category release shares through 2020 and dashed forecasts for 2021 and 2022 with bands.">
+      <figcaption><strong>Chart 09 — Forecast.</strong> A damping factor of 0.15 was chosen using 2016–2018 rolling validation. On untouched 2019–2020, MAE is <strong>0.54 pp</strong> versus 0.56 for a fixed-2018-share baseline and 1.12 for the undamped linear trend. The Jan–Jun 2021 composition check has MAE 0.59 pp and rank ρ = 0.979, but is not a full-year test.</figcaption>
+    </figure>
+    <figure class="trend-figure">
+      <img src="../figures/10_reviews_vs_demand.png" alt="Hexbin of star rating against rating count and bars showing perfect-rating share by rating-count bin.">
+      <figcaption><strong>Chart 10 — Reviews are outcomes, not explanations.</strong> Rating Count correlates <strong>0.835</strong> with install rank and is excluded as post-launch leakage. Rating correlates −0.321; perfect 5.0 scores fall from 23.3% with 2–10 reviews to 0.8% with 101–1K, showing small-sample inflation.</figcaption>
+    </figure>
+  </div>
+  <table class="small">
+    <thead><tr><th>Forecast model</th><th>2019–2020 MAE</th><th>MAPE</th><th>RMSE</th></tr></thead>
+    <tbody><tr><td>Damped trend (d = 0.15)</td><td><strong>0.54 pp</strong></td><td>15.07%</td><td>0.86 pp</td></tr><tr><td>Naive, hold 2018</td><td>0.56 pp</td><td>15.18%</td><td>0.90 pp</td></tr><tr><td>Linear trend</td><td>1.12 pp</td><td>33.38%</td><td>1.64 pp</td></tr></tbody>
+  </table>
+  <p class="note">The forecast extrapolates category composition, not installs or commercial success. Its small improvement over naive persistence and wide residual bands argue for restrained language.</p>
+</section>
+
+<section class="page">
+  <h2>6. Interactive dashboard</h2>
+  <p>The deliverable is a self-contained offline HTML dashboard built from <strong>6,205 pre-aggregated monetization count rows</strong> plus compact trend tables, rather than sending 2.3M records to the browser. The Monetization tab retains category/model/rating filters, threshold controls, linked bars, hover n, KPI tiles, and a table. A Trends tab adds a Games/Apps filter, category picker, release-share line, same-cohort lift heatmap, and dashed forecast with an uncertainty band and partial-2021 check.</p>
   <div class="callout"><strong>What interaction adds:</strong> it turns static claims into checks. A reader can change the threshold, inspect any of 48 categories, isolate 4.5★+ apps, and watch every linked chart and KPI update. This tests cut-off sensitivity and possible quality composition without requiring dozens of extra static charts.</div>
   <h3>Usability-test plan—not completed</h3>
   <p><strong>Peer results are not yet available.</strong> The planned test uses three peers for about 5–7 minutes each. Each participant will think aloud while completing six tasks: identify the leading model at 100K+, change the threshold to 1M+, compare Education with all apps, isolate paid apps and notice small-n warnings, filter to 4.5★+, and reset. The observer will record unaided success, time, an ease rating from 1–5, confusing or unexpectedly non-clickable elements, colour/label clarity, and one requested change. No participant feedback is claimed in this report.</p>
   <p class="small"><strong>Pre-peer self-testing changes:</strong> the tier legend was reordered low to high; groups below 100 apps gained grey “small n” treatment; and the main chart gained a table view because two palette colours have less than 3:1 contrast on white.</p>
 
-  <h2 style="margin-top:.20in">6. Bias and ethical considerations</h2>
+  <h2 style="margin-top:.20in">7. Bias and ethical considerations</h2>
   <div class="two-col small">
     <div>
       <h3>Selection and measurement</h3>
       <ul>
         <li><strong>Survivorship:</strong> removed apps are absent, so the snapshot may overstate typical success.</li>
         <li><strong>Time and region:</strong> one storefront view from June 2021 cannot represent every country or later market conditions.</li>
+        <li><strong>App age:</strong> raw installs fall sharply for recent cohorts; 2021 is partial and excluded from fitting.</li>
         <li><strong>Bucket boundaries:</strong> 100K+ is a platform cut-off, and apps within a bucket can differ substantially.</li>
         <li><strong>Self-report and labels:</strong> monetization flags are developer-declared, while category labels include distinctions such as Education versus Educational.</li>
       </ul>
@@ -264,6 +306,7 @@
         <li><strong>No causal inference:</strong> popular apps or larger studios may add monetization features; ads and IAP need not create demand.</li>
         <li><strong>Large-n illusion:</strong> narrow intervals reflect sampling precision, not correction for systematic bias.</li>
         <li><strong>Aggregation:</strong> overall percentages can hide category-specific patterns and small samples.</li>
+        <li><strong>Review leakage:</strong> Rating Count is a post-install demand proxy, not an explanatory cause, and Rating is unstable for small review samples.</li>
         <li><strong>Privacy:</strong> developer email, website, account name, and privacy-policy URL were removed because they were unnecessary.</li>
       </ul>
     </div>
@@ -272,7 +315,7 @@
 </section>
 
 <section class="page">
-  <h2>7. Conclusions and recommendation</h2>
+  <h2>8. Conclusions and recommendation</h2>
   <p class="lede">Demand in this Google Play snapshot is concentrated among free apps that combine ads and in-app purchases, but the result must be read as an <strong>association</strong>. Monetization model shows a medium overall relationship with install rank (ε² = 0.097), stronger than category by the comparable tier association (Cramér’s V 0.18 versus 0.13). The aggregate paid/free contrast is small, and the near-equivalence of paid and plain-free apps shows why the five-part model is more informative than price alone.</p>
   <div class="two-col">
     <div class="card">
@@ -281,12 +324,12 @@
     </div>
     <div class="card">
       <h3>Method recommendation</h3>
-      <p>Treat public install buckets as ranks, report effect sizes and confidence intervals alongside p-values, retain unrated listings, stress-test thresholds and outliers, show subgroup sample sizes, and avoid comparing Google installs with another store’s rating counts.</p>
+      <p>Treat public install buckets as ranks, compare success within release cohort, report effect sizes and held-out forecast error, retain unrated listings, show subgroup sizes, and exclude post-launch review counts from explanatory models.</p>
     </div>
   </div>
   <p style="margin-top:.12in">The strongest evidence is triangulated: the threshold share, full tier distribution, five-model rank test, within-category comparison, and robustness checks all point in the same direction. The limitations remain substantive: an observational cross-section cannot separate product quality, brand, marketing, studio resources, app age, reverse direction, or omitted market context.</p>
 
-  <h2 style="margin-top:.25in">8. Optional ML extension</h2>
+  <h2 style="margin-top:.25in">9. Optional ML extension</h2>
   <p>A logistic-regression baseline asks whether pre-launch choices—category, monetization, price, content rating, and size—predict reaching 100K+. Rating count, rating, Editors’ Choice, install fields, and release year are excluded to avoid target leakage and post-launch/time-on-store information.</p>
   <table>
     <thead><tr><th>Model</th><th>Accuracy</th><th>Balanced accuracy</th><th>ROC AUC</th></tr></thead>
