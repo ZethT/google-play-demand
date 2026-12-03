@@ -42,5 +42,6 @@ kaggle datasets download -d gauthamp10/google-playstore-apps -p data/raw --unzip
 | `DECISIONS.md` | Decision log: every scoping/cleaning decision and its reasoning |
 | `RESULTS.md` | All key numbers in one place |
 | `SPEECH.md` | 8-minute talk script |
+| `STORY_FLOW.md` | Thought-process diagram that matches the talk |
 | `dashboard/USABILITY_TEST.md` | Peer usability test plan and revision log |
 | `build.sh` | Converts a notebook script (`notebooks/*.py`, jupytext) to `.ipynb` and executes it |
