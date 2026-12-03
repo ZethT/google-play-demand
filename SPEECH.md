@@ -5,8 +5,10 @@ Each `## Slide N` section below is also that slide's speaker notes (slides/build
 
 ---
 
-## Slide 1 · 0:00–0:20 · Title
-"From 2010 to 2020, making an Android app got so easy that everyone made one. It was like a gold rush. I looked back at those years on Google Play to see which apps actually got noticed."
+## Slide 1 · 0:00–0:30 · Intro and title
+"Hi everyone, I'm Zeth Tang. My project is called 'The App Gold Rush'. Almost everyone has a phone full of apps, but have you ever wondered how many apps nobody ever downloads? That's what I wanted to find out.
+
+From 2010 to 2020, making an Android app got so easy that everyone made one. It was like a gold rush. I looked back at those years on Google Play to see which apps actually got noticed."
 
 ## Slide 2 · 0:20–0:50 · Goal
 "Every app in my data has a release date, so I can look back year by year. One thing to know: apps that were deleted before 2021 are not in the data.
