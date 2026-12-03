@@ -1,0 +1,13 @@
+issue,rows_affected,decision,justification,alternative
+Missing install bucket,107,Drop rows,Installs is the outcome variable; imputing the outcome would invent demand,Impute from Maximum Installs (rejected: mixes two measures)
+Free=False but Price=0,28,Drop rows,Monetization model cannot be determined; tiny share (<0.01%),Recode as Free (rejected: contradicts the Free flag)
+Rating = 0 or missing (never rated),1082523,Set Rating to NaN; add is_rated flag,0 is not a real score on a 1–5 scale; keeping it would bias averages down,"Drop unrated apps (rejected: removes ~47% of apps, mostly low-demand → survivorship bias)"
+"Developer personal data (email, website, name)",2312809,Drop columns,Identifies individuals; not needed for the research question (privacy / data minimisation),Hash the IDs (unnecessary — no developer-level analysis)
+"Installs stored as text ranges (""10,000+"")",2312809,"Parse to ordered bucket rank (22 levels), 6 collapsed tiers, and log10(lower bound)","Buckets are ordinal — analysed with rank-based tests, never as exact counts",Use Maximum Installs as exact count (kept only as a robustness check)
+No ad-spend variable exists,2312809,Derive 5-level monetization model from Free / Ad Supported / In App Purchases,Real app-level flags; avoids presenting an invented category-level ad-spend proxy as real,"External category ad-spend benchmark (rejected: not app-level, unverifiable)"
+Paid apps priced in non-USD currency,0,Keep rows; price not converted,Price is only used descriptively; the analysis uses the Free/Paid flag,Convert with 2021 FX rates (unneeded precision)
+Extreme prices (> $100),184,Keep; report medians not means,Legitimate niche/professional apps; rank-based statistics are robust to them,Cap at 99th percentile (rejected: alters real data)
+"Size stored as text (""10M"", ""Varies with device"")",74901,"Parse to MB; ""Varies with device"" → NaN","Not used in tests, kept for the dashboard",Impute median size (rejected: not needed)
+Missing release date,70951,Keep rows; release_year = NaN,Release date is not part of the research question,Drop rows (rejected: would remove 3% of apps for no gain)
+Exact duplicates / duplicate App Id,0,None found — nothing removed,App Id is a unique key,—
+Extreme demand outliers (top 1% by installs),23129,Keep; key results re-run without them (robustness check below),Blockbuster apps are real and central to the question,Drop them (rejected: removes the very apps that define high demand)

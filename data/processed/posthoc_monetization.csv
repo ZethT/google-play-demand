@@ -1,0 +1,11 @@
+group_A,group_B,p_raw,r_B_higher,p_holm,size
+Paid,Free (no ads/IAP),2.1324567372322226e-59,0.04467500207663111,2.1324567372322226e-59,negligible
+Paid,Free + Ads,0.0,0.2962600548478246,0.0,small
+Paid,Free + IAP,0.0,0.4582552870571647,0.0,medium
+Paid,Free + Ads + IAP,0.0,0.6125158526589807,0.0,large
+Free (no ads/IAP),Free + Ads,0.0,0.2658198915735719,0.0,small
+Free (no ads/IAP),Free + IAP,0.0,0.43432013601665653,0.0,medium
+Free (no ads/IAP),Free + Ads + IAP,0.0,0.5940255658841029,0.0,large
+Free + Ads,Free + IAP,0.0,0.19096643668752245,0.0,small
+Free + Ads,Free + Ads + IAP,0.0,0.3870372784436661,0.0,medium
+Free + IAP,Free + Ads + IAP,0.0,0.2078059042031135,0.0,small
