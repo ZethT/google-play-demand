@@ -10,3 +10,7 @@ jupyter
 jupytext
 nbconvert
 kaggle
+pypdf
+pypdfium2
+python-pptx
+playwright

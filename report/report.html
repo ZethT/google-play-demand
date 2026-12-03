@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What 2 Million Apps Say About Demand — Final Report</title>
+<style>
+  @page { size: Letter; margin: 0.75in; }
+  :root {
+    --ink: #20252b;
+    --muted: #5e6872;
+    --line: #cfd6dc;
+    --blue: #0072B2;
+    --pale: #edf5f9;
+    --orange: #D55E00;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    color: var(--ink);
+    font: 10.7pt/1.34 Georgia, "Times New Roman", serif;
+    background: white;
+  }
+  .page { break-before: page; min-height: 9.35in; }
+  .page:first-child { break-before: auto; }
+  h1, h2, h3, .eyebrow, table, figcaption, .meta, .kicker {
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  h1 { margin: 0; font-size: 28pt; line-height: 1.06; letter-spacing: -0.6px; color: #15374a; }
+  h2 { margin: 0 0 0.12in; padding-bottom: 0.05in; font-size: 17pt; line-height: 1.12; color: #15374a; border-bottom: 2px solid var(--blue); }
+  h3 { margin: 0 0 0.05in; font-size: 11.5pt; color: #15374a; }
+  p { margin: 0 0 0.09in; }
+  ul { margin: 0.04in 0 0.09in 0.19in; padding: 0; }
+  li { margin: 0 0 0.035in; }
+  strong { color: #182f3e; }
+  .title-page { padding-top: 0.15in; }
+  .eyebrow { text-transform: uppercase; letter-spacing: 1.5px; font-size: 8.5pt; font-weight: bold; color: var(--blue); }
+  .subtitle { margin: 0.12in 0 0.18in; font: 13pt/1.35 Arial, Helvetica, sans-serif; color: var(--muted); }
+  .meta { border-left: 4px solid var(--orange); padding: 0.07in 0 0.07in 0.12in; margin: 0.12in 0 0.23in; font-size: 10pt; line-height: 1.45; }
+  .kicker { font-size: 9pt; font-weight: bold; color: var(--orange); text-transform: uppercase; letter-spacing: .7px; }
+  .lede { font-size: 11.2pt; line-height: 1.42; }
+  .callout { background: var(--pale); border-left: 4px solid var(--blue); padding: 0.10in 0.13in; margin: 0.08in 0 0.11in; }
+  .note { color: var(--muted); font-size: 9.2pt; }
+  .small { font-size: 8.7pt; line-height: 1.25; }
+  .tiny { font-size: 7.35pt; line-height: 1.16; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.18in; align-items: start; }
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.11in; }
+  .card { border: 1px solid var(--line); border-radius: 4px; padding: 0.10in 0.12in; break-inside: avoid; }
+  .stat { font: bold 18pt/1 Arial, Helvetica, sans-serif; color: var(--blue); margin-bottom: 0.03in; }
+  table { width: 100%; border-collapse: collapse; margin: 0.06in 0 0.11in; font-size: 8.7pt; line-height: 1.22; }
+  th, td { padding: 0.045in 0.055in; border: 1px solid var(--line); vertical-align: top; }
+  th { background: #e8f1f6; color: #15374a; text-align: left; font-weight: bold; }
+  tbody tr:nth-child(even) td { background: #f8fafb; }
+  tr, td, th { break-inside: avoid; }
+  .flow { font-size: 7.7pt; line-height: 1.18; }
+  .flow td:first-child { width: 0.28in; text-align: center; font-weight: bold; color: var(--blue); }
+  .cleaning { font-size: 6.75pt; line-height: 1.12; }
+  .cleaning th, .cleaning td { padding: 0.034in 0.04in; }
+  .hypotheses { font-size: 8.1pt; line-height: 1.19; }
+  figure { margin: 0; break-inside: avoid; }
+  figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+  figcaption { margin-top: 0.04in; font-size: 8.5pt; line-height: 1.22; color: #3e4851; }
+  figcaption strong { color: #15374a; }
+  .wide-figure img { max-height: 2.55in; }
+  .mid-figure img { max-height: 2.75in; }
+  .tall-figure img { max-height: 5.15in; }
+  .side-figure { display: grid; grid-template-columns: auto 1fr; gap: 0.2in; align-items: center; }
+  .side-figure img { max-height: 5.0in; width: auto; margin: 0; }
+  .cvd img { max-height: 1.45in; }
+  .chart-block { margin-bottom: 0.10in; }
+  .rationale { margin-top: 0.03in; font-size: 8.4pt; line-height: 1.22; }
+  .takeaway { font-weight: bold; color: #15374a; }
+  .section-tag { font: bold 8pt Arial, Helvetica, sans-serif; text-transform: uppercase; color: var(--blue); letter-spacing: .8px; margin-bottom: .03in; }
+  .source-line { border-top: 1px solid var(--line); margin-top: .12in; padding-top: .05in; color: var(--muted); font-size: 7.8pt; }
+</style>
+</head>
+<body>
+
+<section class="page title-page">
+  <div class="eyebrow">Final Project Report</div>
+  <h1>What 2 Million Apps Say About Demand</h1>
+  <div class="subtitle">How install tiers differ by monetization model and category on Google Play</div>
+  <div class="meta">
+    <strong>Zeth Tang</strong><br>
+    CS133 · Fall 2026<br>
+    December 3, 2026
+  </div>
+
+  <h2>1. Executive summary</h2>
+  <p class="lede">This project analyzes a June 2021 snapshot of <strong>2,312,809 cleaned Google Play listings</strong> to ask how demand—represented by ordered install buckets—differs by monetization model and category. Demand is highly skewed: the median listing is in the <strong>500+</strong> bucket, <strong>54%</strong> never reach 1,000 installs, and only <strong>2.1%</strong> reach 1M+.</p>
+  <div class="callout"><strong>Main result.</strong> Only <strong>2.5%</strong> of paid apps reach 100K+, compared with <strong>32.1%</strong> of free apps combining ads and in-app purchases. Yet “free versus paid” alone is only a small separation (<em>r</em> = 0.20); paid versus plain free is negligible (<em>r</em> = 0.04), while paid versus Free + Ads + IAP is large (<em>r</em> = 0.61). Category is associated with demand, but less strongly than monetization (Cramér’s V = 0.13 versus 0.18).</div>
+  <p>The analysis treats buckets as ranks, emphasizes effect sizes over p-values, checks robustness with the finer <em>Maximum Installs</em> field and without the top 1%, and retains never-rated apps to limit survivorship bias. These are observational associations, not evidence that a monetization choice causes installs.</p>
+
+  <h3>Reasoning flow</h3>
+  <table class="flow">
+    <thead><tr><th>#</th><th>Question</th><th>Reasoned answer</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Can demand be compared across stores?</td><td>No. Use Google install tiers and recorded monetization flags; do not substitute Apple rating counts or invented ad-spend proxies.</td><td>Chart 01; D1, D5</td></tr>
+      <tr><td>2</td><td>Could cleaning make the store look better?</td><td>Keep 1,082,523 never-rated apps; remove only 135 rows with unusable or inconsistent outcome information.</td><td>Cleaning log</td></tr>
+      <tr><td>3</td><td>What is trustworthy with millions of rows?</td><td>Use ranks and effect sizes; the free–paid result changes only from 0.20 to 0.19 without the top 1%.</td><td>Robustness check</td></tr>
+      <tr><td>4</td><td>Is charging money the main divider?</td><td>No: paid versus plain free is negligible; the large gap is paid versus Free + Ads + IAP.</td><td>Charts 02–03</td></tr>
+      <tr><td>5</td><td>Is the result just category?</td><td>Category matters less; free ranks higher in 41 of 45 categories with at least 30 paid apps.</td><td>Charts 04–06</td></tr>
+      <tr><td>6</td><td>Does the pattern survive pushback?</td><td>The ranking persists at 1M+ and among 4.5★+ apps.</td><td>Dashboard</td></tr>
+      <tr><td>7</td><td>Can it predict or prove cause?</td><td>Pre-launch choices predict partly (ROC AUC 0.749), but the snapshot cannot establish causation.</td><td>ML extension; limits</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="page">
+  <h2>2. Data preparation</h2>
+  <div class="two-col">
+    <div>
+      <h3>Source and scope</h3>
+      <p>The source is the Kaggle dataset <em>Google Play Store Apps</em> (<code>gauthamp10/google-playstore-apps</code>), web-scraped from public Google Play listings by the dataset author. Its reported license is DbCL-1.0. The snapshot covers <strong>15–16 June 2021</strong> and was retrieved through the Kaggle API on <strong>3 Dec 2026</strong>.</p>
+      <p>The raw file contains <strong>2,312,944 rows and 24 columns</strong>. After 135 removals, the analytical data contain <strong>2,312,809 apps</strong> across <strong>48 categories</strong>.</p>
+    </div>
+    <div>
+      <h3>Data dictionary summary</h3>
+      <table class="small">
+        <tr><th>Role</th><th>Fields and interpretation</th></tr>
+        <tr><td>Demand</td><td><em>Installs</em> is an ordinal store bucket; <em>Minimum Installs</em> is its floor; <em>Maximum Installs</em> is used only for robustness.</td></tr>
+        <tr><td>Exposures</td><td><em>Free</em>, <em>Price</em>, <em>Ad Supported</em>, and <em>In App Purchases</em> define five monetization models; <em>Category</em> has 48 values.</td></tr>
+        <tr><td>Context</td><td>Rating, rating count, size, Android version, dates, content rating, currency, and Editors’ Choice.</td></tr>
+        <tr><td>Identity</td><td><em>App Id</em> is the unique key. Developer name/contact fields and privacy-policy URL were removed under data minimisation.</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="callout small"><strong>Measurement choice:</strong> labels such as “10,000+” are ranges, not exact counts. The analysis maps 22 store buckets to ordered ranks and six broader tiers. It never presents a bucket as an exact install count.</div>
+
+  <h3>Cleaning log</h3>
+  <table class="cleaning">
+    <thead><tr><th>Issue</th><th>Rows</th><th>Decision</th><th>Justification</th><th>Alternative considered</th></tr></thead>
+    <tbody>
+      <tr><td>Missing install bucket</td><td>107</td><td>Drop rows</td><td>Outcome cannot be imputed without inventing demand.</td><td>Impute from Maximum Installs; rejected because it mixes measures.</td></tr>
+      <tr><td>Free=False but Price=0</td><td>28</td><td>Drop rows</td><td>Monetization is indeterminate; affected share is &lt;0.01%.</td><td>Recode as free; rejected because it contradicts the flag.</td></tr>
+      <tr><td>Rating 0 or missing</td><td>1,082,523</td><td>Set to NaN; add rated flag</td><td>Zero is not a score on the 1–5 scale. Keeping rows avoids survivorship bias.</td><td>Dropping unrated apps would remove about 47%, mostly low-demand apps.</td></tr>
+      <tr><td>Developer personal data</td><td>2,312,809</td><td>Drop columns</td><td>Identifying information is unnecessary for the question.</td><td>Hash IDs; unnecessary without developer-level analysis.</td></tr>
+      <tr><td>Installs stored as text ranges</td><td>2,312,809</td><td>Parse to 22 ranks, six tiers, and log10 floor</td><td>Buckets are ordinal; rank-based tests preserve that meaning.</td><td>Maximum Installs retained only as a robustness check.</td></tr>
+      <tr><td>No ad-spend variable</td><td>2,312,809</td><td>Derive five monetization models</td><td>Uses recorded app-level free/ads/IAP flags.</td><td>External category benchmark rejected as unverifiable and not app-level.</td></tr>
+      <tr><td>Paid apps in non-USD currency</td><td>0</td><td>Keep; do not convert</td><td>Price is descriptive; tests use the Free/Paid flag.</td><td>2021 FX conversion was unnecessary precision.</td></tr>
+      <tr><td>Extreme prices above $100</td><td>184</td><td>Keep; use medians</td><td>May be legitimate niche apps; rank methods are robust.</td><td>Capping rejected because it alters real observations.</td></tr>
+      <tr><td>Size text / varies by device</td><td>74,901</td><td>Parse MB; variable values to NaN</td><td>Size is not used in tests and is retained for the dashboard.</td><td>Median imputation rejected as unnecessary.</td></tr>
+      <tr><td>Missing release date</td><td>70,951</td><td>Keep; year is NaN</td><td>Release date is outside the research question.</td><td>Dropping would remove 3% for no analytical gain.</td></tr>
+      <tr><td>Exact / App Id duplicates</td><td>0</td><td>No action</td><td>App Id is unique.</td><td>—</td></tr>
+      <tr><td>Top 1% demand outliers</td><td>23,129</td><td>Keep; rerun without them</td><td>Blockbusters are real and define high demand.</td><td>Dropping rejected; robustness result is reported.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="page">
+  <h2>3. EDA findings</h2>
+  <div class="three-col">
+    <div class="card"><div class="stat">500+</div><strong>Median install bucket</strong><br><span class="note">Paid median: 100+; free median: 500+.</span></div>
+    <div class="card"><div class="stat">8.0%</div><strong>Reach 100K+ overall</strong><br><span class="note">The positive class used in the optional model.</span></div>
+    <div class="card"><div class="stat">1.9%</div><strong>Paid share</strong><br><span class="note">44,933 paid apps.</span></div>
+  </div>
+  <p style="margin-top:.10in">The 100K+ share rises monotonically across the five models: Paid <strong>2.5%</strong>, plain Free <strong>3.5%</strong>, Free + Ads <strong>9.1%</strong>, Free + IAP <strong>18.8%</strong>, and Free + Ads + IAP <strong>32.1%</strong>. The ordering is unchanged at 10K+, 1M+, and among apps rated 4.5★+.</p>
+
+  <h3>Hypotheses, estimates, and interpretation</h3>
+  <table class="hypotheses">
+    <thead><tr><th>Test and hypotheses</th><th>Result and effect size</th><th>Plain-language interpretation</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Mann–Whitney U: Free vs Paid</strong><br>H0: bucket-rank distributions are the same.<br>H1: they differ, two-sided.</td><td>U = 40,707,472,153.5; p &lt; 0.001.<br>Rank-biserial <em>r</em> = <strong>0.20</strong>, 95% CI <strong>0.19–0.21</strong> (small).</td><td>A random paid app outranks a random free app only 40% of the time. Statistical significance is not practical importance at this sample size.</td></tr>
+      <tr><td><strong>Kruskal–Wallis: five models</strong><br>H0: all five bucket distributions are the same.<br>H1: at least one differs.</td><td>H = 223,920; p &lt; 0.001.<br>ε² = <strong>0.097</strong>, 95% CI <strong>0.094–0.099</strong> (medium).</td><td>Monetization model separates demand meaningfully. The overall test is followed by Holm-corrected pairwise rank tests.</td></tr>
+      <tr><td><strong>Pairwise post-hoc</strong><br>H0: each compared pair has the same rank distribution.<br>H1: the pair differs.</td><td>Paid vs plain Free: Holm p &lt; 0.001, <em>r</em> = <strong>0.04</strong> (negligible).<br>Paid vs Free + Ads + IAP: Holm p &lt; 0.001, <em>r</em> = <strong>0.61</strong> (large).</td><td>Charging money is not the principal divider. The largest observed separation appears when ads and in-app purchases are combined.</td></tr>
+      <tr><td><strong>χ²: Category × tier</strong><br>H0: install tier is independent of category.<br>H1: they are associated.</td><td>χ² = 205,955; df = 235; p &lt; 0.001.<br>Cramér’s V = <strong>0.13</strong>, 95% CI <strong>0.13–0.14</strong> (small-to-medium).</td><td>Category matters, but less than monetization, whose corresponding Cramér’s V is 0.18.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="two-col">
+    <div>
+      <h3>Category pattern</h3>
+      <p>Simulation (35%), Role Playing (33%), and Racing (28%) have the highest 100K+ shares. Events (1%), Business (2%), and Food &amp; Drink (2%) are lowest. Education is the largest category at 241K apps and reaches 100K+ at 4.8%.</p>
+    </div>
+    <div>
+      <h3>Robustness and scope</h3>
+      <p>The free–paid effect remains <em>r</em> = 0.20 using Maximum Installs and <em>r</em> = 0.19 after removing the top 1%. Free ranks higher in 41 of 45 categories with at least 30 paid apps; the effect is negligible in 11.</p>
+    </div>
+  </div>
+  <div class="callout small"><strong>Inference rule:</strong> all reported p-values are below 0.001, as expected with about 2.3M observations. Conclusions therefore rest on effect sizes, confidence intervals, rank comparisons, and robustness—not significance alone.</div>
+</section>
+
+<section class="page">
+  <h2>4. Visualization story</h2>
+  <div class="section-tag">Charts 01–02 · distribution to headline result</div>
+  <div class="chart-block">
+    <figure class="wide-figure">
+      <img src="../figures/01_install_distribution.png" alt="Bar chart showing the distribution of apps across ordered install buckets.">
+      <figcaption><strong>Chart 01 — Install distribution.</strong> <span class="takeaway">Takeaway:</span> the typical app is small—the median is the 500+ bucket and only 2.1% reach 1M+. <strong>Design:</strong> one bar per ordinal store bucket preserves the source scale; the axis begins at zero, buckets retain their order, and only the median is highlighted so a skewed mean does not dominate the story.</figcaption>
+    </figure>
+  </div>
+  <div class="chart-block">
+    <figure class="wide-figure">
+      <img src="../figures/02_reach_100k_by_monetization.png" alt="Horizontal bars comparing the percentage reaching 100,000 installs by monetization model.">
+      <figcaption><strong>Chart 02 — Reach 100K+ by monetization.</strong> <span class="takeaway">Takeaway:</span> 2.5% of paid apps reach 100K+, versus 32.1% of Free + Ads + IAP apps. <strong>Design:</strong> sorted horizontal bars accommodate long labels; a zero baseline makes lengths honest; direct percentage and sample-size labels keep colour from carrying meaning alone; Wilson 95% intervals show sampling precision.</figcaption>
+    </figure>
+  </div>
+  <div class="callout small"><strong>Narrative role:</strong> Chart 01 establishes why ranks and medians are necessary. Chart 02 then states the central association in a reader-friendly threshold metric before later charts test whether the result is a cut-off or composition artifact.</div>
+</section>
+
+<section class="page">
+  <h2>4. Visualization story <span class="note">(continued)</span></h2>
+  <div class="section-tag">Charts 03–04 · test the threshold, then category</div>
+  <div class="chart-block">
+    <figure class="mid-figure">
+      <img src="../figures/03_tier_distribution_by_monetization.png" alt="One-hundred-percent stacked bars showing all install tiers by monetization model.">
+      <figcaption><strong>Chart 03 — Full tier distribution.</strong> <span class="takeaway">Takeaway:</span> paid and plain-free apps cluster in lower tiers, while ad/IAP combinations shift the whole distribution upward. <strong>Design:</strong> 100% stacked bars answer whether Chart 02 depends on 100K+; the ordered tiers use a single light-to-dark blue ramp, avoiding a rainbow scale and the collapse caused by box plots of bucketed data.</figcaption>
+    </figure>
+  </div>
+  <div class="chart-block">
+    <figure class="side-figure">
+      <img src="../figures/04_category_reach.png" alt="Ranked dot plot of 48 categories by share reaching 100,000 installs.">
+      <figcaption><strong>Chart 04 — Category reach.</strong> <span class="takeaway">Takeaway:</span> category outcomes vary widely—Simulation reaches 35%, while Events reaches 1%—but the category association is weaker than monetization. <strong>Design:</strong> a ranked dot plot is lighter than 48 bars; a shared scale and the 8.0% reference line support comparison; dot size encodes category sample size so small groups are not read as equally stable.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="page">
+  <h2>4. Visualization story <span class="note">(continued)</span></h2>
+  <div class="section-tag">Charts 05–06 · interaction and within-category check</div>
+  <div class="two-col">
+    <figure class="tall-figure">
+      <img src="../figures/05_category_x_monetization_heatmap.png" alt="Heatmap showing the 100,000-install share for category by monetization combinations.">
+      <figcaption><strong>Chart 05 — Category × monetization.</strong> <span class="takeaway">Takeaway:</span> the monetization gradient repeats across the largest categories. <strong>Design:</strong> a matrix reveals interaction compactly; each cell prints its value, the sequential blue scale represents magnitude, and groups under 100 apps are blanked and marked rather than over-interpreted.</figcaption>
+    </figure>
+    <figure class="tall-figure">
+      <img src="../figures/06_free_vs_paid_within_category.png" alt="Diverging dot plot of free-versus-paid rank-biserial effect sizes within categories.">
+      <figcaption><strong>Chart 06 — Free vs Paid within category.</strong> <span class="takeaway">Takeaway:</span> free ranks higher in 41 of 45 eligible categories, but the difference nearly vanishes in several game genres. <strong>Design:</strong> the zero-centered effect-size plot exposes reversals hidden by an aggregate; shaded magnitude bands direct attention to size rather than side alone.</figcaption>
+    </figure>
+  </div>
+  <h3 style="margin-top:.10in">Accessibility evidence</h3>
+  <div class="two-col">
+    <div class="small">
+      <p>The categorical colours use the Okabe–Ito colourblind-safe palette consistently by monetization model. The validator’s worst simulated colourblind pair is <strong>ΔE 11.0</strong>, above the target of <strong>8</strong>. Bars and heatmap cells are directly labelled; ordered quantities use a single-hue ramp; the dashboard also supplies a table view.</p>
+    </div>
+    <figure class="cvd">
+      <img src="../figures/cvd_check.png" alt="Original headline chart and simulations under deuteranopia, protanopia, and tritanopia.">
+      <figcaption><strong>CVD check.</strong> Original plus deuteranopia, protanopia, and tritanopia simulations; labels preserve meaning even if colours converge.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="page">
+  <h2>5. Interactive dashboard</h2>
+  <p>The deliverable is a self-contained offline HTML dashboard built from <strong>6,205 pre-aggregated count rows</strong>, rather than sending 2.3M records to the browser. Users can filter by category, any combination of the five monetization models, and rating band; switch the “high demand” threshold among 10K+, 100K+, and 1M+; click bars to link views; inspect hover sample sizes; view KPI tiles; zoom, pan, and export; reset the view; and use an accessible table representation. Groups under 100 apps are greyed and marked “small n.”</p>
+  <div class="callout"><strong>What interaction adds:</strong> it turns static claims into checks. A reader can change the threshold, inspect any of 48 categories, isolate 4.5★+ apps, and watch every linked chart and KPI update. This tests cut-off sensitivity and possible quality composition without requiring dozens of extra static charts.</div>
+  <h3>Usability-test plan—not completed</h3>
+  <p><strong>Peer results are not yet available.</strong> The planned test uses three peers for about 5–7 minutes each. Each participant will think aloud while completing six tasks: identify the leading model at 100K+, change the threshold to 1M+, compare Education with all apps, isolate paid apps and notice small-n warnings, filter to 4.5★+, and reset. The observer will record unaided success, time, an ease rating from 1–5, confusing or unexpectedly non-clickable elements, colour/label clarity, and one requested change. No participant feedback is claimed in this report.</p>
+  <p class="small"><strong>Pre-peer self-testing changes:</strong> the tier legend was reordered low to high; groups below 100 apps gained grey “small n” treatment; and the main chart gained a table view because two palette colours have less than 3:1 contrast on white.</p>
+
+  <h2 style="margin-top:.20in">6. Bias and ethical considerations</h2>
+  <div class="two-col small">
+    <div>
+      <h3>Selection and measurement</h3>
+      <ul>
+        <li><strong>Survivorship:</strong> removed apps are absent, so the snapshot may overstate typical success.</li>
+        <li><strong>Time and region:</strong> one storefront view from June 2021 cannot represent every country or later market conditions.</li>
+        <li><strong>Bucket boundaries:</strong> 100K+ is a platform cut-off, and apps within a bucket can differ substantially.</li>
+        <li><strong>Self-report and labels:</strong> monetization flags are developer-declared, while category labels include distinctions such as Education versus Educational.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Interpretation and responsibility</h3>
+      <ul>
+        <li><strong>No causal inference:</strong> popular apps or larger studios may add monetization features; ads and IAP need not create demand.</li>
+        <li><strong>Large-n illusion:</strong> narrow intervals reflect sampling precision, not correction for systematic bias.</li>
+        <li><strong>Aggregation:</strong> overall percentages can hide category-specific patterns and small samples.</li>
+        <li><strong>Privacy:</strong> developer email, website, account name, and privacy-policy URL were removed because they were unnecessary.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">The figures mitigate presentation risk with zero-based bar axes, a stated heatmap cap, direct labels, sample-size encoding, small-n suppression, and full-distribution and within-category checks.</p>
+</section>
+
+<section class="page">
+  <h2>7. Conclusions and recommendation</h2>
+  <p class="lede">Demand in this Google Play snapshot is concentrated among free apps that combine ads and in-app purchases, but the result must be read as an <strong>association</strong>. Monetization model shows a medium overall relationship with install rank (ε² = 0.097), stronger than category by the comparable tier association (Cramér’s V 0.18 versus 0.13). The aggregate paid/free contrast is small, and the near-equivalence of paid and plain-free apps shows why the five-part model is more informative than price alone.</p>
+  <div class="two-col">
+    <div class="card">
+      <h3>Findings recommendation</h3>
+      <p>For app-store researchers, describe the observed concentration rather than prescribing that developers add ads or IAP. The data support “these models are associated with higher install tiers,” not “these features cause more installs.”</p>
+    </div>
+    <div class="card">
+      <h3>Method recommendation</h3>
+      <p>Treat public install buckets as ranks, report effect sizes and confidence intervals alongside p-values, retain unrated listings, stress-test thresholds and outliers, show subgroup sample sizes, and avoid comparing Google installs with another store’s rating counts.</p>
+    </div>
+  </div>
+  <p style="margin-top:.12in">The strongest evidence is triangulated: the threshold share, full tier distribution, five-model rank test, within-category comparison, and robustness checks all point in the same direction. The limitations remain substantive: an observational cross-section cannot separate product quality, brand, marketing, studio resources, app age, reverse direction, or omitted market context.</p>
+
+  <h2 style="margin-top:.25in">8. Optional ML extension</h2>
+  <p>A logistic-regression baseline asks whether pre-launch choices—category, monetization, price, content rating, and size—predict reaching 100K+. Rating count, rating, Editors’ Choice, install fields, and release year are excluded to avoid target leakage and post-launch/time-on-store information.</p>
+  <table>
+    <thead><tr><th>Model</th><th>Accuracy</th><th>Balanced accuracy</th><th>ROC AUC</th></tr></thead>
+    <tbody>
+      <tr><td>Always “not 100K+”</td><td>0.920</td><td>0.500</td><td>0.500</td></tr>
+      <tr><td>Logistic regression</td><td>0.712</td><td>0.682</td><td><strong>0.749</strong></td></tr>
+    </tbody>
+  </table>
+  <p>The model recalls <strong>65%</strong> of 100K+ apps, but only <strong>17%</strong> of its positive predictions are correct. Category AUC ranges from 0.52 for Personalization to 0.81 for Auto &amp; Vehicles. Thus the selected choices contain useful signal but leave much of demand unexplained; the model is a descriptive baseline, not a launch decision tool, and it inherits the snapshot’s selection bias.</p>
+  <div class="callout small"><strong>Final takeaway:</strong> with very large observational data, the crucial questions are not merely whether a difference is significant, but how large it is, whether it survives reasonable alternative definitions, and which biases the dataset cannot resolve.</div>
+
+  <div class="source-line">Prepared from the project’s executed notebooks, cleaning log, test-results file, decision log, visualization rationale, dashboard plan, and results summary. All install values reported from store buckets are expressed as thresholds or bucket labels, never as exact counts.</div>
+</section>
+
+</body>
+</html>
