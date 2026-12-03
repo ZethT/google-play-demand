@@ -1,0 +1,49 @@
+group,Category,years,years_above,years_below,median_lift,classification
+Apps,Art & Design,11,9,2,1.1841031185911335,consistently over-performs
+Apps,Auto & Vehicles,11,7,4,1.4040410624083428,mixed
+Apps,Beauty,11,7,4,2.1,mixed
+Apps,Books & Reference,11,0,11,0.7811755476086192,consistently under-performs
+Apps,Business,11,1,10,0.3248859032806336,consistently under-performs
+Apps,Comics,11,11,0,1.8618040897196937,consistently over-performs
+Apps,Communication,11,5,6,0.9951203415788081,mixed
+Apps,Dating,11,11,0,2.582771159874608,consistently over-performs
+Apps,Education,11,0,11,0.6954545454545454,consistently under-performs
+Apps,Entertainment,11,11,0,1.3460887558813224,consistently over-performs
+Apps,Events,11,2,9,0.6835616194993692,consistently under-performs
+Apps,Finance,11,5,6,0.963811581014097,mixed
+Apps,Food & Drink,11,4,7,0.82648226085165,mixed
+Apps,Health & Fitness,11,0,11,0.7451828421815114,consistently under-performs
+Apps,House & Home,11,6,5,1.4823529411764709,mixed
+Apps,Libraries & Demo,11,2,9,0.6167863913000101,consistently under-performs
+Apps,Lifestyle,11,2,9,0.7145033303941228,consistently under-performs
+Apps,Maps & Navigation,11,4,7,0.751047002316186,mixed
+Apps,Medical,11,0,11,0.4903769607592052,consistently under-performs
+Apps,Music & Audio,11,3,8,0.8673891500953704,mixed
+Apps,News & Magazines,11,1,10,0.5151739564169786,consistently under-performs
+Apps,Parenting,11,10,1,1.9380566801619432,consistently over-performs
+Apps,Personalization,11,10,1,1.2092352792439236,consistently over-performs
+Apps,Photography,11,11,0,2.0900702054544937,consistently over-performs
+Apps,Productivity,11,0,11,0.6902747215813665,consistently under-performs
+Apps,Shopping,11,5,6,0.9999626661488298,mixed
+Apps,Social,11,9,2,1.1379882945574216,consistently over-performs
+Apps,Tools,11,9,2,1.0900239319169867,consistently over-performs
+Apps,Travel & Local,11,0,11,0.5216816291303294,consistently under-performs
+Apps,Video Players & Editors,11,11,0,1.7147215944462904,consistently over-performs
+Apps,Weather,11,10,1,1.3631357729909885,consistently over-performs
+Games,Action,11,11,0,2.231541663579126,consistently over-performs
+Games,Adventure,11,9,2,1.7125505947302337,consistently over-performs
+Games,Arcade,11,6,5,1.03441022371091,mixed
+Games,Board,11,11,0,1.771489395592104,consistently over-performs
+Games,Card,11,10,1,2.1231838181419804,consistently over-performs
+Games,Casino,11,10,1,2.1910448659809414,consistently over-performs
+Games,Casual,11,11,0,1.6775148359471623,consistently over-performs
+Games,Educational,11,11,0,1.4973029158297466,consistently over-performs
+Games,Music,10,10,0,2.5455224255641244,consistently over-performs
+Games,Puzzle,11,9,2,1.1917380862679352,consistently over-performs
+Games,Racing,11,11,0,3.217851425196601,consistently over-performs
+Games,Role Playing,11,11,0,2.5298168347827126,consistently over-performs
+Games,Simulation,11,11,0,3.6052136134665154,consistently over-performs
+Games,Sports,11,3,8,0.8814328770985346,mixed
+Games,Strategy,11,11,0,2.0669402964315307,consistently over-performs
+Games,Trivia,11,11,0,1.6411573190250495,consistently over-performs
+Games,Word,11,11,0,1.9417367444953073,consistently over-performs

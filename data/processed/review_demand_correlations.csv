@@ -1,0 +1,3 @@
+comparison,n,spearman_rho,p
+Rating Count vs install rank,2312809,0.834740583404293,0.0
+Rating vs install rank (rated apps),1230286,-0.32143238235201804,0.0

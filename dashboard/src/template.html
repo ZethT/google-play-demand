@@ -29,6 +29,13 @@
   select { font: inherit; padding: 5px 8px; border: 1px solid var(--border); border-radius: 8px; min-width: 230px; background: #fff; }
   button { font: inherit; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--border); background: #fff; cursor: pointer; }
   button:hover { border-color: var(--accent); color: var(--accent); }
+  .tabs { display: flex; gap: 4px; padding: 0 28px 12px; border-bottom: 1px solid var(--border); }
+  .tab { border-radius: 8px 8px 0 0; font-weight: 650; padding: 8px 18px; }
+  .tab.active { color: #fff; background: var(--accent); border-color: var(--accent); }
+  .view[hidden] { display: none; }
+  .trend-controls { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: end; padding: 14px 28px;
+                    background: var(--surface); border-bottom: 1px solid var(--border); }
+  .trend-answer { margin: 14px 28px 0; padding: 12px 15px; background: #edf5f9; border-left: 4px solid var(--accent); }
   .selected-cats { margin-top: 6px; font-size: 13px; color: var(--text2); max-width: 420px; }
   .kpis { display: grid; grid-template-columns: repeat(4, minmax(160px, 1fr)); gap: 14px; padding: 18px 28px 4px; }
   .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
@@ -54,6 +61,13 @@
   <p>How install demand differs by <b>monetization model</b> and <b>category</b> across __N_APPS__ Google Play apps
      (snapshot June 2021). Use the filters, or <b>click a bar</b> in any chart to filter the other charts by it.</p>
 </header>
+
+<nav class="tabs" aria-label="Dashboard views">
+  <button class="tab active" id="tabMon" aria-selected="true">Monetization</button>
+  <button class="tab" id="tabTrend" aria-selected="false">Trends</button>
+</nav>
+
+<main id="viewMon" class="view">
 
 <section class="filters" aria-label="Filters">
   <div>
@@ -108,6 +122,42 @@
   snapshot of apps that were still listed in June 2021 (apps that were removed are missing). Monetization flags are declared by developers.
   These charts show association, not cause: popular apps may add ads and in-app purchases <i>because</i> they are popular.
   Source: Kaggle gauthamp10/google-playstore-apps · Zeth Tang, CS133, Fall 2026.</p>
+</main>
+
+<main id="viewTrend" class="view" hidden>
+  <section class="trend-controls" aria-label="Trend controls">
+    <fieldset>
+      <legend>Type of app</legend>
+      <div class="chips" id="trendGroupChips"></div>
+    </fieldset>
+    <div>
+      <div class="flabel">Category / game genre</div>
+      <select id="trendCat" aria-label="Trend category picker"></select>
+    </div>
+  </section>
+  <p class="trend-answer" id="trendAnswer"></p>
+  <section class="grid">
+    <div class="card full">
+      <h2>Question: how has this category's share of new releases changed?</h2>
+      <p class="sub">Solid = share within Games or Apps; dashed = share of all store releases. The denominator is always explicit.</p>
+      <div id="chartRelease" style="height:430px"></div>
+    </div>
+    <div class="card full">
+      <h2>Question: which categories beat same-year apps on reaching 100K+?</h2>
+      <p class="sub">Lift = category 100K+ rate ÷ that release year's overall rate. Values above 1 outperform that cohort.</p>
+      <div id="chartLift" style="height:760px"></div>
+    </div>
+    <div class="card full">
+      <h2>Question: what share might this category receive in 2021–2022?</h2>
+      <p class="sub">Actual through 2020; dashed forecast with a held-out residual band. The 2021 dot is an observed half-year share and only a loose check.</p>
+      <div id="chartForecast" style="height:440px"></div>
+    </div>
+  </section>
+  <p class="note"><b>Read with care.</b> This is one June 2021 snapshot. Raw installs cannot be compared across release years because
+    older apps have had longer to accumulate installs; 2021 is partial and is excluded from fitting. Removed apps are missing, so early
+    cohorts have survivorship bias. Forecasts extrapolate release composition and do not claim causation.
+    Source: Kaggle gauthamp10/google-playstore-apps · Zeth Tang, CS133, Fall 2026.</p>
+</main>
 
 <script>
 const D = /*__DATA__*/;
@@ -118,6 +168,22 @@ const fmt = n => n.toLocaleString('en-US');
 const pct = x => (x * 100).toFixed(1) + '%';
 
 const state = { cats: new Set(), models: new Set(D.models.map((_, i) => i)), ratings: new Set(D.ratings.map((_, i) => i)), thresh: 1 };
+const trendState = { group: 'Games', cat: D.trends.cat_group.indexOf('Games') };
+
+// ---- tabs
+function showView(which) {
+  const mon = which === 'mon';
+  document.getElementById('viewMon').hidden = !mon;
+  document.getElementById('viewTrend').hidden = mon;
+  document.getElementById('tabMon').classList.toggle('active', mon);
+  document.getElementById('tabTrend').classList.toggle('active', !mon);
+  document.getElementById('tabMon').setAttribute('aria-selected', String(mon));
+  document.getElementById('tabTrend').setAttribute('aria-selected', String(!mon));
+  if (!mon) renderTrends();
+  setTimeout(() => window.dispatchEvent(new Event('resize')), 0);
+}
+document.getElementById('tabMon').onclick = () => showView('mon');
+document.getElementById('tabTrend').onclick = () => showView('trend');
 
 // ---- build filter controls
 const catSelect = document.getElementById('catSelect');
@@ -233,6 +299,66 @@ function render() {
 
 buildChips();
 render();
+
+// ---- trends view
+const trendCat = document.getElementById('trendCat');
+function buildTrendControls() {
+  document.getElementById('trendGroupChips').innerHTML = D.trends.groups.map(g =>
+    `<label class="chip"><input type="radio" name="trendGroup" value="${g}" ${g === trendState.group ? 'checked' : ''}>${g}</label>`
+  ).join('');
+  document.querySelectorAll('input[name="trendGroup"]').forEach(inp => inp.onchange = () => {
+    trendState.group = inp.value;
+    trendState.cat = D.trends.cat_group.indexOf(trendState.group);
+    buildTrendControls(); renderTrends();
+  });
+  const choices = D.cats.map((c, i) => ({c, i})).filter(d => D.trends.cat_group[d.i] === trendState.group);
+  trendCat.innerHTML = choices.map(d => `<option value="${d.i}" ${d.i === trendState.cat ? 'selected' : ''}>${d.c}</option>`).join('');
+  trendCat.onchange = () => { trendState.cat = +trendCat.value; renderTrends(); };
+}
+
+function renderTrends() {
+  const ci = trendState.cat, category = D.cats[ci], group = trendState.group, color = D.trends.cat_colors[ci];
+  const rel = D.trends.release.filter(r => r[0] === ci).sort((a, b) => a[1] - b[1]);
+  const fc = D.trends.forecast.filter(r => r[0] === ci).sort((a, b) => a[1] - b[1]);
+  const ch = D.trends.changes.find(r => r[0] === ci);
+  const delta = ch[3] * 100;
+  document.getElementById('trendAnswer').innerHTML = `<b>Answer for ${category}:</b> ${ch[4]} from ${(ch[1]*100).toFixed(2)}% of ${group} releases in 2020 to ${(ch[2]*100).toFixed(2)}% in 2022 (${delta >= 0 ? '+' : ''}${delta.toFixed(2)} percentage points).`;
+
+  Plotly.react('chartRelease', [
+    {type:'scatter', mode:'lines+markers', name:`Within ${group}`, x:rel.map(r=>r[1]), y:rel.map(r=>r[3]*100),
+     line:{color, width:3}, marker:{color, size:8}, hovertemplate:'%{x}: %{y:.2f}% within ' + group + '<extra></extra>'},
+    {type:'scatter', mode:'lines', name:'Of all releases', x:rel.map(r=>r[1]), y:rel.map(r=>r[2]*100),
+     line:{color, width:2, dash:'dash'}, opacity:.65, hovertemplate:'%{x}: %{y:.2f}% of all releases<extra></extra>'}
+  ], {...baseLayout, margin:{l:80,r:35,t:20,b:55}, xaxis:{title:'Release year',dtick:1,gridcolor:'#eee'},
+      yaxis:{title:'Share of new releases (%)',rangemode:'tozero',gridcolor:'#eee'}, legend:{orientation:'h',y:1.1}}, cfg);
+
+  const groupCats = D.cats.map((c,i)=>({c,i})).filter(d=>D.trends.cat_group[d.i]===group);
+  const liftYears = [...new Set(D.trends.lift.map(r=>r[1]))].sort();
+  const z = groupCats.map(d => liftYears.map(y => {
+    const row = D.trends.lift.find(r=>r[0]===d.i && r[1]===y); return row ? row[2] : null;
+  }));
+  Plotly.react('chartLift', [{type:'heatmap', x:liftYears, y:groupCats.map(d=>d.c), z,
+    colorscale:[[0,'#b2182b'],[0.1667,'#ef8a62'],[0.3333,'#f7f7f7'],[0.6667,'#67a9cf'],[1,'#2166ac']], zmin:0,zmax:3,
+    text:z.map(row=>row.map(v=>v==null?'':v.toFixed(1))), texttemplate:'%{text}', textfont:{size:10},
+    colorbar:{title:'Cohort lift'}, hovertemplate:'<b>%{y}</b><br>%{x}: %{z:.2f}× cohort rate<extra></extra>'}],
+    {...baseLayout, margin:{l:180,r:70,t:20,b:45}, xaxis:{title:'Release year',dtick:1}, yaxis:{automargin:true}}, cfg);
+
+  const hist = rel.filter(r=>r[1]>=2015);
+  const xBand = fc.map(r=>r[1]).concat(fc.slice().reverse().map(r=>r[1]));
+  const yBand = fc.map(r=>r[4]*100).concat(fc.slice().reverse().map(r=>r[3]*100));
+  const traces = [
+    {type:'scatter',mode:'lines',x:xBand,y:yBand,fill:'toself',fillcolor:color+'22',line:{color:'rgba(0,0,0,0)'},hoverinfo:'skip',name:'95% model-error band'},
+    {type:'scatter',mode:'lines+markers',x:hist.map(r=>r[1]),y:hist.map(r=>r[3]*100),line:{color,width:3},marker:{size:8},name:'Actual'},
+    {type:'scatter',mode:'lines+markers',x:[2020].concat(fc.map(r=>r[1])),y:[hist.find(r=>r[1]===2020)[3]*100].concat(fc.map(r=>r[2]*100)),
+     line:{color,width:3,dash:'dash'},marker:{size:8},name:'Forecast'}
+  ];
+  if (fc[0][5] != null) traces.push({type:'scatter',mode:'markers',x:[2021],y:[fc[0][5]*100],marker:{color:'#D55E00',symbol:'diamond',size:12},name:'Observed Jan–Jun 2021'});
+  Plotly.react('chartForecast', traces, {...baseLayout, margin:{l:80,r:35,t:20,b:55},
+    xaxis:{title:'Release year',dtick:1,gridcolor:'#eee'},yaxis:{title:`Share within ${group} (%)`,rangemode:'tozero',gridcolor:'#eee'},
+    legend:{orientation:'h',y:1.13}}, cfg);
+}
+
+buildTrendControls();
 
 // ---- linked views: click to filter
 document.getElementById('chartModel').on('plotly_click', ev => {

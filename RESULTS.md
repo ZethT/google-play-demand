@@ -51,3 +51,41 @@ The ranking is the same at every threshold and among well-rated apps only, so it
 - Okabe-Ito palette validated: worst colourblind pair ΔE 11.0 (target ≥ 8), `figures/palette_validation.txt`
 - Simulated deuteranopia/protanopia/tritanopia view: `figures/cvd_check.png`
 - Every bar directly labelled; dashboard has a table view and "small n" flags.
+
+## Trends and forecast (release shares, not raw installs)
+
+### Required age caveat
+| Release cohort | Share reaching 100K+ by June 2021 |
+|---|---:|
+| 2010 | 47.6% |
+| 2020 | 3.7% |
+| 2021 (Jan–Jun only) | 1.7% |
+
+Raw installs fall mechanically for recent releases because they have had less time to accumulate. All supply trends therefore use each category's release share, success uses lift versus that same release year's overall rate, and 2021 is excluded from trend/forecast fitting. Early cohorts additionally have survivorship bias because removed apps are absent.
+
+### Supply trend, 2010–2020
+- Category × release year: χ² = 86,493.7, df = 470, p < 0.001, **Cramér's V = 0.065** (weak). Within Games, V = 0.052; within Apps, V = 0.065.
+- After Holm correction, **11** within-group category shares have a significant rising monotonic trend and **14** have a falling trend.
+- Games: Adventure rises from 0.4% to 6.8% of game releases and Action from 1.9% to 7.5%; Sports falls from 31.5% to 10.3% and Card from 8.7% to 1.8%.
+- Apps: Music & Audio rises from 3.7% to 9.3% and Food & Drink from 0.5% to 5.0%; Tools falls from 14.7% to 7.3% and News & Magazines from 7.4% to 1.8%.
+
+### Within-cohort 100K+ lift
+- Criterion for “consistent”: above or below lift 1.0 in at least 9 of 11 cohorts (2010–2020).
+- Strong consistent over-performance: Simulation median lift **3.61** (above average 11/11 years), Racing **3.22** (11/11), Dating **2.58** (11/11), Role Playing **2.53** (11/11).
+- Strong consistent under-performance: Business median lift **0.32** (below average 10/11), Medical **0.49** (11/11), News & Magazines **0.52** (10/11), Travel & Local **0.52** (11/11).
+
+### Forecast of within-group release share
+| Model, trained through 2018 | 2019–2020 MAE | MAPE | RMSE |
+|---|---:|---:|---:|
+| Damped trend (cross-validated d = 0.15) | **0.54 pp** | **15.07%** | **0.86 pp** |
+| Naive (hold 2018 share) | 0.56 pp | 15.18% | 0.90 pp |
+| Undamped linear trend | 1.12 pp | 33.38% | 1.64 pp |
+
+- Forecast 2020 → 2022, Games: Adventure +0.22 pp, Action +0.20 pp, Simulation +0.18 pp; Sports −0.56 pp, Puzzle −0.24 pp, Card −0.22 pp.
+- Forecast 2020 → 2022, Apps: Education +0.20 pp, Music & Audio +0.16 pp, Food & Drink +0.15 pp; Tools −0.22 pp, News & Magazines −0.19 pp, Finance −0.12 pp.
+- Loose check against observed Jan–Jun 2021 shares: **MAE 0.59 pp, Spearman ρ = 0.979**. Shares, not counts, make this partial-year check possible; it is not a substitute for a full-year test.
+
+## Reviews and demand
+- Rating Count vs install rank: **Spearman ρ = 0.835**, p < 0.001 (n = 2,312,809). It is a demand proxy created after installs, so it is excluded from explanatory/predictive models.
+- Rating vs install rank among rated apps: **Spearman ρ = −0.321**, p < 0.001 (n = 1,230,286).
+- Perfect 5.0 ratings are strongly concentrated at low review counts: **23.3%** with 2–10 reviews, **6.1%** with 11–100, **0.8%** with 101–1K, and **0.2%** with 1K–10K. This is consistent with small-sample inflation; it does not show that ratings cause lower demand.
