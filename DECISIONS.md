@@ -10,3 +10,7 @@
 | D6 | Effect sizes are the headline, not p-values | With ~2.3M rows virtually every test is significant; rank-biserial r, epsilon², and Cramér's V say how large a difference is. |
 | D7 | Audience: app-store researchers; recommendation = findings + method | Neutral framing; method advice ties results to the bias/limitations work. |
 | D8 | Tiny ML baseline, excluding rating count | Bonus item. Rating count is almost a copy of installs, so including it would leak the target. First thing cut if time runs short. |
+| D9 | Unrated apps kept (Rating set to NaN), not dropped | Dropping ~1.08M never-rated apps would remove mostly low-demand apps and create survivorship bias. |
+| D10 | Developer email/website/name and privacy-policy URL dropped | Personal data not needed for the question (data minimisation). |
+| D11 | Cleaned data committed as zstd Parquet without App Name (53 MB) + a 50k-row CSV sample | Full CSV exceeds GitHub's 100 MB limit; App Id remains the key. |
+| D12 | Blockbuster outliers kept, results re-checked without top 1% | They are real apps central to "demand"; effect size barely moves (r 0.20 → 0.19). |
