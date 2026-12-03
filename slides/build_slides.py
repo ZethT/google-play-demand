@@ -225,13 +225,13 @@ def build_deck():
 
     # 2 — Goal and roadmap
     s = prs.slides.add_slide(blank); set_background(s)
-    add_title(s, "Goal: replay a decade of Google Play, like the Titanic", 2, size=30)
+    add_title(s, "Goal: replay a decade of Google Play", 2, size=30)
     add_card(s, 0.6, 1.3, 5.9, 2.35, fill=PALE_BLUE, line=PALE_BLUE)
-    add_text(s, "TITANIC EXAMPLE", 0.85, 1.45, 5.4, 0.3, size=12, color=BLUE, bold=True)
-    add_text(s, "Who survived the sinking?\nWomen, children, 1st class.", 0.85, 1.8, 5.4, 1.0, size=20, bold=True)
-    add_text(s, "Outcome: survived • Factors: sex, class, age", 0.85, 2.95, 5.4, 0.4, size=14, color=MUTED)
+    add_text(s, "THE SITUATION", 0.85, 1.45, 5.4, 0.3, size=12, color=BLUE, bold=True)
+    add_text(s, "2.3M apps, released 2010–2020.\nMost were never noticed.", 0.85, 1.8, 5.4, 1.0, size=20, bold=True)
+    add_text(s, "Release dates let us replay it year by year", 0.85, 2.95, 5.4, 0.4, size=14, color=MUTED)
     add_card(s, 6.85, 1.3, 5.9, 2.35, fill=WHITE, line=BLUE)
-    add_text(s, "MY PROJECT", 7.1, 1.45, 5.4, 0.3, size=12, color=BLUE, bold=True)
+    add_text(s, "MY QUESTION", 7.1, 1.45, 5.4, 0.3, size=12, color=BLUE, bold=True)
     add_text(s, "Who got noticed in the app flood?\nWhat did the winners have in common?", 7.1, 1.8, 5.4, 1.0, size=20, bold=True)
     add_text(s, "Outcome: reached 100K+ installs • Factors: business model, category, reviews", 7.1, 2.95, 5.4, 0.55, size=14, color=MUTED)
     add_text(s, "THE CHAIN OF QUESTIONS", 0.6, 3.95, 6.0, 0.3, size=12, color=MUTED, bold=True)
