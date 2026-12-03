@@ -2,8 +2,7 @@
 # # The App Gold Rush — who got noticed on Google Play, 2010–2020
 # **Zeth Tang · CS133 · Fall 2026**
 #
-# Like the Titanic manifest lets us replay who survived the sinking, this June 2021 snapshot lets us replay a
-# decade of Google Play: every app carries its release date, its business model and how many times it was installed.
+# This June 2021 snapshot lets us replay a decade of Google Play: every app carries its release date, its business model and how many times it was installed.
 #
 # **Goal.** Reconstruct what happened to the store between 2010 and 2020, and find which factors are related to an
 # app getting noticed (reaching 100K+ installs).

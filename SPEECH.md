@@ -9,7 +9,7 @@ Each `## Slide N` section below is also that slide's speaker notes (slides/build
 "Between 2010 and 2020, building an Android app became so easy that everyone joined in. It was a gold rush. My project replays that decade of Google Play to find out who actually got noticed."
 
 ## Slide 2 · 0:20–0:55 · Goal and the chain of questions
-"The course example used the Titanic: who survived the sinking, and what did survivors have in common? I asked the same kind of question about apps: in a flood of apps, which ones got noticed, meaning reached 100,000 installs, and what did they have in common?
+"Because every app has a release date, I can replay what happened to the store year by year. My question: in a flood of apps, which ones got noticed, meaning reached 100,000 installs, and what did they have in common?
 
 I'll answer it as a chain of eight questions. For each one I state an assumption, test it with a graph, and give a verdict. I did this project solo, so I did every stage."
 
