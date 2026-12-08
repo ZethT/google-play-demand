@@ -11,8 +11,7 @@ A June 2021 snapshot of 2.3 million Google Play listings is used to replay a dec
 | Read the report (10 pages) | [`report/Final_Report.pdf`](report/Final_Report.pdf) |
 | Use the dashboard | Download [`dashboard/google_play_demand_dashboard.html`](dashboard/google_play_demand_dashboard.html) and open it in a browser. It is one file and needs no server or internet. |
 | See the slides | [`slides/Final_Presentation.pptx`](slides/Final_Presentation.pptx) |
-| Check a number | [`RESULTS.md`](RESULTS.md) lists every reported number; [`data/processed/`](data/processed) holds the tables behind them |
-| See why a choice was made | [`DECISIONS.md`](DECISIONS.md) |
+| Check a number | [`data/processed/`](data/processed) holds the tables behind every reported number |
 
 ![Dashboard, Monetization tab](figures/dashboard_monetization_top.png)
 
@@ -35,9 +34,9 @@ A June 2021 snapshot of 2.3 million Google Play listings is used to replay a dec
 | Statistical analysis | `notebooks/02_clean_stats`, `06_trends_reviews`, `07_gold_rush_story`, `08_robustness_checks` | `test_results.csv`, `posthoc_monetization.csv`, `association_screen.csv`, `monetization_adjusted_odds_ratios.csv`, `star_trend_tests.csv` |
 | Static visualization | `notebooks/03_static_viz`, `06_trends_reviews`, `07_gold_rush_story` | `figures/` |
 | Interactive dashboard | `notebooks/04_dashboard`, `dashboard/src/template.html` | `dashboard/google_play_demand_dashboard.html` |
-| Bias and ethics | Report section "Bias & ethics"; `DECISIONS.md` | `ads_iap_by_content_rating.csv`, `missing_release_date_check.csv` |
+| Bias and ethics | Report section "Bias & ethics" | `ads_iap_by_content_rating.csv`, `missing_release_date_check.csv` |
 | Optional ML baseline | `notebooks/05_ml_baseline` | `ml_metrics.csv`, `ml_auc_by_category.csv` |
-| Report and slides | `report/report.html`, `report/build_pdf.py`, `slides/build_slides.py` | `report/Final_Report.pdf`, `slides/Final_Presentation.pptx` |
+| Report and slides | `report/report.html`, `report/build_pdf.py`, `slides/build_slides.py`, `slides/speaker_notes.txt` | `report/Final_Report.pdf`, `slides/Final_Presentation.pptx` |
 
 Each notebook is kept as a `.py` script (the source) and an executed `.ipynb` (with outputs).
 

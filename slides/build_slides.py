@@ -38,8 +38,8 @@ FONT = "Aptos"
 
 
 def _load_notes():
-    """Speaker notes = the matching '## Slide N' section of SPEECH.md (single source of truth)."""
-    text = (ROOT / 'SPEECH.md').read_text(encoding='utf-8')
+    """Speaker notes = the matching '## Slide N' section of slides/speaker_notes.txt."""
+    text = (ROOT / 'slides' / 'speaker_notes.txt').read_text(encoding='utf-8')
     parts = re.split(r'^## Slide (\d+) · ', text, flags=re.M)
     notes = {}
     for i in range(1, len(parts), 2):
@@ -50,7 +50,7 @@ def _load_notes():
 
 NOTES = _load_notes()
 
-# Notes follow the compressed ~8-minute script in SPEECH.md. The peer-test placeholders remain deliberately blank.
+# Notes follow the compressed ~8-minute script in slides/speaker_notes.txt.
 
 
 def set_background(slide, color=BG):

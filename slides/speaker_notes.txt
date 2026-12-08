@@ -1,7 +1,7 @@
 # Talk Script: "The App Gold Rush" (~7 min, solo)
 
-*Italics* = what to do. `[brackets]` = fill in after your peer test of the dashboard. Every number comes from the notebooks.
-Each `## Slide N` section below is also that slide's speaker notes (slides/build_slides.py reads this file).
+*Italics* = what to do. Every number comes from the notebooks.
+Each `## Slide N` section below is also that slide's speaker notes (`slides/build_slides.py` reads this file).
 
 ---
 
@@ -54,9 +54,7 @@ But they go together; that doesn't prove one causes the other. Some popular apps
 
 *(Keep only 4.5–5.0 stars.)* With only highly rated apps, the gap stays: 31.6% versus 3.7%.
 
-*(Trends tab, pick Simulation.)* Here's a category's share of popular apps each year, with the forecast.
-
-I had [3] people test it. They said [main feedback], so I [change you made]."
+*(Trends tab, pick Simulation.)* Here's a category's share of popular apps each year, with the forecast."
 
 ## Slide 14 · 6:00–7:00 · Conclusion
 "So, what happened? The store flooded and most apps were never noticed. Paid apps faded, and free apps with ads and in-app purchases led among the winners. Popular apps shifted to games and entertainment. Star ratings didn't pick out the winners.
