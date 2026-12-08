@@ -14,3 +14,4 @@ pypdf
 pypdfium2
 python-pptx
 playwright
+statsmodels

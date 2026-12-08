@@ -4,6 +4,8 @@ The final project uses the course pattern: question → numeric answer → chart
 
 ## Rubric map
 
+Figure numbers on this page are image-file numbers. The final report numbers the same figures 1–10 in reading order; the README has the mapping.
+
 ### Data preparation
 
 | Artifact | Question | Answer and course connection |

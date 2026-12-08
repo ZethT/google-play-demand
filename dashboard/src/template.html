@@ -148,14 +148,14 @@
       <div id="chartLift" style="height:760px"></div>
     </div>
     <div class="card full">
-      <h2>Question: what share of popular apps might this category receive in 2021–2022?</h2>
-      <p class="sub">Solid = observed through 2020. Dashed = damped-trend forecast for 2021 and 2022.</p>
+      <h2>Question: where was this category's share of popular apps heading after 2020?</h2>
+      <p class="sub">Solid = observed through 2020. Dashed = damped-trend projection for 2021 and 2022, made from the June 2021 snapshot. It is a historical projection, not a current forecast, and it barely beats assuming no change (test error 0.54 vs 0.55 points).</p>
       <div id="chartForecast" style="height:440px"></div>
     </div>
   </section>
   <p class="note"><b>Read with care.</b> This is one June 2021 snapshot. Raw installs cannot be compared across release years because
     older apps have had longer to accumulate installs; 2021 is partial and is excluded from fitting. Removed apps are missing, so early
-    cohorts have survivorship bias. The forecast extends the mix of 100K+ apps and does not claim causation.
+    cohorts have survivorship bias. The projection extends the mix of 100K+ apps and does not claim causation.
     Source: Kaggle gauthamp10/google-playstore-apps · Zeth Tang, CS133, Fall 2026.</p>
 </main>
 
@@ -322,7 +322,7 @@ function renderTrends() {
   const fc = D.trends.forecast.filter(r => r[0] === ci).sort((a, b) => a[1] - b[1]);
   const ch = D.trends.changes.find(r => r[0] === ci);
   const delta = ch[3] * 100;
-  document.getElementById('trendAnswer').innerHTML = `<b>Answer for ${category}:</b> its share of each year's 100K+ apps ${ch[4]} from ${(ch[1]*100).toFixed(2)}% in 2020 to a forecast ${(ch[2]*100).toFixed(2)}% in 2022 (${delta >= 0 ? '+' : ''}${delta.toFixed(2)} percentage points). The ${group} choice only filters this category list.`;
+  document.getElementById('trendAnswer').innerHTML = `<b>Answer for ${category}:</b> its share of each year's 100K+ apps ${ch[4]} from ${(ch[1]*100).toFixed(2)}% in 2020 to a projected ${(ch[2]*100).toFixed(2)}% in 2022 (${delta >= 0 ? '+' : ''}${delta.toFixed(2)} percentage points). The ${group} choice only filters this category list.`;
 
   Plotly.react('chartRelease', [{
     type:'scatter', mode:'lines+markers', name:'Observed share of popular apps', x:rel.map(r=>r[1]), y:rel.map(r=>r[2]*100),
@@ -345,7 +345,7 @@ function renderTrends() {
   const traces = [
     {type:'scatter',mode:'lines+markers',x:hist.map(r=>r[1]),y:hist.map(r=>r[2]*100),line:{color,width:3},marker:{size:8},name:'Observed'},
     {type:'scatter',mode:'lines+markers',x:[2020].concat(fc.map(r=>r[1])),y:[hist.find(r=>r[1]===2020)[2]*100].concat(fc.map(r=>r[2]*100)),
-     line:{color,width:3,dash:'dash'},marker:{size:8},name:'Forecast'}
+     line:{color,width:3,dash:'dash'},marker:{size:8},name:'Projection (from 2021 snapshot)'}
   ];
   Plotly.react('chartForecast', traces, {...baseLayout, margin:{l:80,r:35,t:20,b:55},
     xaxis:{title:'Release year',dtick:1,gridcolor:'#eee'},yaxis:{title:"Share of year's 100K+ apps (%)",rangemode:'tozero',gridcolor:'#eee'},

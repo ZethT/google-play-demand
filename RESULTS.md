@@ -52,6 +52,14 @@ The ranking is the same at every threshold and among well-rated apps only, so it
 | Free vs Paid inside each category | 45 categories with ≥ 30 paid apps | Free higher in 41; negligible (r < 0.1) in 11 | Holds almost everywhere; vanishes in Action, Adventure, Arcade, Strategy games |
 | Robustness | Maximum Installs instead of buckets: r = 0.20; without top-1% apps: r = 0.19 | | Not driven by outliers or the bucket choice |
 
+## Robustness checks added 2026-12-07 (`notebooks/08_robustness_checks`)
+- **Install labels:** all 22 labels map to exactly one numeric lower bound; `Maximum Installs` is below the lower bound in 0 rows.
+- **Missing release date:** 70,951 listings (3.1%). 100K+ rate **8.2%** versus **8.0%** for dated listings; median bucket 100+ versus 500+; 38% rated versus 54%. They are excluded only from year-based figures. Year-based figures use **2,061,352** apps released 2010–2020; **180,506** apps from partial 2021 are excluded.
+- **Cramér's V on the same six install tiers:** monetization **0.180** (bootstrap 95% CI 0.180–0.181); category **0.133**.
+- **Multivariable logistic regression** (100K+ on monetization + category + release year, 2010–2020 cohorts, reference plain Free). Adjusted odds ratios: Paid **0.23** (0.22–0.25), Free + Ads **2.84** (2.80–2.88), Free + IAP **5.46** (5.31–5.62), Free + Ads + IAP **11.28** (11.07–11.49). Unadjusted: 0.68, 2.91, 6.62, 13.74. Paid with year alone: 0.30; with category alone: 0.53.
+- **Star trend inside review bands** (Cochran–Armitage across four star bands): z = **−22.3** (11–100 ratings), **−75.9** (101–1K), **−59.8** (1K–10K), all p < 0.001. The trend is negative but the rates are not monotonic (they peak at 3.0–3.9 stars). Spearman ρ of stars with install rank: −0.41, −0.27, −0.26. Wilson 95% intervals are in `star_band_hit_rates_with_ci.csv`.
+- **Content rating:** 2,022,010 listings (87%) are rated Everyone; 49% of those carry ads or in-app purchases (47% ads, 8% IAP). The data have no "made for children" flag.
+
 ## Categories (share reaching 100K+, overall 8.0%)
 - Highest: Simulation 35%, Role Playing 33%, Racing 28%
 - Lowest: Events 1%, Business 2%, Food & Drink 2%; Education 4.8% (the biggest category, 241K apps)

@@ -1,0 +1,16 @@
+{
+  "n_clean": 2312809,
+  "install_labels": 22,
+  "labels_with_one_lower_bound": 22,
+  "rows_max_below_min": 0,
+  "rank_matches_lower_bound_order": true,
+  "missing_release_date": 70951,
+  "missing_release_date_share": 0.03067741434766122,
+  "hit_rate_missing_date": 0.08223985567504334,
+  "hit_rate_with_date": 0.08001175810421535,
+  "apps_in_2010_2020_cohorts": 2061352,
+  "apps_released_2021": 180506,
+  "apps_released_before_2010": 0,
+  "multivariable_n": 2061352,
+  "multivariable_reference": "Free (no ads/IAP)"
+}
