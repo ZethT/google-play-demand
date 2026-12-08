@@ -69,7 +69,7 @@ File numbers follow the order the figures were made. Files 03–05, 07, 09, and 
 - **Monetization tab:** filter by category, business model, star rating, and threshold (10K+, 100K+, 1M+) to see whether the model ordering holds.
 - **Trends tab:** pick a category to see its share of each release year's 100K+ apps, its same-year lift, and a dashed 2021–2022 projection made from the 2021 snapshot.
 
-A ten-task peer usability test is written in [`dashboard/USABILITY_TEST.md`](dashboard/USABILITY_TEST.md). It has not been run with peers yet, so the results table there is empty.
+The dashboard has been self-tested only. No peer usability test has been run.
 
 ## Reproduce
 

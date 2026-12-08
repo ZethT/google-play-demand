@@ -91,5 +91,4 @@ print(f"Wrote {out} ({out.stat().st_size/1e6:.1f} MB)")
 #    denominator; the heatmap uses same-release-year lift, and the forecast uses a dashed line for 2021–2022.
 #
 # ## Peer usability test
-# The usability plan, tasks and revision log are in `dashboard/USABILITY_TEST.md`; results are recorded there after
-# testing with real users.
+# The dashboard has been self-tested only. No peer usability test has been run.
